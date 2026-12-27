@@ -4,6 +4,7 @@ import { sum } from "../core/num.ts";
 import type { Case, Option, Snapshot } from "../core/snapshot.ts";
 import { confidence, recordOf, suggested } from "../core/trust.ts";
 import { useLanguage } from "../i18n/index.tsx";
+import type { Dictionary } from "../i18n/pt.ts";
 import { campaignName } from "./Board.tsx";
 
 interface Props {
@@ -12,6 +13,14 @@ interface Props {
   /** Projeção sem ação para um caso do Nest que ainda espera decisão. */
   ahead?: readonly number[] | undefined;
   onDecide(option: string): void;
+}
+
+/** "Passou do prazo" só depois do fim combinado da tarefa. Antes disso o time já avisou, e ela vai atrasar. */
+export function titleOf(item: Case, snapshot: Snapshot, t: Dictionary): string {
+  if (item.module === "nest") return t.desk.nest(t.names.lines[item.line] ?? item.line);
+  const campaign = snapshot.campaigns.find(({ id }) => id === item.campaign);
+  const slot = campaign && schedule(campaign, snapshot.today).slots.find(({ id }) => id === item.task);
+  return t.desk.align(t.names.tasks[item.task] ?? item.task, slot !== undefined && snapshot.today >= slot.plan[1]);
 }
 
 /** Um caso aberto: o que aconteceu, quanto custa ficar parado e as saídas, com o histórico de quem recomenda. */
@@ -72,7 +81,7 @@ function CaseText({ snapshot, item, ahead }: { snapshot: Snapshot; item: Case; a
     const mean = ahead.length > 0 ? sum(ahead, (value) => value) / ahead.length : item.value;
     return (
       <>
-        <h2>{t.desk.nest(t.names.lines[item.line] ?? item.line)}</h2>
+        <h2>{titleOf(item, snapshot, t)}</h2>
         <p>
           {t.desk.nestText(
             fmt.percent(item.value),
@@ -91,7 +100,7 @@ function CaseText({ snapshot, item, ahead }: { snapshot: Snapshot; item: Case; a
   const left = (slots.find((slot) => slot.id === item.task)?.forecast[1] ?? snapshot.today) - snapshot.today;
   return (
     <>
-      <h2>{t.desk.align(t.names.tasks[item.task] ?? item.task)}</h2>
+      <h2>{titleOf(item, snapshot, t)}</h2>
       <p>
         {t.desk.alignText(left, fmt.date(campaign.launch), fmt.date(end), `${campaignName(campaign, t)} (${t.names.media[campaign.media]})`)}
       </p>

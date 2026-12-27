@@ -1,7 +1,7 @@
 import { NONE } from "../core/desk.ts";
 import type { Entry, Value } from "../core/ledger.ts";
 import type { Snapshot } from "../core/snapshot.ts";
-import { type Format, useLanguage } from "../i18n/index.tsx";
+import { type Format, lower, useLanguage } from "../i18n/index.tsx";
 import type { Dictionary } from "../i18n/pt.ts";
 
 const text = (value: Value | undefined): string => (value === null || value === undefined ? "" : String(value));
@@ -16,13 +16,13 @@ export function describe(entry: Entry, snapshot: Snapshot, t: Dictionary, fmt: F
   }
   if (entry.kind === "opened") {
     return item?.module === "nest"
-      ? t.log.openedNest(t.names.causes[item.cause].toLowerCase(), fmt.percent(item.value))
-      : t.log.openedAlign(t.names.tasks[text(data["task"])] ?? text(data["task"]), Number(data["delay"]));
+      ? t.log.openedNest(lower(t.names.causes[item.cause]), fmt.percent(item.value))
+      : t.log.openedAlign(lower(t.names.tasks[text(data["task"])] ?? text(data["task"])), Number(data["delay"]));
   }
   if (entry.kind === "decided") {
     const cost = Number(data["cost"]);
-    const name = t.names.plays[text(data["option"])] ?? text(data["option"]);
-    return t.log.decided(cost > 0 ? `${name.toLowerCase()}, ${fmt.money(cost)}` : name.toLowerCase());
+    const name = lower(t.names.plays[text(data["option"])] ?? text(data["option"]));
+    return t.log.decided(cost > 0 ? `${name}, ${fmt.money(cost)}` : name);
   }
   if (!item?.decision || item.decision.option === NONE) return t.log.measuredNone;
   const { estimate } = item.decision;

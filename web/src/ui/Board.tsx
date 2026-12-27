@@ -5,7 +5,7 @@ import { type DailyPoint, daily, detect, type Limit, rate } from "../core/nest.t
 import { clamp } from "../core/num.ts";
 import { CAUSES } from "../core/rules.ts";
 import type { Case, Snapshot } from "../core/snapshot.ts";
-import { useLanguage } from "../i18n/index.tsx";
+import { lower, useLanguage } from "../i18n/index.tsx";
 
 interface Props {
   snapshot: Snapshot;
@@ -37,7 +37,7 @@ const path = (points: readonly (readonly [number, number])[]) =>
 
 export function campaignName(campaign: Campaign, t: ReturnType<typeof useLanguage>["t"]): string {
   const kind = t.names.campaigns[campaign.name];
-  return kind ? `${kind}: ${(t.names.lines[campaign.line] ?? campaign.line).toLowerCase()}` : campaign.name;
+  return kind ? `${kind}: ${lower(t.names.lines[campaign.line] ?? campaign.line)}` : campaign.name;
 }
 
 export function Board({ snapshot, campaign: campaignId, line, from, to, twin }: Props) {
@@ -176,7 +176,7 @@ export function Board({ snapshot, campaign: campaignId, line, from, to, twin }: 
           <line key={top} x1={0} x2={width} y1={top} y2={top} className="rule" />
         ))}
 
-        <LaneTitle name="Align" text={t.board.align} y={alignTop + 18} gutter={gutter} compact={compact} />
+        <LaneTitle name="Align" text={campaign ? t.board.align(campaignName(campaign, t)) : ""} y={alignTop + 18} gutter={gutter} compact={compact} />
         <LaneTitle name="Nest" text={t.board.nest(t.names.lines[line] ?? line)} y={nestTop + 18} gutter={gutter} compact={compact} />
         <LaneTitle name="Trust" text={t.board.trust} y={trustTop + 18} gutter={gutter} compact={compact} />
 
@@ -346,7 +346,7 @@ export function Board({ snapshot, campaign: campaignId, line, from, to, twin }: 
             {fmt.whole(inspected.total)} {t.board.mentions}
           </span>
           <span>
-            {t.board.main}: {(t.names.causes[topCause(inspected)] ?? "").toLowerCase()}
+            {t.board.main}: {lower(t.names.causes[topCause(inspected)])}
           </span>
         </div>
       )}

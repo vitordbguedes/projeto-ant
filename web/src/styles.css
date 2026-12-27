@@ -204,7 +204,8 @@ button {
   background: var(--board);
 }
 
-.room > .board {
+.room > :first-child {
+  min-width: 0;
   padding-left: var(--edge);
 }
 
@@ -590,6 +591,10 @@ thead th {
   font-weight: 600;
 }
 
+thead th::first-letter {
+  text-transform: uppercase;
+}
+
 tbody th {
   font-weight: 600;
 }
@@ -631,7 +636,7 @@ tbody th {
     grid-template-columns: 1fr;
   }
 
-  .room > .board {
+  .room > :first-child {
     padding: 0;
   }
 
@@ -1076,6 +1081,352 @@ figcaption {
   border-color: var(--accent);
 }
 
+/* operação completa */
+
+.bar-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px clamp(20px, 3vw, 44px);
+  padding: 16px var(--edge);
+}
+
+.bar-top label,
+.company label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+
+.bar-top select,
+.company select,
+.company input[type="text"] {
+  min-height: 44px;
+  min-width: 200px;
+  padding: 8px 10px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--board);
+  color: var(--ink);
+  font-size: 1.0625rem;
+}
+
+.bar-top dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px clamp(20px, 3vw, 44px);
+  margin-right: auto;
+}
+
+.bar-top dt {
+  color: var(--ink-2);
+  font-size: 0.9rem;
+}
+
+.bar-top dd {
+  font-size: 1.35rem;
+  font-weight: 600;
+  font-stretch: var(--narrow);
+  line-height: 1.5;
+}
+
+.due {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.moves button,
+.line-button {
+  min-height: 44px;
+}
+
+.line-button {
+  padding: 9px 16px;
+  border: 1px solid var(--ink);
+  background: transparent;
+}
+
+.line-button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.company {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px clamp(16px, 2vw, 32px);
+  padding: 20px var(--edge) 24px;
+  border-top: 1px solid var(--ink);
+  background: var(--board);
+}
+
+.company select,
+.company input[type="text"] {
+  min-width: 0;
+  width: 100%;
+  background: var(--paper);
+}
+
+.company fieldset {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.company legend {
+  padding: 0;
+  color: var(--ink-2);
+  font-size: 0.9rem;
+}
+
+.company fieldset label,
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--ink);
+}
+
+.company > p {
+  grid-column: 1 / -1;
+  color: var(--ink-2);
+}
+
+.views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(16px, 2.4vw, 34px);
+  padding: 0 var(--edge);
+  border-top: 1px solid var(--week);
+  border-bottom: 1px solid var(--ink);
+}
+
+.views button {
+  min-height: 46px;
+  padding: 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+}
+
+.views button:hover {
+  border-color: var(--week);
+}
+
+.views button[aria-current] {
+  border-color: var(--ink);
+  font-weight: 600;
+}
+
+.views span {
+  display: flex;
+  gap: inherit;
+  margin-left: auto;
+}
+
+.waiting {
+  padding: 16px 22px 4px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.waiting h2 {
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+.waiting button {
+  display: grid;
+  width: calc(100% + 24px);
+  margin: 0 -12px;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.waiting button[aria-pressed="true"] {
+  background: var(--board);
+  font-weight: 600;
+}
+
+.waiting button:hover {
+  background: var(--board);
+}
+
+.waiting small {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(32px, 4vw, 56px) clamp(24px, 4vw, 64px);
+  padding: clamp(28px, 3.4vw, 48px) var(--edge) 0;
+  border-top: 1px solid var(--ink);
+}
+
+.desk h2 {
+  font-size: 1.55rem;
+  margin-bottom: 4px;
+}
+
+.desk section > p {
+  max-width: 40em;
+  margin-bottom: 12px;
+  color: var(--ink-2);
+}
+
+.wide-table {
+  overflow-x: auto;
+}
+
+.queue th small {
+  display: block;
+  color: var(--ink-2);
+  font-weight: 400;
+}
+
+.queue tbody button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.queue tbody button:hover {
+  text-decoration-thickness: 2px;
+}
+
+.queue .chosen > * {
+  background: var(--board);
+}
+
+.queue .chosen > :first-child {
+  box-shadow: inset 3px 0 var(--ink);
+  padding-left: 10px;
+}
+
+.queue td {
+  white-space: nowrap;
+}
+
+.spark {
+  display: block;
+  width: 150px;
+  height: 34px;
+}
+
+.spark polyline {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.spark .limit {
+  stroke: var(--ink-3);
+  stroke-dasharray: 3 3;
+  stroke-width: 1;
+}
+
+.spark circle {
+  fill: var(--accent);
+}
+
+blockquote {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--board);
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.source {
+  padding: 28px var(--edge) 40px;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+}
+
+.tool .module {
+  padding-top: 28px;
+}
+
+.tool .module.controls {
+  margin-bottom: 0;
+  padding-top: 28px;
+}
+
+.tool .module + .module {
+  margin-top: 0;
+  padding-top: 20px;
+  border-top: 0;
+}
+
+.ledger-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-bottom: 16px;
+}
+
+.ledger-head .verdict {
+  margin: 0;
+}
+
+.book td {
+  white-space: nowrap;
+}
+
+.book td:nth-child(4) {
+  width: 100%;
+  white-space: normal;
+}
+
+.book code {
+  font-family: inherit;
+  color: var(--ink-2);
+}
+
+.interval .truth {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
 /* ficha */
 
 footer {
@@ -1117,6 +1468,15 @@ footer :focus-visible {
 }
 
 @media (max-width: 980px) {
+  .desk,
+  .company {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .waiting {
+    padding: 16px var(--edge) 8px;
+  }
+
   .intro,
   .finding,
   .split,
@@ -1126,6 +1486,19 @@ footer :focus-visible {
 }
 
 @media (max-width: 640px) {
+  .queue .extra {
+    display: none;
+  }
+
+  .queue th,
+  .queue td {
+    padding-right: 10px;
+  }
+
+  .spark {
+    width: 96px;
+  }
+
   .stack thead {
     display: none;
   }
