@@ -49,9 +49,10 @@ export interface Seen {
 export interface Desk {
   readonly cases: readonly Case[];
   readonly ledger: readonly Entry[];
-  readonly measured: readonly Measured[];
   /** Mede as decisões que venceram e abre os casos do dia. */
   review(seen: Seen): void;
+  /** Projeção sem ação de um caso que ainda espera decisão: 7 dias de índice ou a duração da tarefa. */
+  ahead(seen: Seen, id: string): number[];
   /** Registra uma decisão humana. A mesa nunca decide sozinha. */
   decide(seen: Seen, id: string, option: string, by: Decision["by"]): Case;
   note(day: number, kind: Kind, data: Record<string, Value>): void;
@@ -182,11 +183,17 @@ function resultOf(item: Case, seen: Seen): Result | undefined {
   return { day: seen.day, expected, observed, effect: expected - observed, hit };
 }
 
+/** Promessa e entrega de cada decisão já medida. É o histórico que dá peso a cada fonte. */
+export const historyOf = (cases: readonly Case[]): Measured[] =>
+  cases.flatMap(({ options, decision, result }) => {
+    const option = options.find((candidate) => candidate.id === decision?.option);
+    return option && result ? [{ source: option.source, estimate: option.estimate, actual: result.effect }] : [];
+  });
+
 /** A mesa de decisão: abre caso, guarda a evidência, registra a escolha e confere o resultado. */
 export function openDesk(contingency: number): Desk {
   let cases: Case[] = [];
   let ledger: Entry[] = [];
-  const measured: Measured[] = [];
 
   const write = (day: number, actor: Entry["actor"], kind: Kind, data: Record<string, Value>) => {
     ledger = append(ledger, { day, actor, kind, data });
@@ -214,8 +221,6 @@ export function openDesk(contingency: number): Desk {
       const result = resultOf(item, seen);
       if (!result) continue;
       replace({ ...item, result });
-      const option = item.options.find((candidate) => candidate.id === item.decision?.option);
-      if (option) measured.push({ source: option.source, estimate: option.estimate, actual: result.effect });
       write(seen.day, "system", "measured", {
         case: item.id,
         expected: text(item, result.expected),
@@ -232,6 +237,17 @@ export function openDesk(contingency: number): Desk {
     return last?.module === "align" ? last.delay : 0;
   };
 
+  const find = (id: string): Case => {
+    const item = cases.find((candidate) => candidate.id === id);
+    if (!item) throw new Error(`caso inexistente: ${id}`);
+    return item;
+  };
+  const ahead = (seen: Seen, item: Case, target?: string): number[] => {
+    if (item.module === "nest") return projection(seen, item.line, item.cause);
+    const campaign = seen.campaigns.find(({ id }) => id === item.campaign);
+    return campaign ? [lengthOf(campaign, seen.day, target ?? item.task)] : [];
+  };
+
   return {
     get cases() {
       return cases;
@@ -239,7 +255,7 @@ export function openDesk(contingency: number): Desk {
     get ledger() {
       return ledger;
     },
-    measured,
+    ahead: (seen, id) => ahead(seen, find(id)),
     review(seen) {
       measure(seen);
       for (const line of seen.lines.keys()) {
@@ -253,20 +269,13 @@ export function openDesk(contingency: number): Desk {
       }
     },
     decide(seen, id, choice, by) {
-      const item = cases.find((candidate) => candidate.id === id);
-      if (!item) throw new Error(`caso inexistente: ${id}`);
+      const item = find(id);
       if (item.decision) throw new Error(`caso já decidido: ${id}`);
       const option = item.options.find((candidate) => candidate.id === choice);
       if (!option && choice !== NONE) throw new Error(`opção inexistente: ${choice}`);
-      const campaign = item.module === "align" ? seen.campaigns.find(({ id: other }) => other === item.campaign) : undefined;
-      const ahead =
-        item.module === "nest"
-          ? projection(seen, item.line, item.cause)
-          : campaign
-            ? [lengthOf(campaign, seen.day, option?.target ?? item.task)]
-            : [];
+      const without = ahead(seen, item, option?.target);
       const { cost, estimate } = option ?? { cost: 0, estimate: 0 };
-      const next: Case = { ...item, decision: { day: seen.day, by, option: choice, cost, estimate, projection: ahead } };
+      const next: Case = { ...item, decision: { day: seen.day, by, option: choice, cost, estimate, projection: without } };
       replace(next);
       write(seen.day, by, "decided", {
         case: id,
@@ -274,7 +283,7 @@ export function openDesk(contingency: number): Desk {
         source: option?.source ?? null,
         cost,
         estimate: text(item, estimate),
-        projection: ahead.map((value) => text(item, value)),
+        projection: without.map((value) => text(item, value)),
       });
       return next;
     },

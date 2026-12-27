@@ -1,5 +1,5 @@
 import { type Campaign, exposed, type Task } from "../core/align.ts";
-import { type Desk, NONE, openDesk, type Seen, type Series, series } from "../core/desk.ts";
+import { type Desk, historyOf, NONE, openDesk, type Seen, type Series, series } from "../core/desk.ts";
 import { daily, type MentionRow } from "../core/nest.ts";
 import { clamp, round, sum } from "../core/num.ts";
 import { CAUSES, type Cause, nestPlays, type Source } from "../core/rules.ts";
@@ -33,9 +33,11 @@ export interface Operation {
   /** Decisões do visitante, na ordem. Com o cenário, bastam para refazer tudo. */
   readonly choices: readonly Choice[];
   readonly truth: Truth;
-  readonly measured: readonly Measured[];
+  readonly cases: readonly Case[];
   readonly pending: readonly Case[];
   step(): void;
+  /** Projeção sem ação de um caso aberto. */
+  ahead(id: string): number[];
   decide(id: string, option: string): void;
   view(): Snapshot;
 }
@@ -249,9 +251,11 @@ export function operation(scenario: Scenario): Operation {
     scenario,
     truth,
     choices,
-    measured: desk.measured,
     get day() {
       return day;
+    },
+    get cases() {
+      return desk.cases;
     },
     get pending() {
       return desk.cases.filter((item) => !item.decision);
@@ -263,9 +267,10 @@ export function operation(scenario: Scenario): Operation {
       desk.review(seen());
       if (day >= scenario.today) return;
       for (const item of desk.cases) {
-        if (!item.decision) settle(item.id, history(item, desk.measured) ?? NONE, "team");
+        if (!item.decision) settle(item.id, history(item, historyOf(desk.cases)) ?? NONE, "team");
       }
     },
+    ahead: (id) => desk.ahead(seen(), id),
     decide(id, option) {
       settle(id, option, "visitor");
       choices.push({ id, day, option });
@@ -296,7 +301,7 @@ export function run(scenario: Scenario, until: number, decide: Decider): Operati
   while (world.day < until) {
     world.step();
     for (const item of world.pending) {
-      const choice = decide(item, world.measured);
+      const choice = decide(item, historyOf(world.cases));
       if (choice !== undefined) world.decide(item.id, choice);
     }
   }

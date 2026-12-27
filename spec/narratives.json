@@ -1,0 +1,92 @@
+{
+  "pt": {
+    "up": "O índice de {line} subiu {change} na semana e está em {now}.",
+    "down": "O índice de {line} caiu {change} na semana e está em {now}.",
+    "flat": "O índice de {line} ficou parado na semana, em {now}.",
+    "cause": "A causa que mais pesou foi {cause}, com {points}.",
+    "campaign": "A campanha mais exposta está {delay} fora do prazo, com {exposed} de mídia comprada em risco.",
+    "days": ["{n} dia", "{n} dias"],
+    "points": ["{n} ponto", "{n} pontos"],
+    "causes": {
+      "price": "preço",
+      "service": "atendimento",
+      "quality": "qualidade",
+      "availability": "falta de produto",
+      "delivery": "entrega",
+      "digital": "app e site",
+      "message": "mensagem da campanha"
+    }
+  },
+  "en": {
+    "up": "The {line} index rose {change} over the week and now stands at {now}.",
+    "down": "The {line} index fell {change} over the week and now stands at {now}.",
+    "flat": "The {line} index did not move over the week and stands at {now}.",
+    "cause": "The heaviest cause was {cause}, with {points}.",
+    "campaign": "The most exposed campaign is {delay} behind schedule, with {exposed} of booked media at risk.",
+    "days": ["{n} day", "{n} days"],
+    "points": ["{n} point", "{n} points"],
+    "causes": {
+      "price": "price",
+      "service": "customer service",
+      "quality": "quality",
+      "availability": "stock-out",
+      "delivery": "delivery",
+      "digital": "app and website",
+      "message": "campaign message"
+    }
+  },
+  "es": {
+    "up": "El índice de {line} subió {change} en la semana y está en {now}.",
+    "down": "El índice de {line} cayó {change} en la semana y está en {now}.",
+    "flat": "El índice de {line} no se movió en la semana y está en {now}.",
+    "cause": "La causa que más pesó fue {cause}, con {points}.",
+    "campaign": "La campaña más expuesta lleva {delay} de retraso, con {exposed} de medios comprados en riesgo.",
+    "days": ["{n} día", "{n} días"],
+    "points": ["{n} punto", "{n} puntos"],
+    "causes": {
+      "price": "precio",
+      "service": "atención al cliente",
+      "quality": "calidad",
+      "availability": "falta de producto",
+      "delivery": "entrega",
+      "digital": "app y sitio",
+      "message": "mensaje de la campaña"
+    }
+  },
+  "it": {
+    "up": "L'indice di {line} è salito di {change} nella settimana ed è al {now}.",
+    "down": "L'indice di {line} è sceso di {change} nella settimana ed è al {now}.",
+    "flat": "L'indice di {line} non si è mosso nella settimana ed è al {now}.",
+    "cause": "La causa che ha pesato di più è {cause}, con {points}.",
+    "campaign": "La campagna più esposta ha {delay} di ritardo, con {exposed} di media acquistati a rischio.",
+    "days": ["{n} giorno", "{n} giorni"],
+    "points": ["{n} punto", "{n} punti"],
+    "causes": {
+      "price": "prezzo",
+      "service": "assistenza",
+      "quality": "qualità",
+      "availability": "mancanza di prodotto",
+      "delivery": "consegna",
+      "digital": "app e sito",
+      "message": "messaggio della campagna"
+    }
+  },
+  "fr": {
+    "up": "L'indice {line} a augmenté de {change} sur la semaine et se situe à {now}.",
+    "down": "L'indice {line} a baissé de {change} sur la semaine et se situe à {now}.",
+    "flat": "L'indice {line} n'a pas bougé sur la semaine et se situe à {now}.",
+    "cause": "La cause qui a le plus pesé est {cause}, avec {points}.",
+    "campaign": "La campagne la plus exposée a {delay} de retard, avec {exposed} d'achat média en risque.",
+    "days": ["{n} jour", "{n} jours"],
+    "points": ["{n} point", "{n} points"],
+    "causes": {
+      "price": "prix",
+      "service": "service client",
+      "quality": "qualité",
+      "availability": "rupture de stock",
+      "delivery": "livraison",
+      "digital": "appli et site",
+      "message": "message de la campagne"
+    }
+  }
+}

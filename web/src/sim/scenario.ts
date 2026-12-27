@@ -29,7 +29,7 @@ export type NetworkId = "launch" | "creators" | "performance" | "store";
 
 export interface PlannedCampaign {
   id: string;
-  /** Chave do nome, traduzida na tela. */
+  /** Tipo da campanha, traduzido na tela. */
   name: string;
   network: NetworkId;
   media: Media;
@@ -174,7 +174,7 @@ export function drawCampaign(random: Random, id: string, start: number, line: st
   const cost = Math.round((booked * share * between(random, 0.7, 1.3)) / 1000) * 1000;
   return {
     id,
-    name: `${network}_${whole(random, 1, 3)}`,
+    name: network,
     network,
     media: pick(random, MEDIA_OF[network]),
     line,
