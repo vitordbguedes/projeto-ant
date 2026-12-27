@@ -120,6 +120,14 @@ export function Board({ snapshot, campaign: campaignId, line, from, to, twin }: 
   );
   const projection = (open?.decision?.projection ?? []).map((value, i) => [mid((open?.decision?.day ?? 0) + 1 + i), y(value)] as const);
 
+  /** O nome da campanha sai de cena quando a data de estreia precisa do mesmo espaço. */
+  const caption = campaign ? t.board.align(campaignName(campaign, t)) : "";
+  const airs = campaign ? t.board.launch(t.names.media[campaign.media], fmt.date(campaign.launch)) : "";
+  const launchAt = campaign && campaign.launch >= from && campaign.launch <= to ? x(campaign.launch) : undefined;
+  const airsStart = launchAt === undefined ? width : launchAt - 6 - airs.length * 6.2;
+  const airsAfter = airsStart < gutter;
+  const captionFits = gutter + caption.length * 5.9 < (airsAfter ? (launchAt ?? width) : airsStart);
+
   const mondays = Array.from({ length: to - from + 1 }, (_, i) => from + i).filter((day) => fmt.isMonday(day));
   const everyOther = step * 7 < 54;
 
@@ -166,7 +174,7 @@ export function Board({ snapshot, campaign: campaignId, line, from, to, twin }: 
           <line key={day} x1={x(day)} x2={x(day)} y1={axis} y2={height} className={fmt.isMonday(day) ? "week" : "grid"} />
         ))}
         {mondays.map((day, i) =>
-          (everyOther && i % 2) || x(day) + 40 > width || Math.abs(x(day) - mid(today)) < 46 ? null : (
+          (everyOther && i % 2) || x(day) + 40 > width || (x(day) > mid(today) - 66 && x(day) < mid(today) + 24) ? null : (
             <text key={day} x={x(day) + 3} y={17} className="tick">
               {fmt.date(day)}
             </text>
@@ -176,7 +184,7 @@ export function Board({ snapshot, campaign: campaignId, line, from, to, twin }: 
           <line key={top} x1={0} x2={width} y1={top} y2={top} className="rule" />
         ))}
 
-        <LaneTitle name="Align" text={campaign ? t.board.align(campaignName(campaign, t)) : ""} y={alignTop + 18} gutter={gutter} compact={compact} />
+        <LaneTitle name="Align" text={captionFits ? caption : ""} y={alignTop + 18} gutter={gutter} compact={compact} />
         <LaneTitle name="Nest" text={t.board.nest(t.names.lines[line] ?? line)} y={nestTop + 18} gutter={gutter} compact={compact} />
         <LaneTitle name="Trust" text={t.board.trust} y={trustTop + 18} gutter={gutter} compact={compact} />
 
@@ -237,16 +245,11 @@ export function Board({ snapshot, campaign: campaignId, line, from, to, twin }: 
                 </g>
               );
             })}
-            {campaign.launch >= from && campaign.launch <= to && (
+            {launchAt !== undefined && (
               <g>
-                <line x1={x(campaign.launch)} x2={x(campaign.launch)} y1={alignTop + header - 4} y2={plotBottom} className="launch" />
-                <text
-                  x={x(campaign.launch) - 6}
-                  y={alignTop + 18}
-                  textAnchor="end"
-                  className="mark strong"
-                >
-                  {t.board.launch(t.names.media[campaign.media], fmt.date(campaign.launch))}
+                <line x1={launchAt} x2={launchAt} y1={alignTop + header - 4} y2={plotBottom} className="launch" />
+                <text x={launchAt + (airsAfter ? 6 : -6)} y={alignTop + 18} textAnchor={airsAfter ? "start" : "end"} className="mark strong">
+                  {airs}
                 </text>
               </g>
             )}
@@ -267,11 +270,12 @@ export function Board({ snapshot, campaign: campaignId, line, from, to, twin }: 
           .map((item) => {
             const start = x(clip(item.aired ?? 0));
             const wide = x(clip(Math.min(today + 1, (item.aired ?? 0) + item.flight))) - start;
+            const cut = (item.aired ?? 0) < from;
             return (
               <g key={item.id}>
                 <rect x={start} y={plotBottom + 3} width={Math.max(0, wide)} height={7} fill={`url(#${hatch})`} />
                 {wide > 60 && (
-                  <text x={start - 5} y={plotBottom + 11} textAnchor="end" className="tick">
+                  <text x={cut ? start + wide + 5 : start - 5} y={plotBottom + 11} textAnchor={cut ? "start" : "end"} className="tick">
                     {t.board.onAir(t.names.media[item.media])}
                   </text>
                 )}

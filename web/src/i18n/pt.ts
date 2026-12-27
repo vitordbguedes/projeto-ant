@@ -458,6 +458,7 @@ export const pt = {
       spent: "Gasto em ações",
       hits: "Recomendações que entregaram",
       of: (hits: number, measured: number) => `${hits} de ${measured}`,
+      none: "nada medido ainda",
     },
     week: {
       title: "Resumo da semana",
