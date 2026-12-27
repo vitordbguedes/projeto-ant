@@ -140,7 +140,7 @@ export const pt = {
   names: { tasks, teams, sources, causes, media, lines, channels, campaigns, plays, reports, levels, confidence },
   unit: {
     days,
-    points: (value: string) => `${value} ${value === "1" || value === "1,0" ? "ponto" : "pontos"}`,
+    points: (value: number, text: string) => `${text} ${Math.abs(value) < 2 ? "ponto" : "pontos"}`,
   },
   top: {
     project: "Projeto ANT",
@@ -162,6 +162,7 @@ export const pt = {
     late: (n: number) => `+${days(n)}`,
     limit: "limite",
     onAir: (name: string) => `${name} no ar`,
+    got: (effect: string, promised: string) => `${effect} de ${promised}`,
     twin: "sem a sua decisão",
     projection: "projeção sem ação",
     mentions: "menções",
@@ -199,7 +200,7 @@ export const pt = {
   },
   log: {
     aired: (name: string, late: number, empty: number) =>
-      `${name} entrou no ar${late > 0 ? ` com ${days(late)} de atraso` : " na data"}${empty > 0 ? `, ${days(empty)} antes de o produto chegar` : ""}`,
+      `${name}: no ar ${late > 0 ? `com ${days(late)} de atraso` : "na data"}${empty > 0 ? `, ${days(empty)} antes de o produto chegar` : ""}`,
     openedAlign: (task: string, delay: number) => `Caso aberto: ${task}, ${days(delay)} de atraso`,
     openedNest: (cause: string, index: string) => `Alerta aberto: índice em ${index}, causa ${cause}`,
     decided: (option: string) => `Decisão: ${option}`,
@@ -257,7 +258,7 @@ export const pt = {
     parts: ["Atraso", "Canal", "Prazo"],
     gap: "Dois times, duas histórias",
     gapText: (up: string, down: string, n: number) =>
-      `${up} já avisou que atrasou. ${down} depende dela e ainda diz que está no prazo, sem saber que vai perder ${days(n)}.`,
+      `${up} já avisou que atrasou. ${down} depende dessa entrega e ainda diz que está no prazo, sem saber que vai perder ${days(n)}.`,
   },
   nest: {
     title: "Nest: de onde vem a alta",
@@ -301,6 +302,9 @@ export const pt = {
       math: "Esconder uma conta",
       reset: "Voltar ao original",
     },
+    /** O texto de verdade usa pontos; a troca escreve por cento no lugar, que é outra medida. */
+    unitTrick: [/ pontos?/, "%"] as [RegExp, string],
+    mathTrick: "É quase o dobro de um dia normal.",
     pass: "Pode publicar: todos os números vieram do cálculo.",
     fail: "Não publica",
     issues: {
@@ -319,14 +323,6 @@ export const pt = {
       ["Acerto", "a recomendação entregou ao menos 70% do que estimou"],
       ["Efeito", "projeção sem ação, registrada antes, menos o que aconteceu"],
     ],
-  },
-  week: {
-    index: (line: string, now: string, points: string, up: boolean) =>
-      `O índice de ${line} ${up ? "subiu" : "caiu"} ${points} na semana e está em ${now}.`,
-    flat: (line: string, now: string) => `O índice de ${line} ficou parado na semana, em ${now}.`,
-    cause: (cause: string, points: string) => `A maior causa foi ${cause}, com ${points}.`,
-    campaign: (n: number, exposed: string) =>
-      `O lançamento está ${days(n)} atrasado, com ${exposed} de mídia exposta.`,
   },
   evidence: {
     title: "O que eu testei, e onde o método falha",

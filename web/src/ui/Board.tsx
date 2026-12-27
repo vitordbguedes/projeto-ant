@@ -86,9 +86,9 @@ export function Board({ snapshot, campaign: campaignId, line, from, to, twin }: 
         const start = decision?.day ?? 0;
         const end = result?.day ?? Math.min(today, start);
         const amount = (value: number) => (item.module === "nest" ? fmt.points(value) : fmt.whole(value));
-        const promised = item.module === "nest" ? t.unit.points(amount(decision?.estimate ?? 0)) : t.unit.days(decision?.estimate ?? 0);
+        const promised = item.module === "nest" ? t.unit.points(decision?.estimate ?? 0, amount(decision?.estimate ?? 0)) : t.unit.days(decision?.estimate ?? 0);
         const text =
-          decision?.option === NONE ? t.names.plays.none : result ? `${amount(result.effect)} / ${promised}` : (t.names.plays[decision?.option ?? ""] ?? "");
+          decision?.option === NONE ? t.names.plays.none : result ? t.board.got(amount(result.effect), promised) : (t.names.plays[decision?.option ?? ""] ?? "");
         const label = compact ? `${text}` : `${name}: ${text}`;
         const long = label.length * size;
         const before = mid(end) + 14 + long > width - right;

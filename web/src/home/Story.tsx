@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { NONE } from "../core/desk.ts";
+import type { Entry } from "../core/ledger.ts";
 import { type DailyPoint, daily, detect } from "../core/nest.ts";
 import type { Case, Snapshot } from "../core/snapshot.ts";
 import { useLanguage } from "../i18n/index.tsx";
@@ -76,12 +77,14 @@ export function Story() {
   const ahead = useMemo(() => (item ? world.current?.ahead(item.id) : undefined), [item]);
   const small = width > 0 && width < 980;
   const from = small ? (width < 560 ? TODAY - 7 : TODAY - 18) : TODAY - 35;
-  const entries = snapshot.ledger.filter((entry) => entry.day >= TODAY);
+  const mine = (entry: Entry) =>
+    entry.data["campaign"] === CAMPAIGN || snapshot.cases.some((other) => other.id === entry.data["case"] && other.line === LINE);
+  const entries = snapshot.ledger.filter((entry) => entry.day >= TODAY && mine(entry));
 
   return (
     <div ref={ref} className="story">
       <div className="room">
-        <Board snapshot={snapshot} campaign={CAMPAIGN} line={LINE} from={from} to={END} twin={twin} />
+        <Board snapshot={snapshot} campaign={CAMPAIGN} line={LINE} from={from} to={END + 3} twin={twin} />
         <aside className="side">
           {item ? (
             <CasePanel snapshot={snapshot} item={item} ahead={ahead} onDecide={decide} />
