@@ -1,0 +1,41 @@
+{
+  "decimal": { "pt": ",", "en": ".", "es": ",", "it": ",", "fr": "," },
+  "units": {
+    "pct": ["%", "por cento", "percent", "per cent", "por ciento", "per cento", "pour cent"],
+    "pts": ["pontos percentuais", "percentage points", "puntos porcentuales", "punti percentuali", "points de pourcentage", "pontos", "ponto", "points", "point", "puntos", "punto", "punti", "pts", "pt"],
+    "days": ["dias", "dia", "days", "day", "días", "día", "giorni", "giorno", "jours", "jour"]
+  },
+  "currency": ["R$", "BRL"],
+  "scale": {
+    "mil": 1000, "thousand": 1000, "mila": 1000, "mille": 1000, "k": 1000,
+    "milhão": 1000000, "milhões": 1000000, "mi": 1000000, "million": 1000000, "millones": 1000000, "millón": 1000000, "milione": 1000000, "milioni": 1000000, "millions": 1000000, "m": 1000000
+  },
+  "words": {
+    "pt": { "dois": 2, "duas": 2, "três": 3, "quatro": 4, "cinco": 5, "seis": 6, "sete": 7, "oito": 8, "nove": 9, "dez": 10, "onze": 11, "doze": 12, "quinze": 15, "vinte": 20, "trinta": 30 },
+    "en": { "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "fifteen": 15, "twenty": 20, "thirty": 30 },
+    "es": { "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7, "ocho": 8, "nueve": 9, "diez": 10, "once": 11, "doce": 12, "quince": 15, "veinte": 20, "treinta": 30 },
+    "it": { "due": 2, "tre": 3, "quattro": 4, "cinque": 5, "sei": 6, "sette": 7, "otto": 8, "nove": 9, "dieci": 10, "undici": 11, "dodici": 12, "quindici": 15, "venti": 20, "trenta": 30 },
+    "fr": { "deux": 2, "trois": 3, "quatre": 4, "cinq": 5, "six": 6, "sept": 7, "huit": 8, "neuf": 9, "dix": 10, "onze": 11, "douze": 12, "quinze": 15, "vingt": 20, "trente": 30 }
+  },
+  "math": {
+    "pt": ["dobro", "dobrou", "dobrar", "duplicou", "triplo", "triplicou", "metade", "um terço", "dois terços", "um quarto", "três quartos", "vezes mais", "vezes menos", "vezes maior", "vezes menor"],
+    "en": ["double", "doubled", "twice", "triple", "tripled", "half", "halved", "a third", "one third", "two thirds", "a quarter", "three quarters", "times more", "times less", "times higher", "times lower", "fold"],
+    "es": ["doble", "duplicó", "triple", "triplicó", "mitad", "un tercio", "dos tercios", "un cuarto", "tres cuartos", "veces más", "veces menos", "veces mayor", "veces menor"],
+    "it": ["doppio", "raddoppiato", "triplo", "triplicato", "metà", "dimezzato", "un terzo", "due terzi", "un quarto", "tre quarti", "volte più", "volte meno", "volte superiore", "volte inferiore"],
+    "fr": ["double", "doublé", "triple", "triplé", "moitié", "un tiers", "deux tiers", "un quart", "trois quarts", "fois plus", "fois moins", "fois supérieur", "fois inférieur"]
+  },
+  "up": {
+    "pt": ["subiu", "subiram", "aumentou", "cresceu", "acima", "alta", "piorou"],
+    "en": ["rose", "increased", "grew", "climbed", "above", "up", "worsened"],
+    "es": ["subió", "aumentó", "creció", "encima", "alza", "empeoró"],
+    "it": ["salito", "salita", "aumentato", "aumentata", "cresciuto", "sopra", "peggiorato"],
+    "fr": ["monté", "montée", "augmenté", "progressé", "au-dessus", "hausse", "aggravé"]
+  },
+  "down": {
+    "pt": ["caiu", "caíram", "recuou", "diminuiu", "abaixo", "queda", "melhorou"],
+    "en": ["fell", "dropped", "decreased", "declined", "below", "down", "improved"],
+    "es": ["cayó", "bajó", "disminuyó", "debajo", "caída", "mejoró"],
+    "it": ["sceso", "scesa", "calato", "calata", "diminuito", "sotto", "migliorato"],
+    "fr": ["baissé", "chuté", "reculé", "diminué", "au-dessous", "baisse", "amélioré"]
+  }
+}

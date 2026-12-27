@@ -1,0 +1,76 @@
+{
+  "version": "1.0.0",
+  "align": {
+    "weights": { "delay": 0.4, "channel": 0.35, "deadline": 0.25 },
+    "fullDelayDays": 6,
+    "horizonDays": 30,
+    "channel": { "tv": 92, "ooh": 85, "store": 78, "creators": 70, "digital": 62, "social": 45 },
+    "levels": { "critical": 75, "high": 55, "medium": 35 },
+    "openAt": { "score": 60, "delay": 2 }
+  },
+  "nest": {
+    "causes": ["price", "service", "quality", "availability", "delivery", "digital", "message"],
+    "window": 7,
+    "baseline": 28,
+    "minBaseline": 14,
+    "sigmas": 2,
+    "minMentions": 30,
+    "closeAfter": 3,
+    "wave": { "sigmas": 5, "after": 3, "fall": 0.3 },
+    "curve": [0.6, 1, 1, 0.9, 0.75, 0.62, 0.5, 0.41, 0.34, 0.28, 0.23, 0.19, 0.15, 0.12, 0.1],
+    "curveWeight": 3,
+    "horizon": 7
+  },
+  "trust": {
+    "hitAt": 0.7,
+    "z": 1.6449,
+    "deliveryPriorWeight": 3,
+    "fewMeasured": 5,
+    "repeatWithin": 28,
+    "newDataAt": 0.1
+  },
+  "playbook": {
+    "align": [
+      { "id": "fasttrack", "source": "schedule", "impact": 4, "effort": 2, "cost": 0.04, "recovers": 0.75 },
+      { "id": "split", "source": "sales", "impact": 5, "effort": 4, "cost": 0.12, "recovers": 0.75, "needs": "stock" },
+      { "id": "scope", "source": "agency", "impact": 3, "effort": 2, "cost": 0, "recovers": 0.5 }
+    ],
+    "nest": {
+      "price": [
+        { "id": "price_value", "source": "listening", "impact": 3, "effort": 2, "cost": 0.03, "share": 0.25 },
+        { "id": "price_base", "source": "sales", "impact": 4, "effort": 3, "cost": 0.08, "share": 0.4 },
+        { "id": "price_match", "source": "sales", "impact": 5, "effort": 4, "cost": 0.16, "share": 0.55 }
+      ],
+      "service": [
+        { "id": "service_team", "source": "desk", "impact": 5, "effort": 3, "cost": 0.1, "share": 0.5 },
+        { "id": "service_script", "source": "desk", "impact": 3, "effort": 1, "cost": 0, "share": 0.25 },
+        { "id": "service_public", "source": "listening", "impact": 3, "effort": 2, "cost": 0.01, "share": 0.25 }
+      ],
+      "quality": [
+        { "id": "quality_batch", "source": "desk", "impact": 5, "effort": 4, "cost": 0.12, "share": 0.55 },
+        { "id": "quality_swap", "source": "desk", "impact": 4, "effort": 2, "cost": 0.08, "share": 0.4 },
+        { "id": "quality_note", "source": "listening", "impact": 2, "effort": 1, "cost": 0, "share": 0.2 }
+      ],
+      "availability": [
+        { "id": "stock_restock", "source": "sales", "impact": 5, "effort": 4, "cost": 0.14, "share": 0.6 },
+        { "id": "stock_notice", "source": "listening", "impact": 3, "effort": 1, "cost": 0, "share": 0.25 },
+        { "id": "stock_media", "source": "schedule", "impact": 4, "effort": 2, "cost": 0.05, "share": 0.35 }
+      ],
+      "delivery": [
+        { "id": "delivery_peak", "source": "sales", "impact": 5, "effort": 4, "cost": 0.14, "share": 0.55 },
+        { "id": "delivery_notice", "source": "desk", "impact": 3, "effort": 1, "cost": 0, "share": 0.25 },
+        { "id": "delivery_voucher", "source": "desk", "impact": 3, "effort": 2, "cost": 0.07, "share": 0.3 }
+      ],
+      "digital": [
+        { "id": "digital_fix", "source": "desk", "impact": 5, "effort": 3, "cost": 0.06, "share": 0.6 },
+        { "id": "digital_status", "source": "listening", "impact": 3, "effort": 1, "cost": 0, "share": 0.25 },
+        { "id": "digital_desk", "source": "desk", "impact": 4, "effort": 3, "cost": 0.1, "share": 0.35 }
+      ],
+      "message": [
+        { "id": "message_reply", "source": "listening", "impact": 4, "effort": 2, "cost": 0, "share": 0.4 },
+        { "id": "message_edit", "source": "agency", "impact": 4, "effort": 3, "cost": 0.05, "share": 0.45 },
+        { "id": "message_pause", "source": "schedule", "impact": 4, "effort": 2, "cost": 0.05, "share": 0.35 }
+      ]
+    }
+  }
+}
