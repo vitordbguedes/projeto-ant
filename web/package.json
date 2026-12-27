@@ -13,7 +13,9 @@
     "types": "tsc --noEmit",
     "lint": "biome check .",
     "format": "biome check --write .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "evidencia": "node ../evidencia/rodar.ts",
+    "evidencia:conferir": "node ../evidencia/rodar.ts --conferir"
   },
   "dependencies": {
     "@fontsource-variable/ibm-plex-sans": "^6.0.0",
