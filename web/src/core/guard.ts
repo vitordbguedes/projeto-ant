@@ -57,7 +57,7 @@ function suffix(rest: string): { scale: number; unit?: Unit; length: number } {
   let length = 0;
   let scale = 1;
   const eat = (word: string): boolean => {
-    const gap = tail.length - tail.trimStart().length;
+    const gap = /^[\s-]*/.exec(tail)?.[0].length ?? 0;
     const after = tail.slice(gap);
     if (!after.startsWith(word) || (LETTER.test(word) && LETTER.test(after[word.length] ?? " "))) return false;
     length += gap + word.length;
@@ -107,19 +107,31 @@ export function numbersIn(text: string, lang: Lang): Found[] {
 const matches = (found: Found, fact: Fact) =>
   round(Math.abs(fact.value) / found.scale, found.digits) === round(found.value, found.digits);
 
-/** Trecho da frase em volta de uma posição. Vírgula decimal e ponto de milhar não encerram frase. */
-function sentenceAt(text: string, at: number): string {
+/** Começo e fim da frase em volta de uma posição. Vírgula decimal e ponto de milhar não encerram frase. */
+function sentenceAt(text: string, at: number): [start: number, end: number] {
   const ends = [...text.matchAll(/[.;!?](?=\s|$)/g)].map((match) => match.index);
-  const start = ends.filter((end) => end < at).at(-1) ?? -1;
-  const stop = ends.find((end) => end >= at) ?? text.length;
-  return text.slice(start + 1, stop);
+  return [(ends.filter((end) => end < at).at(-1) ?? -1) + 1, ends.find((end) => end >= at) ?? text.length];
 }
 
-const has = (text: string, words: readonly string[]) => !wordsIn(text, words).next().done;
+/** Para que lado a frase diz que o número foi: vale a palavra de direção mais perto dele. Zero quando não há nenhuma. */
+function directionAt(text: string, lang: Lang, found: Found): number {
+  const [start, end] = sentenceAt(text, found.at);
+  const near = ([sign, words]: [number, readonly string[]]) =>
+    [...wordsIn(text, words)].flatMap(({ word, at }) => {
+      if (at < start || at >= end) return [];
+      return [{ sign, distance: at < found.at ? found.at - at - word.length : at - found.at - found.text.length }];
+    });
+  const words: [number, readonly string[]][] = [
+    [1, lexicon.up[lang]],
+    [-1, lexicon.down[lang]],
+  ];
+  return words.flatMap(near).sort((a, b) => a.distance - b.distance)[0]?.sign ?? 0;
+}
 
 /**
  * Confere um texto contra os números que o código calculou. O modelo escreve, o código decide se publica:
- * número que não está na lista, unidade trocada, direção invertida e conta escondida em palavra reprovam o texto.
+ * número que não está na lista, unidade trocada ou ausente, direção invertida e conta escondida em palavra
+ * reprovam o texto. Na dúvida, reprova: uma variação sem palavra de direção conhecida também não passa.
  */
 export function check(draft: Draft): Issue[] {
   const { text, lang, facts } = draft;
@@ -131,19 +143,16 @@ export function check(draft: Draft): Issue[] {
       issues.push({ kind: "number", text: found.text, at: found.at });
       continue;
     }
-    const right = same.filter((fact) => found.unit === undefined || fact.unit === found.unit);
+    const right = same.filter((fact) => fact.unit === (found.unit ?? "count"));
     if (right.length === 0) {
       issues.push({ kind: "unit", text: found.text, at: found.at });
       continue;
     }
     const signed = right.filter((fact) => fact.signed && fact.value !== 0);
-    if (signed.length > 0 && signed.length === right.length) {
-      const near = sentenceAt(text, found.at);
-      const up = has(near, lexicon.up[lang]);
-      const down = has(near, lexicon.down[lang]);
-      const wrong = signed.every((fact) => (fact.value > 0 ? down && !up : up && !down));
-      if (wrong) issues.push({ kind: "direction", text: found.text, at: found.at });
-    }
+    if (signed.length === 0) continue;
+    const told = directionAt(text, lang, found);
+    const agrees = signed.some((fact) => Math.sign(fact.value) === told);
+    if (!agrees && (told !== 0 || signed.length === right.length)) issues.push({ kind: "direction", text: found.text, at: found.at });
   }
   for (const { word, at } of wordsIn(text, lexicon.math[lang])) {
     issues.push({ kind: "math", text: text.slice(at, at + word.length), at });

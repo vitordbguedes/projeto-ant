@@ -6,36 +6,33 @@
     "days": ["dias", "dia", "days", "day", "días", "día", "giorni", "giorno", "jours", "jour"]
   },
   "currency": ["R$", "BRL"],
-  "scale": {
-    "mil": 1000, "thousand": 1000, "mila": 1000, "mille": 1000, "k": 1000,
-    "milhão": 1000000, "milhões": 1000000, "mi": 1000000, "million": 1000000, "millones": 1000000, "millón": 1000000, "milione": 1000000, "milioni": 1000000, "millions": 1000000, "m": 1000000
-  },
+  "scale": { "mil": 1000, "thousand": 1000, "mila": 1000, "mille": 1000, "k": 1000, "milhão": 1000000, "milhões": 1000000, "mi": 1000000, "million": 1000000, "millones": 1000000, "millón": 1000000, "milione": 1000000, "milioni": 1000000, "millions": 1000000, "m": 1000000 },
   "words": {
-    "pt": { "dois": 2, "duas": 2, "três": 3, "quatro": 4, "cinco": 5, "seis": 6, "sete": 7, "oito": 8, "nove": 9, "dez": 10, "onze": 11, "doze": 12, "quinze": 15, "vinte": 20, "trinta": 30 },
-    "en": { "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "fifteen": 15, "twenty": 20, "thirty": 30 },
-    "es": { "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7, "ocho": 8, "nueve": 9, "diez": 10, "once": 11, "doce": 12, "quince": 15, "veinte": 20, "treinta": 30 },
-    "it": { "due": 2, "tre": 3, "quattro": 4, "cinque": 5, "sei": 6, "sette": 7, "otto": 8, "nove": 9, "dieci": 10, "undici": 11, "dodici": 12, "quindici": 15, "venti": 20, "trenta": 30 },
-    "fr": { "deux": 2, "trois": 3, "quatre": 4, "cinq": 5, "six": 6, "sept": 7, "huit": 8, "neuf": 9, "dix": 10, "onze": 11, "douze": 12, "quinze": 15, "vingt": 20, "trente": 30 }
+    "pt": { "dois": 2, "duas": 2, "três": 3, "quatro": 4, "cinco": 5, "seis": 6, "sete": 7, "oito": 8, "nove": 9, "dez": 10, "onze": 11, "doze": 12, "quinze": 15, "vinte": 20, "trinta": 30, "treze": 13, "catorze": 14, "quatorze": 14, "dezesseis": 16, "dezessete": 17, "dezoito": 18, "dezenove": 19, "quarenta": 40, "cinquenta": 50, "sessenta": 60, "setenta": 70, "oitenta": 80, "noventa": 90, "cem": 100 },
+    "en": { "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "fifteen": 15, "twenty": 20, "thirty": 30, "thirteen": 13, "fourteen": 14, "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90, "hundred": 100 },
+    "es": { "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7, "ocho": 8, "nueve": 9, "diez": 10, "once": 11, "doce": 12, "quince": 15, "veinte": 20, "treinta": 30, "trece": 13, "catorce": 14, "dieciséis": 16, "diecisiete": 17, "dieciocho": 18, "diecinueve": 19, "cuarenta": 40, "cincuenta": 50, "sesenta": 60, "setenta": 70, "ochenta": 80, "noventa": 90, "cien": 100 },
+    "it": { "due": 2, "tre": 3, "quattro": 4, "cinque": 5, "sei": 6, "sette": 7, "otto": 8, "nove": 9, "dieci": 10, "undici": 11, "dodici": 12, "quindici": 15, "venti": 20, "trenta": 30, "tredici": 13, "quattordici": 14, "sedici": 16, "diciassette": 17, "diciotto": 18, "diciannove": 19, "quaranta": 40, "cinquanta": 50, "sessanta": 60, "settanta": 70, "ottanta": 80, "novanta": 90, "cento": 100 },
+    "fr": { "deux": 2, "trois": 3, "quatre": 4, "cinq": 5, "six": 6, "sept": 7, "huit": 8, "neuf": 9, "dix": 10, "onze": 11, "douze": 12, "quinze": 15, "vingt": 20, "trente": 30, "treize": 13, "quatorze": 14, "seize": 16, "quarante": 40, "cinquante": 50, "soixante": 60, "cent": 100 }
   },
   "math": {
-    "pt": ["dobro", "dobrou", "dobrar", "duplicou", "triplo", "triplicou", "metade", "um terço", "dois terços", "um quarto", "três quartos", "vezes mais", "vezes menos", "vezes maior", "vezes menor"],
-    "en": ["double", "doubled", "twice", "triple", "tripled", "half", "halved", "a third", "one third", "two thirds", "a quarter", "three quarters", "times more", "times less", "times higher", "times lower", "fold"],
-    "es": ["doble", "duplicó", "triple", "triplicó", "mitad", "un tercio", "dos tercios", "un cuarto", "tres cuartos", "veces más", "veces menos", "veces mayor", "veces menor"],
-    "it": ["doppio", "raddoppiato", "triplo", "triplicato", "metà", "dimezzato", "un terzo", "due terzi", "un quarto", "tre quarti", "volte più", "volte meno", "volte superiore", "volte inferiore"],
-    "fr": ["double", "doublé", "triple", "triplé", "moitié", "un tiers", "deux tiers", "un quart", "trois quarts", "fois plus", "fois moins", "fois supérieur", "fois inférieur"]
+    "pt": ["dobro", "dobrou", "dobrar", "duplicou", "triplo", "triplicou", "metade", "um terço", "dois terços", "um quarto", "três quartos", "vezes mais", "vezes menos", "vezes maior", "vezes menor", "em cada"],
+    "en": ["double", "doubled", "twice", "triple", "tripled", "half", "halved", "a third", "one third", "two thirds", "a quarter", "three quarters", "times more", "times less", "times higher", "times lower", "fold", "one in", "out of"],
+    "es": ["doble", "duplicó", "triple", "triplicó", "mitad", "un tercio", "dos tercios", "un cuarto", "tres cuartos", "veces más", "veces menos", "veces mayor", "veces menor", "de cada"],
+    "it": ["doppio", "raddoppiato", "triplo", "triplicato", "metà", "dimezzato", "un terzo", "due terzi", "un quarto", "tre quarti", "volte più", "volte meno", "volte superiore", "volte inferiore", "su dieci", "su cinque", "su quattro", "su tre", "su due"],
+    "fr": ["double", "doublé", "triple", "triplé", "moitié", "un tiers", "deux tiers", "un quart", "trois quarts", "fois plus", "fois moins", "fois supérieur", "fois inférieur", "sur dix", "sur cinq", "sur quatre", "sur trois", "sur deux"]
   },
   "up": {
-    "pt": ["subiu", "subiram", "aumentou", "cresceu", "acima", "alta", "piorou"],
-    "en": ["rose", "increased", "grew", "climbed", "above", "up", "worsened"],
-    "es": ["subió", "aumentó", "creció", "encima", "alza", "empeoró"],
-    "it": ["salito", "salita", "aumentato", "aumentata", "cresciuto", "sopra", "peggiorato"],
-    "fr": ["monté", "montée", "augmenté", "progressé", "au-dessus", "hausse", "aggravé"]
+    "pt": ["subiu", "subiram", "subir", "subindo", "aumentou", "aumentaram", "aumentar", "aumento", "cresceu", "crescer", "crescimento", "avançou", "avanço", "disparou", "saltou", "acima", "alta", "piorou", "piora"],
+    "en": ["rose", "rise", "rising", "risen", "increased", "increase", "grew", "growth", "climbed", "climb", "jumped", "jump", "surged", "surge", "above", "up", "worsened"],
+    "es": ["subió", "subieron", "subir", "subida", "aumentó", "aumentar", "aumento", "creció", "crecer", "crecimiento", "avanzó", "avance", "disparó", "saltó", "encima", "alza", "empeoró"],
+    "it": ["salito", "salita", "salire", "aumentato", "aumentata", "aumentare", "aumento", "cresciuto", "cresciuta", "crescita", "balzato", "rialzo", "sopra", "peggiorato"],
+    "fr": ["monté", "montée", "monter", "augmenté", "augmentation", "augmenter", "progressé", "progression", "grimpé", "bondi", "au-dessus", "hausse", "aggravé"]
   },
   "down": {
-    "pt": ["caiu", "caíram", "recuou", "diminuiu", "abaixo", "queda", "melhorou"],
-    "en": ["fell", "dropped", "decreased", "declined", "below", "down", "improved"],
-    "es": ["cayó", "bajó", "disminuyó", "debajo", "caída", "mejoró"],
-    "it": ["sceso", "scesa", "calato", "calata", "diminuito", "sotto", "migliorato"],
-    "fr": ["baissé", "chuté", "reculé", "diminué", "au-dessous", "baisse", "amélioré"]
+    "pt": ["caiu", "caíram", "cair", "caindo", "recuou", "recuar", "recuo", "diminuiu", "diminuir", "diminuição", "reduziu", "redução", "baixou", "despencou", "desabou", "abaixo", "queda", "melhorou", "melhora"],
+    "en": ["fell", "fall", "falling", "fallen", "dropped", "drop", "decreased", "decrease", "declined", "decline", "slipped", "plunged", "plunge", "below", "down", "improved"],
+    "es": ["cayó", "cayeron", "caer", "caída", "bajó", "bajar", "bajada", "disminuyó", "disminución", "redujo", "reducción", "retrocedió", "desplomó", "debajo", "mejoró"],
+    "it": ["sceso", "scesa", "scendere", "calato", "calata", "calo", "diminuito", "diminuzione", "ridotto", "riduzione", "crollato", "crollo", "sotto", "migliorato"],
+    "fr": ["baissé", "baisser", "baisse", "chuté", "chute", "reculé", "recul", "diminué", "diminution", "réduit", "réduction", "effondré", "au-dessous", "amélioré"]
   }
 }
