@@ -21,7 +21,7 @@ function cafeSerra(): Scenario {
     {
       ...none,
       id: "loja",
-      name: "store_2",
+      name: "store",
       network: "store",
       media: "store",
       line: "ground",
@@ -33,7 +33,7 @@ function cafeSerra(): Scenario {
     {
       ...none,
       id: "criadores",
-      name: "creators_1",
+      name: "creators",
       network: "creators",
       media: "creators",
       line: "beans",
@@ -44,7 +44,7 @@ function cafeSerra(): Scenario {
     {
       ...none,
       id: "gelado",
-      name: "launch_1",
+      name: "launch",
       network: "launch",
       media: "tv",
       line: "iced",
@@ -56,7 +56,7 @@ function cafeSerra(): Scenario {
     {
       ...none,
       id: "verao",
-      name: "performance_1",
+      name: "performance",
       network: "performance",
       media: "social",
       line: "beans",

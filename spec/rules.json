@@ -52,8 +52,8 @@
         { "id": "quality_note", "source": "listening", "impact": 2, "effort": 1, "cost": 0, "share": 0.2 }
       ],
       "availability": [
-        { "id": "stock_restock", "source": "sales", "impact": 5, "effort": 4, "cost": 0.14, "share": 0.6 },
-        { "id": "stock_notice", "source": "listening", "impact": 3, "effort": 1, "cost": 0, "share": 0.25 },
+        { "id": "stock_restock", "source": "sales", "impact": 5, "effort": 2, "cost": 0.14, "share": 0.6 },
+        { "id": "stock_notice", "source": "listening", "impact": 2, "effort": 1, "cost": 0, "share": 0.25 },
         { "id": "stock_media", "source": "schedule", "impact": 4, "effort": 2, "cost": 0.05, "share": 0.35 }
       ],
       "delivery": [
