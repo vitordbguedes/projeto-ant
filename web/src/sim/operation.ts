@@ -62,6 +62,16 @@ const NOT_NEEDED_TO_AIR = ["stock", "page", "crm"];
 /** Dias antes do início em que a campanha já aparece no calendário. */
 const NOTICE = 14;
 const WEEK = [1.04, 1.06, 1.03, 1.02, 1, 0.9, 0.86];
+/** Crise nenhuma vem de uma causa só: quem não achou o produto também reclama do atendimento. */
+const SPILL: Record<Cause, Partial<Record<Cause, number>>> = {
+  price: { message: 0.12, service: 0.06 },
+  service: { digital: 0.1, delivery: 0.08 },
+  quality: { service: 0.18, availability: 0.05 },
+  availability: { service: 0.14, message: 0.1 },
+  delivery: { service: 0.2, digital: 0.05 },
+  digital: { service: 0.18 },
+  message: { price: 0.1, quality: 0.08 },
+};
 
 /** Força de um evento num dia: sobe em um dia, fica de pé enquanto a causa existe e esfria aos poucos. */
 function strength(event: TrueEvent, day: number): number {
@@ -194,8 +204,12 @@ export function operation(scenario: Scenario): Operation {
       const wobble = Math.exp(normal(random) * 0.07);
       const base = clamp(((company.negative * line.tilt) / lineTilt + moved) * wobble, 0.01, 0.6);
       const extra = new Map<Cause, number>();
+      const raise = (cause: Cause, by: number) => extra.set(cause, (extra.get(cause) ?? 0) + by);
       for (const event of active) {
-        extra.set(event.cause, (extra.get(event.cause) ?? 0) + event.size * event.left * strength(event, day));
+        const size = event.size * event.left * strength(event, day);
+        const spilled = Object.entries(SPILL[event.cause]) as [Cause, number][];
+        for (const [cause, share] of spilled) raise(cause, size * share);
+        raise(event.cause, size * (1 - sum(spilled, ([, share]) => share)));
       }
 
       const today = company.channels.map((channel): MentionRow => {

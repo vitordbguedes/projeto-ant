@@ -49,7 +49,7 @@ export function CasePanel({ snapshot, item, ahead = [], onDecide }: Props) {
   );
 
   function promise(owner: Case, option: Option): string {
-    return owner.module === "align" ? t.desk.recovers(option.estimate) : t.desk.removes(t.unit.points(fmt.points(option.estimate)));
+    return owner.module === "align" ? t.desk.recovers(option.estimate) : t.desk.removes(t.unit.points(option.estimate, fmt.points(option.estimate)));
   }
 
   function Record({ option }: { option: Option }) {
@@ -78,7 +78,7 @@ function CaseText({ snapshot, item, ahead }: { snapshot: Snapshot; item: Case; a
             fmt.percent(item.value),
             fmt.percent(item.center),
             t.names.causes[item.cause],
-            t.unit.points(fmt.points(item.points)),
+            t.unit.points(item.points, fmt.points(item.points)),
             fmt.percent(mean),
           )}
         </p>

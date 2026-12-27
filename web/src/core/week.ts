@@ -43,6 +43,8 @@ export function weekOf(snapshot: Snapshot): Week | undefined {
 }
 
 const LOCALE: Record<Lang, string> = { pt: "pt-BR", en: "en-GB", es: "es-ES", it: "it-IT", fr: "fr-FR" };
+/** Em português e francês o plural só começa no 2: "1,5 ponto". Nas outras línguas, só o 1 é singular. */
+export const isOne = (lang: Lang, value: number): boolean => (lang === "pt" || lang === "fr" ? value < 2 : value === 1);
 const fill = (template: string, values: Record<string, string>) =>
   template.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? `{${key}}`);
 
@@ -55,7 +57,7 @@ export function narrate(week: Week, lang: Lang, lineName: string): Draft {
   const plain = (value: number, digits = 0) =>
     value.toLocaleString(LOCALE[lang], { minimumFractionDigits: digits, maximumFractionDigits: digits, useGrouping: "always" as unknown as boolean });
   const count = ([one, many]: string[], value: number, digits = 0) =>
-    fill((value === 1 ? one : many) ?? "", { n: plain(value, digits) });
+    fill((isOne(lang, value) ? one : many) ?? "", { n: plain(value, digits) });
   const change = Math.abs(week.change);
   const points = Math.abs(week.points);
   const values = {
