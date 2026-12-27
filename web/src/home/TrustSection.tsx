@@ -100,8 +100,8 @@ export function TrustSection({ snapshot, heading = true }: { snapshot: Snapshot;
 }
 
 function Interval({ low, high, rate }: { low: number; high: number; rate: number | null }) {
-  const { fmt } = useLanguage();
-  const text = `${fmt.percent(low * 100)} a ${fmt.percent(high * 100)}`;
+  const { t, fmt } = useLanguage();
+  const text = t.trust.range(fmt.percent(low * 100), fmt.percent(high * 100));
   return (
     <svg viewBox="0 0 200 22" className="interval" role="img" aria-label={text}>
       <title>{text}</title>

@@ -5,6 +5,7 @@ import { replay } from "../sim/operation.ts";
 import { preset, TODAY } from "../sim/presets.ts";
 import { REPO, Top } from "../ui/Top.tsx";
 import { AlignSection } from "./AlignSection.tsx";
+import { EvidenceSection } from "./EvidenceSection.tsx";
 import { NestSection } from "./NestSection.tsx";
 import { RuleSection } from "./RuleSection.tsx";
 import { Story } from "./Story.tsx";
@@ -61,6 +62,7 @@ export function Home() {
         <NestSection snapshot={example} />
         <TrustSection snapshot={example} />
         <RuleSection snapshot={crisis} />
+        <EvidenceSection />
 
         <section className="module" id="limites">
           <div className="split even">

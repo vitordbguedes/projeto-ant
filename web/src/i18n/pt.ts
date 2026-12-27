@@ -281,6 +281,7 @@ export const pt = {
     record: "Acertos",
     interval: "Taxa de acerto, com intervalo de 90%",
     reading: "Leitura",
+    range: (low: string, high: string) => `de ${low} a ${high}`,
     ledger: "O livro não aceita rasura",
     ledgerText: "Cada registro carrega o hash do anterior. Mude o custo de uma decisão antiga e confira o livro de novo.",
     tamper: (seq: number) => `Mudar o custo no registro ${seq}`,
@@ -327,6 +328,80 @@ export const pt = {
   evidence: {
     title: "O que eu testei, e onde o método falha",
     text: "Com dados simulados eu conheço a verdade de cada operação e posso conferir o método contra ela. Isso testa a regra. Não prova resultado em nenhuma empresa.",
+    how: "Como os testes foram feitos",
+    alarm: {
+      question: "Quando vale a pena avisar?",
+      answer: (n: { crises: string; operations: string; fixed: string; first: string; right: string }) =>
+        `Foram ${n.crises} crises em ${n.operations} operações simuladas. Um limite fixo em 30% quase nunca erra, mas percebe só ${n.fixed} das crises em três dias. Avisar no primeiro dia fora do normal percebe ${n.first}, e apenas ${n.right} desses alertas são crise de verdade.`,
+      changed: (caught: string, right: string) =>
+        `O ANT espera o segundo dia seguido acima do limite. Percebe ${caught} das crises em três dias e ${right} dos alertas são reais.`,
+      x: "alertas que eram crise de verdade",
+      y: "crises percebidas em até 3 dias",
+      rules: { fixo: "limite fixo em 30%", semana: "30% acima da semana anterior", um_dia: "um dia fora do normal", ant: "dois dias seguidos (ANT)" },
+      read: (caught: string, right: string) => `percebe ${caught}, acerta ${right}`,
+    },
+    queue: {
+      question: "Por onde começar quando não dá para cuidar de tudo?",
+      answer: (n: { queues: string; score: string; budget: string }) =>
+        `Em ${n.queues} filas de 12 campanhas, agi só nas três primeiras. O meu score de risco protegeu ${n.score} da mídia que se perderia, menos do que ordenar pela verba (${n.budget}), porque ele não olha para dinheiro.`,
+      changed: (value: string, best: string) =>
+        `O score passou a decidir só o que entra na fila. A ordem vem da mídia exposta, que protege ${value}. Quem soubesse o futuro chegaria a ${best}.`,
+      caption: "Mídia protegida ao agir em 3 de cada 12 campanhas",
+      orders: {
+        perfeita: "Sabendo o futuro",
+        exposta: "Mídia exposta (ANT)",
+        verba: "Maior verba",
+        risco: "Score de risco",
+        quem_reclama: "Quem avisou atraso",
+        sem_ordem: "Sorteio",
+        prazo: "O que vence antes",
+      },
+    },
+    effect: {
+      question: "Comparar antes e depois diz se a ação funcionou?",
+      answer: (n: { cases: string; before: string }) =>
+        `Não. Em ${n.cases} crises em que ninguém fez nada, comparar antes e depois diria que a ação funcionou em ${n.before}. A crise esfria sozinha e a melhora parece mérito de alguém.`,
+      changed: (lucky: string) =>
+        `O ANT registra a projeção antes da decisão e mede contra ela. Ainda aprova ${lucky} por acaso, então um acerto isolado não serve de prova.`,
+      caption: "Casos em que o método diz que a ação funcionou",
+      method: "Método",
+      idle: "Ninguém agiu",
+      acted: "Alguém agiu",
+      rows: {
+        verdade: "O que aconteceu de verdade",
+        projecao: "Projeção registrada (ANT)",
+        semana_seguinte: "Uma semana depois",
+        antes_e_depois: "Antes e depois",
+      },
+    },
+    sources: {
+      question: "Quando dá para confiar numa fonte?",
+      answer: (n: { ten: string; luck: string; most: string }) =>
+        `Com 10 decisões medidas, a fonte em primeiro lugar está entre as melhores em ${n.ten} das vezes. No sorteio seriam ${n.luck}. Para chegar a ${n.most} são precisas 40.`,
+      changed: "O ANT mostra o intervalo inteiro e escreve “poucas medições” enquanto não dá para concluir. A ordem usa o pior caso, para não premiar quem só foi medido duas vezes.",
+      caption: "Vezes em que o primeiro lugar está entre as melhores fontes",
+      x: "decisões medidas",
+      lines: { intervalo: "pior caso do intervalo (ANT)", simples: "taxa simples", acaso: "sorteio" },
+    },
+    guard: {
+      question: "A conferência pega número errado de verdade?",
+      answer: (n: { used: string; fresh: string; caught: string }) =>
+        `Escrevi ${n.used} frases erradas em cinco línguas para montar a regra e outras ${n.fresh} depois, sem mexer mais nela. Das novas, ${n.caught} foram barradas. Passaram as que escondem a quantidade em palavra, como “a maioria”.`,
+      changed: "Número certo numa frase com o sentido errado também passa. Por isso o texto sai como rascunho e alguém lê antes de publicar.",
+      caption: "Frases barradas pela conferência",
+      type: "Tipo de frase",
+      used: "Usadas na regra",
+      fresh: "Escritas depois",
+      count: (caught: string, total: string) => `${caught} de ${total}`,
+      kinds: {
+        inventado: "Número inventado",
+        unidade: "Unidade trocada",
+        direcao: "Direção invertida",
+        conta: "Conta escondida",
+        sentido: "Número certo, sentido errado",
+        certo: "Frase correta",
+      },
+    },
   },
   limits: {
     title: "Limites",
