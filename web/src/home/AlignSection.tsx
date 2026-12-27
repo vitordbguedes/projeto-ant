@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { type Campaign, disagreements, impact, risk, schedule } from "../core/align.ts";
 import { rules } from "../core/rules.ts";
-import { useLanguage } from "../i18n/index.tsx";
+import { lower, useLanguage } from "../i18n/index.tsx";
 import { Network } from "../ui/Network.tsx";
 
 /** Atrase uma tarefa e veja até onde o atraso anda: quem é atingido, quanto dinheiro fica exposto e como o risco muda. */
@@ -77,7 +77,7 @@ export function AlignSection({ campaign, today, heading = true }: { campaign: Ca
           {result.moved.length > 0 ? (
             <ul className="lines">
               {result.moved.map((item) => (
-                <li key={item.id}>{t.align.moved(t.names.teams[item.team], (t.names.tasks[item.id] ?? item.id).toLowerCase(), item.days)}</li>
+                <li key={item.id}>{t.align.moved(t.names.teams[item.team], lower(t.names.tasks[item.id] ?? item.id), item.days)}</li>
               ))}
             </ul>
           ) : (

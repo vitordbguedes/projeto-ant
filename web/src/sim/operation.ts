@@ -322,13 +322,14 @@ export function run(scenario: Scenario, until: number, decide: Decider): Operati
   return world;
 }
 
-/** Refaz uma operação a partir das escolhas. É o que sustenta o link compartilhado e o "voltar e escolher outra". */
+/** Refaz uma operação a partir das escolhas. Sustenta o link compartilhado, que pode chegar com escolha que não existe mais. */
 export function replay(scenario: Scenario, until: number, choices: readonly Choice[]): Operation {
   const world = operation(scenario);
   while (world.day < until) {
     world.step();
-    for (const choice of choices) {
-      if (choice.day === world.day && world.pending.some((item) => item.id === choice.id)) world.decide(choice.id, choice.option);
+    for (const { id, day, option } of choices) {
+      const item = day === world.day ? world.pending.find((other) => other.id === id) : undefined;
+      if (item && (option === NONE || item.options.some((other) => other.id === option))) world.decide(id, option);
     }
   }
   return world;

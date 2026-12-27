@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { historyOf } from "../core/desk.ts";
 import { type Entry, verify } from "../core/ledger.ts";
+import type { Source } from "../core/rules.ts";
 import type { Snapshot } from "../core/snapshot.ts";
 import { confidence, ranking } from "../core/trust.ts";
 import { useLanguage } from "../i18n/index.tsx";
@@ -8,11 +9,19 @@ import { describe } from "../ui/Ledger.tsx";
 
 const SHOWN = 7;
 
+interface Props {
+  snapshot: Snapshot;
+  heading?: boolean;
+  /** Taxa real de cada fonte. Só o simulador conhece, e só aparece se alguém pedir o gabarito. */
+  truth?: Readonly<Record<Source, number>>;
+}
+
 /** Quem acerta, com o intervalo à vista, e o livro que denuncia quem mexe num registro antigo. */
-export function TrustSection({ snapshot, heading = true }: { snapshot: Snapshot; heading?: boolean }) {
+export function TrustSection({ snapshot, heading = true, truth }: Props) {
   const { t, fmt } = useLanguage();
   const records = ranking(historyOf(snapshot.cases));
   const [forged, setForged] = useState<Entry[]>();
+  const [answers, setAnswers] = useState(false);
   const ledger = forged ?? snapshot.ledger;
   const check = verify(ledger);
   const shown = ledger.slice(-SHOWN);
@@ -35,6 +44,7 @@ export function TrustSection({ snapshot, heading = true }: { snapshot: Snapshot;
         </div>
       )}
       <div className="split even">
+        <div>
         <table className="sources">
           <thead>
             <tr>
@@ -56,12 +66,19 @@ export function TrustSection({ snapshot, heading = true }: { snapshot: Snapshot;
                   {record.hits}/{record.measured}
                 </td>
                 <td>
-                  <Interval low={record.low} high={record.high} rate={record.rate} />
+                  <Interval low={record.low} high={record.high} rate={record.rate} truth={answers ? truth?.[record.source] : undefined} />
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
+        {truth && (
+          <label className="check">
+            <input type="checkbox" checked={answers} onChange={(event) => setAnswers(event.target.checked)} />
+            {t.room.truth}
+          </label>
+        )}
+        </div>
         <div>
           <h3>{t.trust.ledger}</h3>
           <p>{t.trust.ledgerText}</p>
@@ -99,17 +116,19 @@ export function TrustSection({ snapshot, heading = true }: { snapshot: Snapshot;
   );
 }
 
-function Interval({ low, high, rate }: { low: number; high: number; rate: number | null }) {
+function Interval({ low, high, rate, truth }: { low: number; high: number; rate: number | null; truth?: number | undefined }) {
   const { t, fmt } = useLanguage();
-  const text = t.trust.range(fmt.percent(low * 100), fmt.percent(high * 100));
+  const range = t.trust.range(fmt.percent(low * 100), fmt.percent(high * 100));
+  const text = truth === undefined ? range : `${range}, ${t.room.truthMark(fmt.percent(truth * 100))}`;
   return (
     <svg viewBox="0 0 200 22" className="interval" role="img" aria-label={text}>
       <title>{text}</title>
       {[0, 50, 100].map((mark) => (
-        <line key={mark} x1={4 + mark * 1.92} x2={4 + mark * 1.92} y1={2} y2={20} className="mark" />
+        <line key={mark} x1={6 + mark * 1.88} x2={6 + mark * 1.88} y1={2} y2={20} className="mark" />
       ))}
-      <line x1={4 + low * 192} x2={4 + high * 192} y1={11} y2={11} className={rate === null ? "span none" : "span"} />
-      {rate !== null && <circle cx={4 + rate * 192} cy={11} r={5} />}
+      <line x1={6 + low * 188} x2={6 + high * 188} y1={11} y2={11} className={rate === null ? "span none" : "span"} />
+      {rate !== null && <circle cx={6 + rate * 188} cy={11} r={5} />}
+      {truth !== undefined && <line x1={6 + truth * 188} x2={6 + truth * 188} y1={1} y2={21} className="truth" />}
     </svg>
   );
 }

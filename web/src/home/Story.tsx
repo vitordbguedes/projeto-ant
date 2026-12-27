@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { toHash } from "../app/link.ts";
 import { NONE } from "../core/desk.ts";
 import type { Entry } from "../core/ledger.ts";
 import { type DailyPoint, daily, detect } from "../core/nest.ts";
@@ -99,7 +100,9 @@ export function Story() {
                   <button type="button" className="solid" onClick={again}>
                     {t.desk.again}
                   </button>
-                  <a href="#operacao">{t.desk.open}</a>
+                  <a href={toHash("sala", { company: "cafe-serra", day: snapshot.today, choices: [...(world.current?.choices ?? [])] })}>
+                    {t.desk.open}
+                  </a>
                 </p>
               )}
             </section>

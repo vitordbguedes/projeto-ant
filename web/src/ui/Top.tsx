@@ -3,7 +3,7 @@ import { LANG_NAMES, LANGS, portfolio, useLanguage } from "../i18n/index.tsx";
 
 export const REPO = "https://github.com/vitordbguedes/projeto-ant";
 
-export function Top() {
+export function Top({ page = "home" }: { page?: "home" | "room" }) {
   const { t, lang, setLang } = useLanguage();
   return (
     <header className="top">
@@ -17,8 +17,8 @@ export function Top() {
         </a>
       </p>
       <nav>
-        <a href="#operacao" className="wide">
-          {t.top.room}
+        <a href={page === "home" ? "#operacao" : "#inicio"} className="wide">
+          {page === "home" ? t.top.room : t.top.case}
         </a>
         <a href={REPO}>{t.top.code}</a>
         <label>

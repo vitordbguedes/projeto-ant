@@ -12,6 +12,7 @@ export interface Week {
   now: number;
   /** Variação do índice de 7 dias em pontos, com sinal. */
   change: number;
+  /** A causa que mais puxou o índice para o lado em que ele foi. */
   cause: Cause;
   points: number;
   delay: number;
@@ -26,7 +27,8 @@ export function weekOf(snapshot: Snapshot): Week | undefined {
     const before = pool(points.slice(0, window));
     const now = pool(points.slice(window));
     const [a, b] = [rate(before), rate(now)];
-    const [top] = decompose(before, now);
+    const parts = decompose(before, now);
+    const top = (rate(now) ?? 0) >= (rate(before) ?? 0) ? parts[0] : parts.at(-1);
     if (a === null || b === null || !top) return [];
     return [{ line, now: round(b), change: round(b - a, 1), cause: top.cause, points: round(top.points, 1) }];
   });
@@ -67,7 +69,7 @@ export function narrate(week: Week, lang: Lang, lineName: string): Draft {
     cause: words.causes[week.cause],
     points: count(words.points, points, Number.isInteger(points) ? 0 : 1),
     delay: count(words.days, week.delay),
-    exposed: `R$ ${plain(week.exposed)}`,
+    exposed: `R$\u00a0${plain(week.exposed)}`,
   };
   const facts: Fact[] = [
     { value: week.now, unit: "pct" },

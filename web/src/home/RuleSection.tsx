@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { check, type Issue } from "../core/guard.ts";
 import type { Snapshot } from "../core/snapshot.ts";
 import { narrate, type Week, weekOf } from "../core/week.ts";
-import { useLanguage } from "../i18n/index.tsx";
+import { lower, useLanguage } from "../i18n/index.tsx";
 
 type Trick = "number" | "unit" | "direction" | "math" | "reset";
 const TRICKS: readonly Trick[] = ["number", "unit", "direction", "math", "reset"];
@@ -11,7 +11,7 @@ const TRICKS: readonly Trick[] = ["number", "unit", "direction", "math", "reset"
 export function RuleSection({ snapshot }: { snapshot: Snapshot }) {
   const { t, lang } = useLanguage();
   const week = useMemo(() => weekOf(snapshot), [snapshot]) as Week;
-  const line = (t.names.lines[week.line] ?? week.line).toLowerCase();
+  const line = lower(t.names.lines[week.line] ?? week.line);
   const original = useMemo(() => narrate(week, lang, line), [week, lang, line]);
   const [text, setText] = useState(original.text);
   useEffect(() => setText(original.text), [original]);

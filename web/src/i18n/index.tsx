@@ -111,6 +111,9 @@ export function useLanguage(): Language {
   return value;
 }
 
+/** Nome no meio da frase: só a primeira letra baixa, para "Fluxo de CRM" não virar "fluxo de crm". */
+export const lower = (name: string): string => name.replace(/^\p{Lu}(?=\p{Ll})/u, (letter) => letter.toLowerCase());
+
 /** Endereço do portfólio na língua de quem está lendo. */
 export const portfolio = (lang: Lang): string =>
   `https://vitordbguedes.github.io/vitor-guedes-portfolio/${lang === "pt" ? "" : `${lang}/`}`;
