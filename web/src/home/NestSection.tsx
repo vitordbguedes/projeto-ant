@@ -40,7 +40,7 @@ export function NestSection({ snapshot, heading = true }: { snapshot: Snapshot; 
   if (!item || !reading) return null;
   const widest = Math.max(...reading.causes.map((part) => Math.abs(part.points)), 1);
   const total = sum(reading.causes, (part) => part.points);
-  const signed = (value: number) => `${value >= 0.05 ? "+" : ""}${fmt.points(Math.abs(value) < 0.05 ? 0 : value)}`;
+  const signed = (value: number) => `${value >= 0.05 ? "+" : value <= -0.05 ? "−" : ""}${fmt.points(Math.abs(value))}`;
 
   return (
     <section className="module" id="nest">

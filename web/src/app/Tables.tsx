@@ -169,7 +169,7 @@ export function ScoreTable({ snapshot, nobody }: { snapshot: Snapshot; nobody: S
         [score.lost, fmt.money(own.lost), fmt.money(nobody.lost)],
         [score.alert, fmt.whole(own.alertDays), fmt.whole(nobody.alertDays)],
         [score.spent, fmt.money(own.spent), fmt.money(0)],
-        [score.hits, score.of(own.hits, own.measured), ""],
+        [score.hits, own.measured > 0 ? score.of(own.hits, own.measured) : score.none, ""],
       ]
     : [];
   return (
