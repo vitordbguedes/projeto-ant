@@ -97,6 +97,11 @@ export function LanguageProvider({ day0, children }: { day0: string; children: R
       } catch {
         // Navegação privada pode recusar o armazenamento. A troca vale para esta visita.
       }
+      const url = new URL(location.href);
+      if (url.searchParams.has("lang")) {
+        url.searchParams.set("lang", next);
+        history.replaceState(null, "", url);
+      }
       setLang(next);
     };
     return { ...loaded, fmt: formatters(loaded.lang, day0), setLang: change };
