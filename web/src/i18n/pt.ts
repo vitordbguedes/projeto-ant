@@ -154,6 +154,11 @@ export const pt = {
     title: "O jurídico atrasou quatro dias. O que você faz?",
     lead: "O ANT é uma sala de operação para marketing: mostra quem o atraso atinge, espera a sua decisão e mede o que ela entregou. A marca de café é fictícia e os dados são simulados.",
   },
+  model: {
+    label: "Maquete animada do cronograma do lançamento do café gelado, com um bloco por tarefa e uma faixa por time",
+    caption: (n: number, launch: string, end: string) =>
+      `Maquete do lançamento do café gelado, com dados simulados. Cada faixa é um time e cada bloco é uma tarefa ao longo do tempo. O jurídico precisa de mais ${days(n)}: o atraso empurra as tarefas que dependem dele e as ergue na mesma medida, e a última só termina em ${end}, depois de a TV entrar no ar em ${launch}.`,
+  },
   board: {
     align: (name: string) => `${name}, com o caminho crítico em vermelho`,
     nest: (line: string) => `${line}: menções negativas por dia, em %`,

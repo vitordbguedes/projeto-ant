@@ -136,6 +136,11 @@ export const es: Dictionary = {
     title: "Legal se retrasó cuatro días. ¿Qué haces?",
     lead: "ANT es una sala de operaciones para marketing: muestra a quién afecta el retraso, espera tu decisión y mide lo que logró. La marca de café es ficticia y los datos son simulados.",
   },
+  model: {
+    label: "Maqueta animada del cronograma del lanzamiento del café frío, con un bloque por tarea y una franja por equipo",
+    caption: (n: number, launch: string, end: string) =>
+      `Maqueta del lanzamiento del café frío, con datos simulados. Cada franja es un equipo y cada bloque es una tarea a lo largo del tiempo. Legal necesita ${days(n)} más: el retraso empuja las tareas que dependen de esa área y las eleva en la misma medida, y la última solo termina el ${end}, después de que la TV salga al aire el ${launch}.`,
+  },
   board: {
     align: (name) => `${name}, con la ruta crítica en rojo`,
     nest: (line) => `${line}: menciones negativas por día, en %`,
