@@ -670,6 +670,11 @@ tbody th {
     font-size: 1rem;
   }
 
+  .top {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
   .top .wide {
     display: none;
   }
@@ -1593,9 +1598,15 @@ footer :focus-visible {
   line-height: 1.45;
 }
 
-/* Texto corrido alinhado dos dois lados. A hifenização segue o lang da página, que muda com o idioma. */
-:where(.hero, .intro, .split, .finding, .case, .desk section, .company, footer) :where(p:not(.actions)),
-:where(.model figcaption) {
-  text-align: justify;
-  hyphens: auto;
+/*
+ * Texto corrido alinhado dos dois lados. A hifenização segue o lang da página, que muda com o idioma.
+ * Abaixo de 360px a linha fica curta demais e os buracos entre as palavras aparecem.
+ */
+@media (min-width: 360px) {
+  :where(.hero, .intro, .split, .finding, .case, .desk section, .company, footer) :where(p:not(.actions)),
+  :where(.model figcaption) {
+    text-align: justify;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
 }

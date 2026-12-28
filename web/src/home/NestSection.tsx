@@ -90,28 +90,30 @@ export function NestSection({ snapshot, heading = true }: { snapshot: Snapshot; 
         <div>
           <h3>{t.nest.channels}</h3>
           <p>{t.nest.channelsText}</p>
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">{t.nest.channel}</th>
-                <th scope="col" className="num">
-                  {t.nest.worse}
-                </th>
-                <th scope="col" className="num">
-                  {t.nest.louder}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {reading.channels.map((part) => (
-                <tr key={part.group}>
-                  <th scope="row">{t.names.channels[part.group] ?? part.group}</th>
-                  <td className="num">{signed(part.rate)}</td>
-                  <td className="num">{signed(part.mix)}</td>
+          <div className="wide-table">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">{t.nest.channel}</th>
+                  <th scope="col" className="num">
+                    {t.nest.worse}
+                  </th>
+                  <th scope="col" className="num">
+                    {t.nest.louder}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {reading.channels.map((part) => (
+                  <tr key={part.group}>
+                    <th scope="row">{t.names.channels[part.group] ?? part.group}</th>
+                    <td className="num">{signed(part.rate)}</td>
+                    <td className="num">{signed(part.mix)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
