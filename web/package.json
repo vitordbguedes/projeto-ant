@@ -1,6 +1,6 @@
 {
   "name": "projeto-ant-web",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -15,7 +15,8 @@
     "format": "biome check --write .",
     "test": "vitest run",
     "evidencia": "node ../evidencia/rodar.ts",
-    "evidencia:conferir": "node ../evidencia/rodar.ts --conferir"
+    "evidencia:conferir": "node ../evidencia/rodar.ts --conferir",
+    "test:navegador": "playwright test"
   },
   "dependencies": {
     "@fontsource-variable/ibm-plex-sans": "^6.0.0",

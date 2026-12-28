@@ -1,0 +1,62 @@
+# Arquitetura
+
+## Visão geral
+
+```mermaid
+flowchart LR
+  subgraph produz[Quem produz os dados]
+    sim[Simulador com semente]
+  end
+  subgraph motor[Motor, sem tela e sem rede]
+    align[Align<br/>caminho crítico]
+    nest[Nest<br/>carta de controle]
+    desk[Mesa de decisão]
+    trust[Trust<br/>histórico das fontes]
+    livro[Livro de auditoria]
+  end
+  spec[(spec/<br/>pesos e regras)] --> motor
+  sim -->|campanhas e menções| align
+  sim -->|contagens por dia| nest
+  align -->|falta de estoque prevista| nest
+  align --> desk
+  nest --> desk
+  trust -->|taxa de acerto| desk
+  desk -->|caso, escolha, medição| livro
+  livro --> trust
+  motor -->|Snapshot| telas[Telas]
+  pessoa((Pessoa)) -->|decide| desk
+  telas --> pessoa
+```
+
+## O contrato
+
+`Snapshot` ([`web/src/core/snapshot.ts`](../web/src/core/snapshot.ts)) é o único formato que as telas leem: campanhas, menções, casos, livro e verba. Quem produz os dados não aparece nas telas, e por isso trocar o simulador por outra origem não muda nenhuma delas.
+
+## Um dia na operação
+
+1. O dia avança. Os times relatam as tarefas e as menções do dia entram na série.
+2. A mesa mede as decisões que venceram: 7 dias depois, no Nest; quando a tarefa termina, no Align.
+3. A mesa abre os casos novos. No Nest, no segundo dia seguido acima do limite. No Align, com risco de 60 ou mais e pelo menos 2 dias de atraso.
+4. A pessoa escolhe uma saída. A projeção sem ação é gravada no livro **antes** da escolha valer.
+5. Nada mais acontece sem uma pessoa. O sistema não executa ação nenhuma sozinho.
+
+## Partes
+
+| Parte | Arquivo | Ideia central |
+|---|---|---|
+| Cronograma | `core/align.ts` | CPM com o realizado. O plano sai das durações combinadas; a previsão, do que já aconteceu e do que falta segundo cada time |
+| Carta de controle | `core/nest.ts` | O limite muda com o volume do dia. Dias de alerta ficam fora da base, para a crise não virar o novo normal |
+| Causa | `core/nest.ts` | A variação do índice se divide entre as causas sem sobra. Por canal, separa "falaram pior" de "falaram mais" (Kitagawa) |
+| Projeção | `core/nest.ts` | A altura da crise vem dos dias observados e a forma, das crises já encerradas. Se falta estoque, o prazo vem do cronograma |
+| Mesa | `core/desk.ts` | Abre caso, guarda evidência, registra a escolha, confere o resultado |
+| Confiança | `core/trust.ts` | Intervalo de Wilson de 90%. Duas de duas não passa na frente de catorze de dezoito |
+| Livro | `core/ledger.ts` | Cada registro leva o hash SHA-256 do anterior. Alterar, tirar ou trocar um de lugar quebra a sequência |
+| Verificador | `core/guard.ts` | Compara cada número do texto com os dados, a unidade e a direção |
+
+## Por que o resultado se repete
+
+O sorteio do simulador é uma função do lugar e do dia, e não uma sequência. Duas operações com a mesma empresa só diferem no que a decisão mudou. É isso que permite mostrar a operação "sem a sua escolha" ao lado da sua, e que faz um link com as decisões abrir sempre a mesma história.
+
+## O que o livro garante, e o que não garante
+
+A sequência de hashes mostra que o livro foi alterado depois de escrito. Ela não impede que alguém com acesso reescreva o livro inteiro, do começo ao fim. Para isso é preciso guardar o último hash fora do sistema.
