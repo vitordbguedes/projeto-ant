@@ -11,6 +11,7 @@ import { Board, campaignName, useWidth } from "../ui/Board.tsx";
 import { CasePanel, titleOf } from "../ui/CasePanel.tsx";
 import { DayTable } from "../ui/DayTable.tsx";
 import { LedgerList } from "../ui/Ledger.tsx";
+import { CopyrightBand } from "../ui/Signature.tsx";
 import { Top } from "../ui/Top.tsx";
 import { CompanyForm } from "./CompanyForm.tsx";
 import { LedgerView } from "./LedgerView.tsx";
@@ -195,6 +196,9 @@ export function Room() {
         </div>
         <p className="source">{t.room.source}</p>
       </main>
+      <footer className="slim">
+        <CopyrightBand />
+      </footer>
     </>
   );
 
