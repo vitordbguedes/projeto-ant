@@ -151,8 +151,8 @@ export const pt = {
     skip: "Pular para o conteúdo",
   },
   signature: {
-    by: "por",
-    copyright: "© 2026 Vitor Guedes · Projeto ANT, projeto autoral. Todos os direitos reservados.",
+    by: "Projeto de Vitor Guedes",
+    copyright: "© 2026 Vitor Guedes. Todos os direitos reservados.",
     portfolio: "Portfólio",
     links: "Vitor Guedes na rede",
   },
@@ -505,7 +505,7 @@ export const pt = {
     items: [
       "Os dados são simulados. Nenhuma empresa usa o ANT e nenhum número desta página é resultado de mercado.",
       "A projeção erra em casos isolados. Por isso a taxa de acerto de uma fonte só ganha peso depois de várias medições.",
-      "A causa de cada menção chega classificada na importação. Ler o texto e classificar ainda não faz parte do produto.",
+      "A causa de cada menção já chega classificada. Ler o texto e classificar ainda não faz parte do produto.",
       "Rede social mostra quem fala, e quem fala não representa todos os clientes.",
       "Os pesos do risco são uma hipótese de negócio minha. Ficam abertos num arquivo para cada operação ajustar.",
     ],
@@ -518,14 +518,14 @@ export const pt = {
     rows: {
       state: ["Estado", "MVP em desenvolvimento"],
       period: ["Período", "Desde janeiro de 2025"],
-      role: ["Papel", "Conceito, regra de negócio, decisão de produto e construção com Claude Code"],
-      stack: ["Stack", "React, TypeScript, Python, FastAPI e PostgreSQL"],
+      role: ["Papel", "Conceito, regra de negócio, decisão de produto e validação"],
+      stack: ["Stack", "React, TypeScript e Vite. O motor roda inteiro no navegador"],
       data: ["Dados", "Simulados, com empresas fictícias"],
-      tests: ["Testes", "Tipos, lint, testes de unidade, paridade entre as duas linguagens e navegador, a cada envio"],
+      tests: ["Testes", "Tipos, testes de unidade do motor e cinco experimentos que qualquer pessoa pode repetir"],
       code: ["Código", "github.com/vitordbguedes/projeto-ant"],
     },
     footer:
-      "Projeto autoral de Vitor Guedes. Construído com Claude Code; a regra de negócio, a decisão de produto e a validação são minhas.",
+      "Construído com agentes de IA; a regra de negócio, a decisão de produto e a validação são minhas.",
   },
 };
 

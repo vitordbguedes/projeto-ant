@@ -133,8 +133,8 @@ export const es: Dictionary = {
     skip: "Saltar al contenido",
   },
   signature: {
-    by: "de",
-    copyright: "© 2026 Vitor Guedes · Projeto ANT, proyecto de autoría propia. Todos los derechos reservados.",
+    by: "Proyecto de Vitor Guedes",
+    copyright: "© 2026 Vitor Guedes. Todos los derechos reservados.",
     portfolio: "Portafolio",
     links: "Vitor Guedes en la red",
   },
@@ -494,7 +494,7 @@ export const es: Dictionary = {
     items: [
       "Los datos son simulados. Ninguna empresa usa ANT y ningún número de esta página es un resultado de mercado.",
       "La proyección falla en casos aislados. Por eso la tasa de acierto de una fuente solo gana peso después de varias mediciones.",
-      "La causa de cada mención llega clasificada en la importación. Leer el texto y clasificarlo todavía no forma parte del producto.",
+      "La causa de cada mención ya llega clasificada. Leer el texto y clasificarlo todavía no forma parte del producto.",
       "Las redes sociales muestran a quien habla, y quien habla no representa a todos los clientes.",
       "Los pesos del riesgo son una hipótesis de negocio mía. Están abiertos en un archivo para que cada operación los ajuste.",
     ],
@@ -507,13 +507,13 @@ export const es: Dictionary = {
     rows: {
       state: ["Estado", "MVP en desarrollo"],
       period: ["Período", "Desde enero de 2025"],
-      role: ["Rol", "Concepto, reglas de negocio, decisiones de producto y construcción con Claude Code"],
-      stack: ["Stack", "React, TypeScript, Python, FastAPI y PostgreSQL"],
+      role: ["Rol", "Concepto, reglas de negocio, decisiones de producto y validación"],
+      stack: ["Stack", "React, TypeScript y Vite. El motor corre completo en el navegador"],
       data: ["Datos", "Simulados, con empresas ficticias"],
-      tests: ["Pruebas", "Tipos, lint, pruebas unitarias, paridad entre los dos lenguajes y navegador, en cada envío"],
+      tests: ["Pruebas", "Tipos, pruebas unitarias del motor y cinco experimentos que cualquiera puede repetir"],
       code: ["Código", "github.com/vitordbguedes/projeto-ant"],
     },
     footer:
-      "Proyecto propio de Vitor Guedes. Construido con Claude Code; las reglas de negocio, las decisiones de producto y la validación son mías.",
+      "Construido con agentes de IA; las reglas de negocio, las decisiones de producto y la validación son mías.",
   },
 };

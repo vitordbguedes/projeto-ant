@@ -120,8 +120,8 @@ export const en: Dictionary = {
     skip: "Skip to content",
   },
   signature: {
-    by: "by",
-    copyright: "© 2026 Vitor Guedes · Projeto ANT, an original project. All rights reserved.",
+    by: "A project by Vitor Guedes",
+    copyright: "© 2026 Vitor Guedes. All rights reserved.",
     portfolio: "Portfolio",
     links: "Vitor Guedes online",
   },
@@ -471,7 +471,7 @@ export const en: Dictionary = {
     items: [
       "The data is simulated. No company uses ANT and no number on this page is a market result.",
       "The projection misses in individual cases. That is why a source's hit rate only gains weight after several measurements.",
-      "The cause of each mention arrives already classified in the import. Reading and classifying the text is not part of the product yet.",
+      "The cause of each mention arrives already classified. Reading and classifying the text is not part of the product yet.",
       "Social media shows who speaks, and those who speak do not represent every customer.",
       "The risk weights are my own business hypothesis. They sit in an open file for each operation to adjust.",
     ],
@@ -484,13 +484,13 @@ export const en: Dictionary = {
     rows: {
       state: ["Status", "MVP in development"],
       period: ["Period", "Since January 2025"],
-      role: ["Role", "Concept, business rules, product decisions and building with Claude Code"],
-      stack: ["Stack", "React, TypeScript, Python, FastAPI and PostgreSQL"],
+      role: ["Role", "Concept, business rules, product decisions and validation"],
+      stack: ["Stack", "React, TypeScript and Vite. The whole engine runs in the browser"],
       data: ["Data", "Simulated, with fictional companies"],
-      tests: ["Tests", "Types, lint, unit tests, parity between the two languages and browser, on every push"],
+      tests: ["Tests", "Types, unit tests of the engine and five experiments anyone can repeat"],
       code: ["Code", "github.com/vitordbguedes/projeto-ant"],
     },
     footer:
-      "An original project by Vitor Guedes. Built with Claude Code; the business rules, the product decisions and the validation are mine.",
+      "Built with AI agents; the business rules, the product decisions and the validation are mine.",
   },
 };
