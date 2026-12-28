@@ -165,14 +165,17 @@ export function place(model: Model, sheet: Sheet, share: number): Placed[] {
 /** De onde se olha a maquete: 0 é a planta, vista de cima; 1 é a maquete, vista de lado. */
 export interface Camera {
   tilt: number;
-  /** Giro extra, em radianos, vindo do ponteiro. */
-  turn: number;
   width: number;
   height: number;
   /** Pixels livres acima da maquete, para as etiquetas do atraso. */
   top: number;
   /** Quanto a folha achata vista de lado. Numa tela estreita ela achata menos, para as faixas não se colarem. */
   flatten?: number;
+  /**
+   * Inclinação e giro extras, em radianos, vindos do ponteiro. Não entram no encaixe: a maquete
+   * gira em torno do próprio centro sem mudar de tamanho.
+   */
+  lean?: { tilt: number; turn: number };
 }
 
 export interface Projection {
@@ -188,33 +191,51 @@ export interface Projection {
 const TURN = (-12 * Math.PI) / 180;
 const FLATTEN = 0.54;
 const RISE = 0.85;
-const PAD = 0.03;
+/** Folga do encaixe. Cobre o que o giro do ponteiro empurra para fora. */
+const PAD = 0.06;
 
-export function project(sheet: Sheet, { tilt, turn, width, height: full, top: room, flatten = FLATTEN }: Camera): Projection {
-  const height = full - room;
+function pose(sheet: Sheet, tilt: number, turn: number, flatten: number) {
   const angle = TURN * tilt + turn;
   const squash = mix(1, flatten, tilt);
   const cos = Math.cos(angle);
   const sin = Math.sin(angle);
-  const corners = [
-    [0, 0],
-    [sheet.width, 0],
-    [sheet.width, sheet.depth],
-    [0, sheet.depth],
-  ].map(([x = 0, y = 0]) => [x * cos - y * sin, (x * sin + y * cos) * squash] as const);
+  const place = (x: number, y: number) => [x * cos - y * sin, (x * sin + y * cos) * squash] as const;
+  const corners = [place(0, 0), place(sheet.width, 0), place(sheet.width, sheet.depth), place(0, sheet.depth)];
   const xs = corners.map(([x]) => x);
   const ys = corners.map(([, y]) => y);
-  const left = Math.min(...xs);
-  const top = Math.min(...ys);
-  const spanX = Math.max(...xs) - left;
-  const spanY = Math.max(...ys) - top;
-  const headroom = sheet.peak * RISE * tilt;
-  const slab = SIZE.slab * tilt;
-  const scale = Math.min(width / spanX, height / (spanY + headroom + slab)) * (1 - PAD);
-  const offsetX = (width - spanX * scale) / 2 - left * scale;
-  const offsetY = room + (height - (spanY + headroom + slab) * scale) / 2 + (headroom - top) * scale;
   return {
-    plane: [cos * scale, sin * squash * scale, -sin * scale, cos * squash * scale, offsetX, offsetY],
+    tilt,
+    cos,
+    sin,
+    squash,
+    center: place(sheet.width / 2, sheet.depth / 2),
+    left: Math.min(...xs),
+    top: Math.min(...ys),
+    spanX: Math.max(...xs) - Math.min(...xs),
+    spanY: Math.max(...ys) - Math.min(...ys),
+    headroom: sheet.peak * RISE * tilt,
+    slab: SIZE.slab * tilt,
+  };
+}
+
+export function project(sheet: Sheet, camera: Camera): Projection {
+  const { width, top: room, flatten = FLATTEN, lean = { tilt: 0, turn: 0 } } = camera;
+  const height = camera.height - room;
+  const base = pose(sheet, camera.tilt, 0, flatten);
+  const tall = base.spanY + base.headroom + base.slab;
+  const scale = Math.min(width / base.spanX, height / tall) * (1 - PAD);
+  const centerX = (width - base.spanX * scale) / 2 + (base.center[0] - base.left) * scale;
+  const centerY = room + (height - tall * scale) / 2 + (base.headroom + base.center[1] - base.top) * scale;
+  const { cos, sin, squash, tilt, center } = pose(sheet, clamp(camera.tilt + lean.tilt, 0, 1), lean.turn, flatten);
+  return {
+    plane: [
+      cos * scale,
+      sin * squash * scale,
+      -sin * scale,
+      cos * squash * scale,
+      centerX - center[0] * scale,
+      centerY - center[1] * scale,
+    ],
     rise: RISE * scale * tilt,
     sin,
     cos,
