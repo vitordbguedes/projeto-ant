@@ -150,6 +150,12 @@ export const pt = {
     case: "Estudo de caso",
     skip: "Pular para o conteúdo",
   },
+  signature: {
+    by: "por",
+    copyright: "© 2026 Vitor Guedes · Projeto ANT, projeto autoral. Todos os direitos reservados.",
+    portfolio: "Portfólio",
+    links: "Vitor Guedes na rede",
+  },
   hero: {
     title: "O jurídico atrasou quatro dias. O que você faz?",
     lead: "O ANT é uma sala de operação para marketing: mostra quem o atraso atinge, espera a sua decisão e mede o que ela entregou. A marca de café é fictícia e os dados são simulados.",
