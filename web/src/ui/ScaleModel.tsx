@@ -9,7 +9,7 @@ import { drawModel, type Palette, readPalette, type Words } from "./reliefCanvas
 const NARROW = 560;
 /** Espaço acima da maquete para as etiquetas do atraso. */
 const FLAGS = 36;
-const TURN_REACH = (8 * Math.PI) / 180;
+const TURN_REACH = (6 * Math.PI) / 180;
 const TILT_REACH = 0.14;
 /** Quanto do caminho até o ponteiro a maquete anda a cada quadro. */
 const FOLLOW = 0.06;
@@ -46,14 +46,15 @@ export function ScaleModel({ campaign, today }: { campaign: Campaign; today: num
       const cause = model.blocks.find((block) => block.task === model.cause);
       const sheet = sheetOf(model, compact && cause ? cause.forecast[0] - 1 : undefined);
       const { moment, pointer } = shown.current;
-      const tilt = clamp(moment.tilt - pointer.y * TILT_REACH, 0, 1);
+      const lean = { tilt: -pointer.y * TILT_REACH, turn: pointer.x * TURN_REACH };
+      const tilt = clamp(moment.tilt + lean.tilt, 0, 1);
       const projection = project(sheet, {
-        tilt,
-        turn: pointer.x * TURN_REACH,
+        tilt: moment.tilt,
         width,
         height,
         top: FLAGS,
         flatten: compact ? 0.68 : undefined,
+        lean,
       });
       const words: Words = {
         team: (row) => {

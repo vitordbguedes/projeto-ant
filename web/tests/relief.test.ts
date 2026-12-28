@@ -63,7 +63,7 @@ describe("maquete do cronograma", () => {
 
   it("encaixa a folha inteira na tela, de cima e de lado", () => {
     for (const tilt of [0, 0.5, 1]) {
-      const camera = { tilt, turn: 0, width: 800, height: 360, top: 36 };
+      const camera = { tilt, width: 800, height: 360, top: 36 };
       const projection = project(sheet, camera);
       const corners = [
         toScreen(projection, 0, 0, tilt === 0 ? 0 : sheet.peak),
@@ -80,8 +80,38 @@ describe("maquete do cronograma", () => {
     }
   });
 
+  it("gira com o ponteiro em torno do centro, sem mudar de tamanho nem sair da tela", () => {
+    const camera = { tilt: 1, width: 800, height: 360, top: 36 };
+    const still = project(sheet, camera);
+    const middle = (projection: typeof still) => toScreen(projection, sheet.width / 2, sheet.depth / 2);
+    const reach = (3 * Math.PI) / 180;
+    for (const lean of [
+      { tilt: 0.07, turn: reach },
+      { tilt: -0.07, turn: -reach },
+      { tilt: 0.07, turn: -reach },
+      { tilt: -0.07, turn: reach },
+    ]) {
+      const leaned = project(sheet, { ...camera, lean });
+      expect(Math.hypot(leaned.plane[0], leaned.plane[2])).toBeCloseTo(Math.hypot(still.plane[0], still.plane[2]), 6);
+      expect(middle(leaned)[0]).toBeCloseTo(middle(still)[0], 6);
+      expect(middle(leaned)[1]).toBeCloseTo(middle(still)[1], 6);
+      for (const [x, y, z] of [
+        [0, 0, sheet.peak],
+        [sheet.width, 0, sheet.peak],
+        [sheet.width, sheet.depth, -SIZE.slab],
+        [0, sheet.depth, -SIZE.slab],
+      ] as const) {
+        const [px, py] = toScreen(leaned, x, y, z);
+        expect(px).toBeGreaterThanOrEqual(0);
+        expect(px).toBeLessThanOrEqual(camera.width);
+        expect(py).toBeGreaterThanOrEqual(0);
+        expect(py).toBeLessThanOrEqual(camera.height);
+      }
+    }
+  });
+
   it("pinta do fundo para a frente", () => {
-    const projection = project(sheet, { tilt: 1, turn: 0, width: 800, height: 360, top: 36 });
+    const projection = project(sheet, { tilt: 1, width: 800, height: 360, top: 36 });
     const rows = paintOrder(place(model, sheet, 1), projection).map((item) => item.block.row);
     expect(rows).toEqual([...rows].sort((a, b) => a - b));
   });
