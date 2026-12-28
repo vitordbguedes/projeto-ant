@@ -171,11 +171,25 @@ button {
   border-left: 1px solid var(--week);
 }
 
-.top select {
+.langs {
+  display: flex;
+  gap: 14px;
+  color: var(--ink-3);
+}
+
+.langs button {
   border: 0;
   background: transparent;
   padding: 10px 0;
-  cursor: pointer;
+  color: inherit;
+}
+
+.langs button:hover,
+.langs button[aria-current] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
 }
 
 /* primeira tela */
@@ -658,6 +672,10 @@ tbody th {
 
   .top .wide {
     display: none;
+  }
+
+  .langs {
+    gap: 10px;
   }
 
   .hero {
