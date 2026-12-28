@@ -115,34 +115,36 @@ export function EvidenceSection() {
       >
         <figure>
           <figcaption>{guard.caption}</figcaption>
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">{guard.type}</th>
-                <th scope="col" className="num">
-                  {guard.used}
-                </th>
-                <th scope="col" className="num">
-                  {guard.fresh}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {(Object.keys(guard.kinds) as (keyof typeof guard.kinds)[]).map((kind) => (
-                <tr key={kind}>
-                  <th scope="row">{guard.kinds[kind]}</th>
-                  {[texto.usado_na_regra.grupos, texto.novo.grupos].map((groups, i) => {
-                    const group = (groups as Record<string, { textos: number; barrados: number } | undefined>)[kind];
-                    return (
-                      <td key={i ? "fresh" : "used"} className="num">
-                        {group && guard.count(whole(group.barrados), whole(group.textos))}
-                      </td>
-                    );
-                  })}
+          <div className="wide-table">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">{guard.type}</th>
+                  <th scope="col" className="num">
+                    {guard.used}
+                  </th>
+                  <th scope="col" className="num">
+                    {guard.fresh}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {(Object.keys(guard.kinds) as (keyof typeof guard.kinds)[]).map((kind) => (
+                  <tr key={kind}>
+                    <th scope="row">{guard.kinds[kind]}</th>
+                    {[texto.usado_na_regra.grupos, texto.novo.grupos].map((groups, i) => {
+                      const group = (groups as Record<string, { textos: number; barrados: number } | undefined>)[kind];
+                      return (
+                        <td key={i ? "fresh" : "used"} className="num">
+                          {group && guard.count(whole(group.barrados), whole(group.textos))}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </figure>
       </Finding>
     </section>
