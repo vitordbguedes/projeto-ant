@@ -1,4 +1,5 @@
 import { LANG_NAMES, LANGS, portfolio, useLanguage } from "../i18n/index.tsx";
+import { ByLine } from "./Signature.tsx";
 
 export const REPO = "https://github.com/vitordbguedes/projeto-ant";
 
@@ -11,9 +12,12 @@ export function Top({ page = "home" }: { page?: "home" | "room" }) {
       </a>
       <p>
         <a href={portfolio(lang)}>Vitor Guedes</a>
-        <a href="#inicio" className="name" aria-current="page">
-          {t.top.project}
-        </a>
+        <span className="identity">
+          <a href="#inicio" className="name" aria-current="page">
+            {t.top.project}
+          </a>
+          <ByLine />
+        </span>
       </p>
       <nav>
         <a href={page === "home" ? "#operacao" : "#inicio"} className="wide">

@@ -119,6 +119,12 @@ export const en: Dictionary = {
     case: "Case study",
     skip: "Skip to content",
   },
+  signature: {
+    by: "by",
+    copyright: "© 2026 Vitor Guedes · Projeto ANT, an original project. All rights reserved.",
+    portfolio: "Portfolio",
+    links: "Vitor Guedes online",
+  },
   hero: {
     title: "Legal is running four days late. What do you do?",
     lead: "ANT is an operations room for marketing: it shows who a delay hits, waits for your decision and measures what it delivered. The coffee brand is fictional and the data is simulated.",

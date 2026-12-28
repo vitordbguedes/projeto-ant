@@ -132,6 +132,12 @@ export const es: Dictionary = {
     case: "Estudio de caso",
     skip: "Saltar al contenido",
   },
+  signature: {
+    by: "de",
+    copyright: "© 2026 Vitor Guedes · Projeto ANT, proyecto de autoría propia. Todos los derechos reservados.",
+    portfolio: "Portafolio",
+    links: "Vitor Guedes en la red",
+  },
   hero: {
     title: "Legal se retrasó cuatro días. ¿Qué haces?",
     lead: "ANT es una sala de operaciones para marketing: muestra a quién afecta el retraso, espera tu decisión y mide lo que logró. La marca de café es ficticia y los datos son simulados.",
