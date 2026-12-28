@@ -229,7 +229,8 @@ export const pt = {
     calm: (peak: string) => `O índice chegou a ${peak} e não ficou acima do limite.`,
     crisis: (n: number, peak: string) => `O índice passou ${days(n)} acima do limite, com pico de ${peak}.`,
     twin: (n: number, peak: string) => `Sem a sua primeira decisão, seriam ${days(n)} acima do limite, com pico de ${peak}.`,
-    nest: (effect: string, promised: string) => `A segunda decisão tirou ${effect} pontos do índice, de ${promised} prometidos.`,
+    nest: (effect: string, promised: string) =>
+      `A segunda decisão tirou ${effect} pontos do índice, de ${promised} prometidos.`,
   },
   problem: {
     title: "Três falhas que se repetem numa operação de marketing",
@@ -348,7 +349,12 @@ export const pt = {
         `O ANT espera o segundo dia seguido acima do limite. Percebe ${caught} das crises em três dias e ${right} dos alertas são reais.`,
       x: "alertas que eram crise de verdade",
       y: "crises percebidas em até 3 dias",
-      rules: { fixo: "limite fixo em 30%", semana: "30% acima da semana anterior", um_dia: "um dia fora do normal", ant: "dois dias seguidos (ANT)" },
+      rules: {
+        fixo: "limite fixo em 30%",
+        semana: "30% acima da semana anterior",
+        um_dia: "um dia fora do normal",
+        ant: "dois dias seguidos (ANT)",
+      },
       read: (caught: string, right: string) => `percebe ${caught}, acerta ${right}`,
     },
     queue: {
@@ -389,7 +395,8 @@ export const pt = {
       question: "Quando dá para confiar numa fonte?",
       answer: (n: { ten: string; luck: string; most: string }) =>
         `Com 10 decisões medidas, a fonte em primeiro lugar está entre as melhores em ${n.ten} das vezes. No sorteio seriam ${n.luck}. Para chegar a ${n.most} são precisas 40.`,
-      changed: "O ANT mostra o intervalo inteiro e escreve “poucas medições” enquanto não dá para concluir. A ordem usa o pior caso, para não premiar quem só foi medido duas vezes.",
+      changed:
+        "O ANT mostra o intervalo inteiro e escreve “poucas medições” enquanto não dá para concluir. A ordem usa o pior caso, para não premiar quem só foi medido duas vezes.",
       caption: "Vezes em que o primeiro lugar está entre as melhores fontes",
       x: "decisões medidas",
       lines: { intervalo: "pior caso do intervalo (ANT)", simples: "taxa simples", acaso: "sorteio" },
@@ -398,7 +405,8 @@ export const pt = {
       question: "A conferência pega número errado de verdade?",
       answer: (n: { used: string; fresh: string; caught: string }) =>
         `Escrevi ${n.used} frases erradas em cinco línguas para montar a regra e outras ${n.fresh} depois, sem mexer mais nela. Das novas, ${n.caught} foram barradas. Passaram as que escondem a quantidade em palavra, como “a maioria”.`,
-      changed: "Número certo numa frase com o sentido errado também passa. Por isso o texto sai como rascunho e alguém lê antes de publicar.",
+      changed:
+        "Número certo numa frase com o sentido errado também passa. Por isso o texto sai como rascunho e alguém lê antes de publicar.",
       caption: "Frases barradas pela conferência",
       type: "Tipo de frase",
       used: "Usadas na regra",
@@ -524,8 +532,7 @@ export const pt = {
       tests: ["Testes", "Tipos, testes de unidade do motor e cinco experimentos que qualquer pessoa pode repetir"],
       code: ["Código", "github.com/vitordbguedes/projeto-ant"],
     },
-    footer:
-      "Construído com agentes de IA; a regra de negócio, a decisão de produto e a validação são minhas.",
+    footer: "Construído com agentes de IA; a regra de negócio, a decisão de produto e a validação são minhas.",
   },
 };
 

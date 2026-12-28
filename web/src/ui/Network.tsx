@@ -44,13 +44,19 @@ export function Network({ campaign, today, before, after, chosen, onChoose }: Pr
             const old = before.slots[i]?.forecast ?? slot.forecast;
             const y = top + i * row;
             const moved = slot.forecast[1] !== old[1];
+            const name = t.names.tasks[slot.id] ?? slot.id;
             return (
-              // biome-ignore lint/a11y/useSemanticElements: elemento de SVG não tem equivalente nativo de botão
-              // biome-ignore lint/a11y/useKeyWithClickEvents: a mesma escolha existe na lista ao lado, acessível por teclado
-              <g key={slot.id} role="button" aria-label={t.names.tasks[slot.id] ?? slot.id} onClick={() => onChoose(slot.id)} className="pickable">
+              // biome-ignore lint/a11y/useSemanticElements: SVG não tem botão nativo, e a mesma escolha existe na lista ao lado, por teclado
+              <g
+                key={slot.id}
+                role="button"
+                aria-label={moved ? `${name} ${t.board.late(slot.forecast[1] - old[1])}` : name}
+                onClick={() => onChoose(slot.id)}
+                className="pickable"
+              >
                 <rect x={0} y={y} width={width} height={row} className={slot.id === chosen ? "row chosen" : "row"} />
                 <text x={gutter - 10} y={y + 19} textAnchor="end" className={slot.critical ? "task strong" : "task"}>
-                  {t.names.tasks[slot.id] ?? slot.id}
+                  {name}
                 </text>
                 <rect
                   x={x(slot.forecast[0]) + 1}
@@ -59,9 +65,7 @@ export function Network({ campaign, today, before, after, chosen, onChoose }: Pr
                   height={12}
                   className={`bar${slot.state === "done" ? " done" : ""}${slot.critical ? " critical" : ""}`}
                 />
-                {moved && (
-                  <line x1={x(old[1])} x2={x(slot.forecast[1])} y1={y + 25} y2={y + 25} className="shift" />
-                )}
+                {moved && <line x1={x(old[1])} x2={x(slot.forecast[1])} y1={y + 25} y2={y + 25} className="shift" />}
                 {moved && x(slot.forecast[1]) + 60 < width && (
                   <text x={x(slot.forecast[1]) + 6} y={y + 19} className="task strong">
                     {t.board.late(slot.forecast[1] - old[1])}

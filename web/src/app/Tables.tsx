@@ -5,6 +5,7 @@ import type { Snapshot } from "../core/snapshot.ts";
 import { narrate, weekOf } from "../core/week.ts";
 import { lower, useLanguage } from "../i18n/index.tsx";
 import { campaignName } from "../ui/Board.tsx";
+import { WideTable } from "../ui/WideTable.tsx";
 import { type Score, scoreOf } from "./useOperation.ts";
 
 interface Row {
@@ -31,14 +32,22 @@ export function inOrder(snapshot: Snapshot): Row[] {
     .sort((a, b) => b.exposed - a.exposed || b.score - a.score);
 }
 
-export function Campaigns({ snapshot, chosen, onChoose }: { snapshot: Snapshot; chosen: string | undefined; onChoose(id: string, line: string): void }) {
+export function Campaigns({
+  snapshot,
+  chosen,
+  onChoose,
+}: {
+  snapshot: Snapshot;
+  chosen: string | undefined;
+  onChoose(id: string, line: string): void;
+}) {
   const { t, fmt } = useLanguage();
   const { queue } = t.room;
   return (
     <section>
       <h2>{queue.title}</h2>
       <p>{queue.note}</p>
-      <div className="wide-table">
+      <WideTable label={queue.title}>
         <table className="queue">
           <thead>
             <tr>
@@ -80,7 +89,7 @@ export function Campaigns({ snapshot, chosen, onChoose }: { snapshot: Snapshot; 
             })}
           </tbody>
         </table>
-      </div>
+      </WideTable>
     </section>
   );
 }
@@ -101,7 +110,9 @@ function Spark({ limits, top }: { limits: readonly Limit[]; top: number }) {
     <svg viewBox={`0 0 ${width} ${height}`} className="spark" aria-hidden="true">
       <polyline points={path((limit) => limit.upper).join(" ")} className="limit" />
       <polyline points={path((limit) => limit.value).join(" ")} className="line" />
-      {limits.map((limit, i) => (limit.out && limit.alert ? <circle key={limit.day} cx={x(i)} cy={y(limit.value ?? 0)} r={2.6} /> : null))}
+      {limits.map((limit, i) =>
+        limit.out && limit.alert ? <circle key={limit.day} cx={x(i)} cy={y(limit.value ?? 0)} r={2.6} /> : null,
+      )}
     </svg>
   );
 }
@@ -116,7 +127,7 @@ export function Lines({ snapshot, chosen, onChoose }: { snapshot: Snapshot; chos
     <section>
       <h2>{lines.title}</h2>
       <p>{lines.note}</p>
-      <div className="wide-table">
+      <WideTable label={lines.title}>
         <table className="queue">
           <thead>
             <tr>
@@ -154,7 +165,7 @@ export function Lines({ snapshot, chosen, onChoose }: { snapshot: Snapshot; chos
             })}
           </tbody>
         </table>
-      </div>
+      </WideTable>
     </section>
   );
 }

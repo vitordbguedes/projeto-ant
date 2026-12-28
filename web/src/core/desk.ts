@@ -166,7 +166,9 @@ function resultOf(item: Case, seen: Seen): Result | undefined {
   const option = item.options.find((candidate) => candidate.id === decision.option);
   if (item.module === "nest") {
     if (seen.day < decision.day + rules.nest.horizon) return undefined;
-    const days = seen.lines.get(item.line)?.points.filter(({ day }) => day > decision.day && day <= decision.day + rules.nest.horizon);
+    const days = seen.lines
+      .get(item.line)
+      ?.points.filter(({ day }) => day > decision.day && day <= decision.day + rules.nest.horizon);
     const observed = days && rate(pool(days));
     if (observed === null || observed === undefined) return undefined;
     const expected = sum(decision.projection, (value) => value) / decision.projection.length;

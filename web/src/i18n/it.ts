@@ -22,8 +22,21 @@ export const it: Dictionary = {
       content: "Riprese",
       deal: "Accordo con il retail",
     },
-    teams: { marketing: "Marketing", agency: "Agenzia", legal: "Legale", trade: "Commerciale", ecommerce: "E-commerce", crm: "CRM" },
-    sources: { schedule: "Cronoprogramma", sales: "Commerciale", listening: "Ascolto dei social", desk: "Servizio clienti", agency: "Agenzia" },
+    teams: {
+      marketing: "Marketing",
+      agency: "Agenzia",
+      legal: "Legale",
+      trade: "Commerciale",
+      ecommerce: "E-commerce",
+      crm: "CRM",
+    },
+    sources: {
+      schedule: "Cronoprogramma",
+      sales: "Commerciale",
+      listening: "Ascolto dei social",
+      desk: "Servizio clienti",
+      agency: "Agenzia",
+    },
     causes: {
       price: "Prezzo",
       service: "Assistenza",
@@ -105,7 +118,12 @@ export const it: Dictionary = {
     },
     reports: { waiting: "in attesa", on_time: "in orario", late: "in ritardo", blocked: "bloccata", done: "pronta" },
     levels: { low: "basso", medium: "medio", high: "alto", critical: "critico" },
-    confidence: { few: "poche misurazioni", good: "di solito mantiene", weak: "di solito non mantiene", mixed: "risultato misto" },
+    confidence: {
+      few: "poche misurazioni",
+      good: "di solito mantiene",
+      weak: "di solito non mantiene",
+      mixed: "risultato misto",
+    },
   },
   unit: {
     days,
@@ -150,7 +168,8 @@ export const it: Dictionary = {
     main: "causa principale",
     table: "Vedi i numeri in tabella",
     date: "Data",
-    label: (date, index, limit) => `Linea del tempo del ${date}. Indice delle menzioni negative al ${index}, con limite al ${limit}.`,
+    label: (date, index, limit) =>
+      `Linea del tempo del ${date}. Indice delle menzioni negative al ${index}, con limite al ${limit}.`,
   },
   desk: {
     opened: (date) => `Caso aperto il ${date}`,
@@ -189,7 +208,9 @@ export const it: Dictionary = {
   },
   outcome: {
     aligned: (done, promised) =>
-      done >= promised ? `La decisione ha recuperato ${days(done)}, come promesso.` : `La decisione ha recuperato ${days(done)} dei ${promised} promessi.`,
+      done >= promised
+        ? `La decisione ha recuperato ${days(done)}, come promesso.`
+        : `La decisione ha recuperato ${days(done)} dei ${promised} promessi.`,
     cost: (value) => `È costata ${value}.`,
     empty: (n) => `L'annuncio è andato in onda per ${days(n)} senza prodotto nei negozi.`,
     calm: (peak) => `L'indice è arrivato al ${peak} e non è rimasto sopra il limite.`,
@@ -260,11 +281,13 @@ export const it: Dictionary = {
     reading: "Lettura",
     range: (low, high) => `dal ${low} al ${high}`,
     ledger: "Il libro non accetta cancellature",
-    ledgerText: "Ogni registrazione porta l'hash della precedente. Cambia il costo di una vecchia decisione e ricontrolla il libro.",
+    ledgerText:
+      "Ogni registrazione porta l'hash della precedente. Cambia il costo di una vecchia decisione e ricontrolla il libro.",
     tamper: (seq) => `Cambia il costo nella registrazione ${seq}`,
     undo: "Annulla",
     ok: (n) => `${n} registrazioni verificate, nessuna alterata.`,
-    broken: (seq) => `La registrazione ${seq} è stata alterata dopo essere stata scritta. Il libro rifiuta tutto ciò che segue.`,
+    broken: (seq) =>
+      `La registrazione ${seq} è stata alterata dopo essere stata scritta. Il libro rifiuta tutto ciò che segue.`,
     seq: "Registrazione",
     event: "Che cosa è stato scritto",
   },
@@ -313,7 +336,12 @@ export const it: Dictionary = {
         `ANT aspetta il secondo giorno di fila sopra il limite. Si accorge del ${caught} delle crisi entro tre giorni e il ${right} delle allerte è reale.`,
       x: "allerte che erano una crisi vera",
       y: "crisi notate entro 3 giorni",
-      rules: { fixo: "limite fisso del 30%", semana: "30% sopra la settimana prima", um_dia: "un giorno fuori norma", ant: "due giorni di fila (ANT)" },
+      rules: {
+        fixo: "limite fisso del 30%",
+        semana: "30% sopra la settimana prima",
+        um_dia: "un giorno fuori norma",
+        ant: "due giorni di fila (ANT)",
+      },
       read: (caught, right) => `nota ${caught}, giuste ${right}`,
     },
     queue: {
@@ -364,7 +392,8 @@ export const it: Dictionary = {
       question: "Il controllo trova davvero i numeri sbagliati?",
       answer: (n) =>
         `Ho scritto ${n.used} frasi sbagliate in cinque lingue per costruire la regola e altre ${n.fresh} dopo, senza più toccarla. Delle nuove, ${n.caught} sono state bloccate. Sono passate quelle che nascondono la quantità in una parola, come “la maggior parte”.`,
-      changed: "Passa anche un numero giusto in una frase dal senso sbagliato. Per questo il testo esce come bozza e qualcuno lo legge prima di pubblicarlo.",
+      changed:
+        "Passa anche un numero giusto in una frase dal senso sbagliato. Per questo il testo esce come bozza e qualcuno lo legge prima di pubblicarlo.",
       caption: "Frasi bloccate dal controllo",
       type: "Tipo di frase",
       used: "Usate nella regola",
@@ -490,7 +519,6 @@ export const it: Dictionary = {
       tests: ["Test", "Tipi, test di unità del motore e cinque esperimenti che chiunque può ripetere"],
       code: ["Codice", "github.com/vitordbguedes/projeto-ant"],
     },
-    footer:
-      "Costruito con agenti di IA; le regole di business, le decisioni di prodotto e la validazione sono mie.",
+    footer: "Costruito con agenti di IA; le regole di business, le decisioni di prodotto e la validazione sono mie.",
   },
 };

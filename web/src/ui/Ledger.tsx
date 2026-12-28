@@ -7,12 +7,16 @@ import type { Dictionary } from "../i18n/pt.ts";
 const text = (value: Value | undefined): string => (value === null || value === undefined ? "" : String(value));
 
 /** Um registro do livro em uma frase. O conteúdo original continua no hash. */
-export function describe(entry: Entry, snapshot: Snapshot, t: Dictionary, fmt: Format): string {
+export function entryText(entry: Entry, snapshot: Snapshot, t: Dictionary, fmt: Format): string {
   const { data } = entry;
   const item = snapshot.cases.find(({ id }) => id === data["case"]);
   if (entry.kind === "aired") {
     const campaign = snapshot.campaigns.find(({ id }) => id === data["campaign"]);
-    return t.log.aired(campaign ? t.names.media[campaign.media] : text(data["campaign"]), Number(data["late"]), Number(data["days_without_stock"]));
+    return t.log.aired(
+      campaign ? t.names.media[campaign.media] : text(data["campaign"]),
+      Number(data["late"]),
+      Number(data["days_without_stock"]),
+    );
   }
   if (entry.kind === "opened") {
     return item?.module === "nest"
@@ -38,7 +42,7 @@ export function LedgerList({ entries, snapshot }: { entries: readonly Entry[]; s
       {entries.map((entry) => (
         <li key={entry.seq}>
           <span className="date">{fmt.date(entry.day)}</span>
-          <span>{describe(entry, snapshot, t, fmt)}</span>
+          <span>{entryText(entry, snapshot, t, fmt)}</span>
           <code title={entry.hash}>{entry.hash.slice(0, 8)}</code>
         </li>
       ))}

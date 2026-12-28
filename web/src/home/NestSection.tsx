@@ -3,6 +3,7 @@ import { daily, decompose, detect, emptyPool, type Pool, pool, shift } from "../
 import { sum } from "../core/num.ts";
 import type { NestCase, Snapshot } from "../core/snapshot.ts";
 import { useLanguage } from "../i18n/index.tsx";
+import { WideTable } from "../ui/WideTable.tsx";
 
 /** De onde veio a alta de um alerta: a divisão por causa, que fecha sem sobra, e a divisão por canal. */
 export function NestSection({ snapshot, heading = true }: { snapshot: Snapshot; heading?: boolean }) {
@@ -24,7 +25,9 @@ export function NestSection({ snapshot, heading = true }: { snapshot: Snapshot; 
     const byChannel = (keep: (day: number) => boolean) =>
       Object.fromEntries(
         snapshot.channels.map((channel): [string, Pool] => {
-          const own = daily(snapshot.mentions, 0, snapshot.today, { line: item.line, channel }).filter((point) => keep(point.day));
+          const own = daily(snapshot.mentions, 0, snapshot.today, { line: item.line, channel }).filter((point) =>
+            keep(point.day),
+          );
           return [channel, own.length > 0 ? pool(own) : emptyPool()];
         }),
       );
@@ -90,7 +93,7 @@ export function NestSection({ snapshot, heading = true }: { snapshot: Snapshot; 
         <div>
           <h3>{t.nest.channels}</h3>
           <p>{t.nest.channelsText}</p>
-          <div className="wide-table">
+          <WideTable label={t.nest.channels}>
             <table>
               <thead>
                 <tr>
@@ -113,7 +116,7 @@ export function NestSection({ snapshot, heading = true }: { snapshot: Snapshot; 
                 ))}
               </tbody>
             </table>
-          </div>
+          </WideTable>
         </div>
       </div>
     </section>

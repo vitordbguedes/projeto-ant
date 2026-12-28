@@ -1,0 +1,42 @@
+{
+  "slug": "projeto-ant",
+  "nome": "Projeto ANT",
+  "estado": "mvp",
+  "periodo": "2025, em desenvolvimento",
+  "frase": {
+    "pt": "Sala de operação para marketing: mostra quem um atraso atinge, espera a decisão e mede o que ela entregou.",
+    "en": "An operations room for marketing: it shows who a delay hits, waits for the decision and measures what it delivered.",
+    "es": "Sala de operaciones para marketing: muestra a quién afecta un retraso, espera la decisión y mide lo que entregó.",
+    "it": "Sala operativa per il marketing: mostra chi viene colpito da un ritardo, aspetta la decisione e misura che cosa ha dato.",
+    "fr": "Salle d'opération pour le marketing : elle montre qui un retard touche, attend la décision et mesure ce qu'elle a donné."
+  },
+  "site": "https://vitordbguedes.github.io/projeto-ant/",
+  "repo": "https://github.com/vitordbguedes/projeto-ant",
+  "repo_publico": true,
+  "dados": "simulados",
+  "numeros": [
+    {
+      "valor": "92,8%",
+      "rotulo": {
+        "pt": "das crises simuladas avisadas em até 3 dias; um limite fixo de 30% avisa 36,1%",
+        "en": "of simulated crises flagged within 3 days; a fixed 30% limit flags 36.1%",
+        "es": "de las crisis simuladas avisadas en hasta 3 días; un límite fijo del 30% avisa el 36,1%",
+        "it": "delle crisi simulate segnalate entro 3 giorni; una soglia fissa del 30% ne segnala il 36,1%",
+        "fr": "des crises simulées signalées en 3 jours ; un seuil fixe de 30 % en signale 36,1 %"
+      },
+      "fonte": "evidencia/alarme.ts, 2.180 crises em 300 operações simuladas"
+    },
+    {
+      "valor": "49,5%",
+      "rotulo": {
+        "pt": "da mídia em risco protegida ao agir em 3 de 12 campanhas; no sorteio, 22,7%",
+        "en": "of the media at risk protected by acting on 3 of 12 campaigns; at random, 22.7%",
+        "es": "de los medios en riesgo protegidos al actuar en 3 de 12 campañas; al azar, 22,7%",
+        "it": "dei media a rischio protetti agendo su 3 campagne su 12; a caso, 22,7%",
+        "fr": "du média à risque protégé en agissant sur 3 campagnes sur 12 ; au hasard, 22,7 %"
+      },
+      "fonte": "evidencia/fila.ts, 41 filas de 12 campanhas simuladas"
+    }
+  ],
+  "stack": ["React", "TypeScript", "Vite"]
+}

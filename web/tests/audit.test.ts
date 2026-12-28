@@ -10,7 +10,8 @@ const book = (): Entry[] => {
   }
   return ledger;
 };
-const change = (ledger: Entry[], at: number, edit: (entry: Entry) => Entry) => ledger.map((entry, i) => (i === at ? edit(entry) : entry));
+const change = (ledger: Entry[], at: number, edit: (entry: Entry) => Entry) =>
+  ledger.map((entry, i) => (i === at ? edit(entry) : entry));
 
 describe("livro de auditoria", () => {
   it("confere um livro intacto", () => {

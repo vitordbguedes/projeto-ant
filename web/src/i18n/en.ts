@@ -23,7 +23,13 @@ export const en: Dictionary = {
       deal: "Retailer deal",
     },
     teams: { marketing: "Marketing", agency: "Agency", legal: "Legal", trade: "Sales", ecommerce: "E-commerce", crm: "CRM" },
-    sources: { schedule: "Schedule", sales: "Sales", listening: "Social listening", desk: "Customer service", agency: "Agency" },
+    sources: {
+      schedule: "Schedule",
+      sales: "Sales",
+      listening: "Social listening",
+      desk: "Customer service",
+      agency: "Agency",
+    },
     causes: {
       price: "Price",
       service: "Service",
@@ -189,7 +195,9 @@ export const en: Dictionary = {
   },
   outcome: {
     aligned: (done, promised) =>
-      done >= promised ? `The decision recovered ${days(done)}, as promised.` : `The decision recovered ${days(done)} of the ${promised} promised.`,
+      done >= promised
+        ? `The decision recovered ${days(done)}, as promised.`
+        : `The decision recovered ${days(done)} of the ${promised} promised.`,
     cost: (value) => `It cost ${value}.`,
     empty: (n) => `The ad ran for ${days(n)} with no product in stores.`,
     calm: (peak) => `The index reached ${peak} and did not stay above the limit.`,
@@ -260,7 +268,8 @@ export const en: Dictionary = {
     reading: "Reading",
     range: (low, high) => `from ${low} to ${high}`,
     ledger: "The ledger takes no corrections",
-    ledgerText: "Each entry carries the hash of the one before it. Change the cost of an old decision and check the ledger again.",
+    ledgerText:
+      "Each entry carries the hash of the one before it. Change the cost of an old decision and check the ledger again.",
     tamper: (seq) => `Change the cost in entry ${seq}`,
     undo: "Undo",
     ok: (n) => `${n} entries checked, none altered.`,
@@ -313,7 +322,12 @@ export const en: Dictionary = {
         `ANT waits for the second day in a row above the limit. It notices ${caught} of the crises within three days, and ${right} of its alerts are real.`,
       x: "alerts that were a real crisis",
       y: "crises noticed within 3 days",
-      rules: { fixo: "fixed 30% limit", semana: "30% above last week", um_dia: "one abnormal day", ant: "two days in a row (ANT)" },
+      rules: {
+        fixo: "fixed 30% limit",
+        semana: "30% above last week",
+        um_dia: "one abnormal day",
+        ant: "two days in a row (ANT)",
+      },
       read: (caught, right) => `notices ${caught}, right ${right}`,
     },
     queue: {
@@ -364,7 +378,8 @@ export const en: Dictionary = {
       question: "Does the check catch wrong numbers for real?",
       answer: (n) =>
         `I wrote ${n.used} wrong sentences in five languages to build the rule and another ${n.fresh} afterwards, without touching it again. Of the new ones, ${n.caught} were blocked. The ones that got through hide the quantity in a word, such as “most”.`,
-      changed: "A right number in a sentence with the wrong meaning also gets through. That is why the text comes out as a draft, and a person reads it before it is published.",
+      changed:
+        "A right number in a sentence with the wrong meaning also gets through. That is why the text comes out as a draft, and a person reads it before it is published.",
       caption: "Sentences blocked by the check",
       type: "Type of sentence",
       used: "Used in the rule",
@@ -490,7 +505,6 @@ export const en: Dictionary = {
       tests: ["Tests", "Types, unit tests of the engine and five experiments anyone can repeat"],
       code: ["Code", "github.com/vitordbguedes/projeto-ant"],
     },
-    footer:
-      "Built with AI agents; the business rules, the product decisions and the validation are mine.",
+    footer: "Built with AI agents; the business rules, the product decisions and the validation are mine.",
   },
 };

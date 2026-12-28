@@ -16,7 +16,8 @@ function leaves(value: unknown, path = ""): Map<string, unknown> {
 }
 
 /** Nomes que são iguais em mais de uma língua. */
-const SAME = /^(names|top\.project|signature\.links|room\.views|rule\.unitTrick|room\.form\.sectors\.software|sheet\.rows\.(stack|code)|evidence\.guard\.kinds\.inventado|board\.(limit|table)|desk\.risk|align\.risk|room\.queue\.risk)/;
+const SAME =
+  /^(names|top\.project|signature\.links|room\.views|rule\.unitTrick|room\.form\.sectors\.software|sheet\.rows\.(stack|code)|evidence\.guard\.kinds\.inventado|board\.(limit|table)|desk\.risk|align\.risk|room\.queue\.risk)/;
 
 describe("traduções", () => {
   const original = leaves(pt);
@@ -26,7 +27,9 @@ describe("traduções", () => {
     });
 
     it(`${lang} não deixou frase em português`, () => {
-      const copied = [...leaves(dictionary)].filter(([path, text]) => typeof text === "string" && text.length > 14 && !SAME.test(path) && text === original.get(path));
+      const copied = [...leaves(dictionary)].filter(
+        ([path, text]) => typeof text === "string" && text.length > 14 && !SAME.test(path) && text === original.get(path),
+      );
       expect(copied).toEqual([]);
     });
   }

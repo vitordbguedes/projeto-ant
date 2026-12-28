@@ -82,7 +82,12 @@ describe("dinheiro e risco", () => {
 
   it("satura as três partes entre 0 e 100", () => {
     expect(risk({ delay: 60, media: "social", daysToLaunch: -5 })).toMatchObject({ delay: 100, deadline: 100, score: 81 });
-    expect(risk({ delay: 0, media: "social", daysToLaunch: 45 })).toMatchObject({ delay: 0, deadline: 0, score: 16, level: "low" });
+    expect(risk({ delay: 0, media: "social", daysToLaunch: 45 })).toMatchObject({
+      delay: 0,
+      deadline: 0,
+      score: 16,
+      level: "low",
+    });
   });
 });
 

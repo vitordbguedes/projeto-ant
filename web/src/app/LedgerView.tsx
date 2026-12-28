@@ -2,7 +2,8 @@ import { useMemo } from "react";
 import { verify } from "../core/ledger.ts";
 import type { Snapshot } from "../core/snapshot.ts";
 import { useLanguage } from "../i18n/index.tsx";
-import { describe } from "../ui/Ledger.tsx";
+import { entryText } from "../ui/Ledger.tsx";
+import { WideTable } from "../ui/WideTable.tsx";
 
 /** O livro inteiro, do mais novo para o mais antigo, com a conferência dos hashes e o arquivo para baixar. */
 export function LedgerView({ snapshot }: { snapshot: Snapshot }) {
@@ -26,7 +27,7 @@ export function LedgerView({ snapshot }: { snapshot: Snapshot }) {
           {t.room.download}
         </button>
       </div>
-      <div className="wide-table">
+      <WideTable label={t.desk.ledger}>
         <table className="book">
           <thead>
             <tr>
@@ -45,7 +46,7 @@ export function LedgerView({ snapshot }: { snapshot: Snapshot }) {
                 <td className="num">{entry.seq}</td>
                 <td>{fmt.date(entry.day)}</td>
                 <td>{t.room.actors[entry.actor]}</td>
-                <td>{describe(entry, snapshot, t, fmt)}</td>
+                <td>{entryText(entry, snapshot, t, fmt)}</td>
                 <td>
                   <code title={entry.hash}>{entry.hash.slice(0, 12)}</code>
                 </td>
@@ -53,7 +54,7 @@ export function LedgerView({ snapshot }: { snapshot: Snapshot }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </WideTable>
     </section>
   );
 }

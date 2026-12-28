@@ -50,7 +50,14 @@ export function AlignSection({ campaign, today, heading = true }: { campaign: Ca
               <input type="range" min={0} max={9} value={more} onChange={(event) => setMore(Number(event.target.value))} />
             </label>
           </div>
-          <Network campaign={campaign} today={today} before={before} after={after} chosen={task} onChoose={(id) => open.some((slot) => slot.id === id) && setTask(id)} />
+          <Network
+            campaign={campaign}
+            today={today}
+            before={before}
+            after={after}
+            chosen={task}
+            onChoose={(id) => open.some((slot) => slot.id === id) && setTask(id)}
+          />
         </div>
         <div className="reading" aria-live="polite">
           <dl className="figures">
@@ -77,7 +84,9 @@ export function AlignSection({ campaign, today, heading = true }: { campaign: Ca
           {result.moved.length > 0 ? (
             <ul className="lines">
               {result.moved.map((item) => (
-                <li key={item.id}>{t.align.moved(t.names.teams[item.team], lower(t.names.tasks[item.id] ?? item.id), item.days)}</li>
+                <li key={item.id}>
+                  {t.align.moved(t.names.teams[item.team], lower(t.names.tasks[item.id] ?? item.id), item.days)}
+                </li>
               ))}
             </ul>
           ) : (

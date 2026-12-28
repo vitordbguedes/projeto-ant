@@ -79,7 +79,8 @@ export function Story() {
   const small = width > 0 && width < 980;
   const from = small ? (width < 560 ? TODAY - 7 : TODAY - 18) : TODAY - 35;
   const mine = (entry: Entry) =>
-    entry.data["campaign"] === CAMPAIGN || snapshot.cases.some((other) => other.id === entry.data["case"] && other.line === LINE);
+    entry.data["campaign"] === CAMPAIGN ||
+    snapshot.cases.some((other) => other.id === entry.data["case"] && other.line === LINE);
   const entries = snapshot.ledger.filter((entry) => entry.day >= TODAY && mine(entry));
 
   return (
@@ -100,7 +101,13 @@ export function Story() {
                   <button type="button" className="solid" onClick={again}>
                     {t.desk.again}
                   </button>
-                  <a href={toHash("sala", { company: "cafe-serra", day: snapshot.today, choices: [...(world.current?.choices ?? [])] })}>
+                  <a
+                    href={toHash("sala", {
+                      company: "cafe-serra",
+                      day: snapshot.today,
+                      choices: [...(world.current?.choices ?? [])],
+                    })}
+                  >
                     {t.desk.open}
                   </a>
                 </p>
@@ -117,7 +124,10 @@ export function Story() {
 function crisis(points: readonly DailyPoint[]): { days: number; peak: number } {
   const { limits } = detect(points);
   const after = limits.filter((limit) => limit.day > TODAY && limit.day <= END);
-  return { days: after.filter((limit) => limit.alert && limit.out).length, peak: Math.max(...after.map((limit) => limit.value ?? 0)) };
+  return {
+    days: after.filter((limit) => limit.alert && limit.out).length,
+    peak: Math.max(...after.map((limit) => limit.value ?? 0)),
+  };
 }
 
 function Outcome({ snapshot, twin }: { snapshot: Snapshot; twin: readonly DailyPoint[] | undefined }) {
@@ -127,10 +137,16 @@ function Outcome({ snapshot, twin }: { snapshot: Snapshot; twin: readonly DailyP
   const nest = mine.find((item) => item.module === "nest" && item.decision?.option !== NONE);
   const own = crisis(daily(snapshot.mentions, 0, snapshot.today, { line: LINE }));
   const other = twin && crisis(twin);
-  const empty = Number(snapshot.ledger.find((entry) => entry.kind === "aired" && entry.data["campaign"] === CAMPAIGN)?.data["days_without_stock"] ?? 0);
+  const empty = Number(
+    snapshot.ledger.find((entry) => entry.kind === "aired" && entry.data["campaign"] === CAMPAIGN)?.data[
+      "days_without_stock"
+    ] ?? 0,
+  );
   const cost = mine.reduce((total, item) => total + (item.decision?.cost ?? 0), 0);
   const parts = [
-    align?.result && align.decision?.option !== NONE ? t.outcome.aligned(align.result.effect, align.decision?.estimate ?? 0) : undefined,
+    align?.result && align.decision?.option !== NONE
+      ? t.outcome.aligned(align.result.effect, align.decision?.estimate ?? 0)
+      : undefined,
     empty > 0 ? t.outcome.empty(empty) : undefined,
     own.days > 0 ? t.outcome.crisis(own.days, fmt.percent(own.peak)) : t.outcome.calm(fmt.percent(own.peak)),
     nest?.result ? t.outcome.nest(fmt.points(nest.result.effect), fmt.points(nest.decision?.estimate ?? 0)) : undefined,

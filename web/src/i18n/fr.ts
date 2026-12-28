@@ -22,8 +22,21 @@ export const fr: Dictionary = {
       content: "Tournage",
       deal: "Accord avec l'enseigne",
     },
-    teams: { marketing: "Marketing", agency: "Agence", legal: "Juridique", trade: "Commercial", ecommerce: "E-commerce", crm: "CRM" },
-    sources: { schedule: "Planning", sales: "Commercial", listening: "Écoute des réseaux", desk: "Service client", agency: "Agence" },
+    teams: {
+      marketing: "Marketing",
+      agency: "Agence",
+      legal: "Juridique",
+      trade: "Commercial",
+      ecommerce: "E-commerce",
+      crm: "CRM",
+    },
+    sources: {
+      schedule: "Planning",
+      sales: "Commercial",
+      listening: "Écoute des réseaux",
+      desk: "Service client",
+      agency: "Agence",
+    },
     causes: {
       price: "Prix",
       service: "Service",
@@ -105,7 +118,12 @@ export const fr: Dictionary = {
     },
     reports: { waiting: "en attente", on_time: "dans les temps", late: "en retard", blocked: "bloquée", done: "terminée" },
     levels: { low: "faible", medium: "moyen", high: "élevé", critical: "critique" },
-    confidence: { few: "peu de mesures", good: "tient souvent parole", weak: "tient rarement parole", mixed: "résultat mitigé" },
+    confidence: {
+      few: "peu de mesures",
+      good: "tient souvent parole",
+      weak: "tient rarement parole",
+      mixed: "résultat mitigé",
+    },
   },
   unit: {
     days,
@@ -150,7 +168,8 @@ export const fr: Dictionary = {
     main: "cause principale",
     table: "Voir les chiffres en tableau",
     date: "Date",
-    label: (date, index, limit) => `Ligne de temps au ${date}. Indice de mentions négatives à ${index}, avec une limite à ${limit}.`,
+    label: (date, index, limit) =>
+      `Ligne de temps au ${date}. Indice de mentions négatives à ${index}, avec une limite à ${limit}.`,
   },
   desk: {
     opened: (date) => `Dossier ouvert le ${date}`,
@@ -189,12 +208,15 @@ export const fr: Dictionary = {
   },
   outcome: {
     aligned: (done, promised) =>
-      done >= promised ? `La décision a rattrapé ${days(done)}, comme promis.` : `La décision a rattrapé ${days(done)} sur les ${promised} promis.`,
+      done >= promised
+        ? `La décision a rattrapé ${days(done)}, comme promis.`
+        : `La décision a rattrapé ${days(done)} sur les ${promised} promis.`,
     cost: (value) => `Elle a coûté ${value}.`,
     empty: (n) => `L'annonce est passée ${days(n)} sans produit en magasin.`,
     calm: (peak) => `L'indice est monté à ${peak} sans rester au-dessus de la limite.`,
     crisis: (n, peak) => `L'indice a passé ${days(n)} au-dessus de la limite, avec un pic à ${peak}.`,
-    twin: (n, peak) => `Sans votre première décision, il aurait passé ${days(n)} au-dessus de la limite, avec un pic à ${peak}.`,
+    twin: (n, peak) =>
+      `Sans votre première décision, il aurait passé ${days(n)} au-dessus de la limite, avec un pic à ${peak}.`,
     nest: (effect, promised) => `La seconde décision a retiré ${effect} points de l'indice, sur ${promised} promis.`,
   },
   problem: {
@@ -260,7 +282,8 @@ export const fr: Dictionary = {
     reading: "Lecture",
     range: (low, high) => `de ${low} à ${high}`,
     ledger: "Le registre n'accepte pas de rature",
-    ledgerText: "Chaque ligne porte le hash de la précédente. Changez le coût d'une ancienne décision et vérifiez de nouveau le registre.",
+    ledgerText:
+      "Chaque ligne porte le hash de la précédente. Changez le coût d'une ancienne décision et vérifiez de nouveau le registre.",
     tamper: (seq) => `Changer le coût à la ligne ${seq}`,
     undo: "Annuler",
     ok: (n) => `${n} lignes vérifiées, aucune modifiée.`,
@@ -313,7 +336,12 @@ export const fr: Dictionary = {
         `ANT attend le deuxième jour de suite au-dessus de la limite. Il repère ${caught} des crises en trois jours et ${right} de ses alertes sont réelles.`,
       x: "alertes qui étaient de vraies crises",
       y: "crises repérées en 3 jours au plus",
-      rules: { fixo: "limite fixe de 30 %", semana: "30 % de plus en une semaine", um_dia: "un jour anormal", ant: "deux jours de suite (ANT)" },
+      rules: {
+        fixo: "limite fixe de 30 %",
+        semana: "30 % de plus en une semaine",
+        um_dia: "un jour anormal",
+        ant: "deux jours de suite (ANT)",
+      },
       read: (caught, right) => `repère ${caught}, juste ${right}`,
     },
     queue: {
@@ -364,7 +392,8 @@ export const fr: Dictionary = {
       question: "Le contrôle repère-t-il vraiment les chiffres faux ?",
       answer: (n) =>
         `J'ai écrit ${n.used} phrases fausses en cinq langues pour bâtir la règle et ${n.fresh} autres ensuite, sans plus y toucher. Parmi les nouvelles, ${n.caught} ont été refusées. Celles qui cachent la quantité dans un mot, comme « la plupart », sont passées.`,
-      changed: "Un chiffre juste dans une phrase au sens faux passe aussi. C'est pourquoi le texte sort comme brouillon et quelqu'un le lit avant de le publier.",
+      changed:
+        "Un chiffre juste dans une phrase au sens faux passe aussi. C'est pourquoi le texte sort comme brouillon et quelqu'un le lit avant de le publier.",
       caption: "Phrases refusées par le contrôle",
       type: "Type de phrase",
       used: "Utilisées pour la règle",
@@ -382,7 +411,8 @@ export const fr: Dictionary = {
   },
   room: {
     title: "Opération complète",
-    source: "Entreprises fictives et données simulées. La même entreprise, avec les mêmes décisions, donne toujours le même résultat.",
+    source:
+      "Entreprises fictives et données simulées. La même entreprise, avec les mêmes décisions, donne toujours le même résultat.",
     company: "Entreprise",
     custom: "Créer une autre entreprise…",
     today: "Aujourd'hui",
@@ -398,7 +428,8 @@ export const fr: Dictionary = {
     views: { sala: "Salle", align: "Align", nest: "Nest", trust: "Trust", livro: "Registre" },
     queueOf: (n) => `${n} dossiers en attente de décision`,
     calm: "Aucun dossier ouvert",
-    calmText: "Faites avancer les jours. Quand quelque chose dépasse sa limite, le dossier apparaît ici avec les issues possibles.",
+    calmText:
+      "Faites avancer les jours. Quand quelque chose dépasse sa limite, le dossier apparaît ici avec les issues possibles.",
     noCampaign: "Aucune campagne en production aujourd'hui.",
     download: "Télécharger le registre",
     who: "Qui",
@@ -490,7 +521,6 @@ export const fr: Dictionary = {
       tests: ["Tests", "Types, tests unitaires du moteur et cinq expériences que chacun peut refaire"],
       code: ["Code", "github.com/vitordbguedes/projeto-ant"],
     },
-    footer:
-      "Construit avec des agents d'IA ; les règles métier, les décisions produit et la validation sont les miennes.",
+    footer: "Construit avec des agents d'IA ; les règles métier, les décisions produit et la validation sont les miennes.",
   },
 };

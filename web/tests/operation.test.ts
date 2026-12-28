@@ -31,8 +31,8 @@ describe("operação simulada", () => {
   it("isola o efeito da decisão: antes dela as duas operações são idênticas", () => {
     const acts = replay(cafe, TODAY + 17, [{ ...launch, option: "fasttrack" }]).view();
     const waits = replay(cafe, TODAY + 17, [{ ...launch, option: NONE }]).view();
-    const before = (snapshot: typeof acts) => snapshot.mentions.filter((row) => row.day <= TODAY);
-    expect(before(acts)).toEqual(before(waits));
+    const history = (snapshot: typeof acts) => snapshot.mentions.filter((row) => row.day <= TODAY);
+    expect(history(acts)).toEqual(history(waits));
     expect(acts.mentions).not.toEqual(waits.mentions);
   });
 });
@@ -41,7 +41,10 @@ describe("a história que abre o site", () => {
   const aired = (option: string) => {
     const { ledger, cases } = replay(cafe, TODAY + 17, [{ ...launch, option }]).view();
     const entry = ledger.find((item) => item.kind === "aired" && item.data["campaign"] === "gelado");
-    return { empty: entry?.data["days_without_stock"], alarm: cases.some((item) => item.module === "nest" && item.opened > TODAY) };
+    return {
+      empty: entry?.data["days_without_stock"],
+      alarm: cases.some((item) => item.module === "nest" && item.opened > TODAY),
+    };
   };
 
   it("liga o atraso de uma área à reclamação em outra", () => {

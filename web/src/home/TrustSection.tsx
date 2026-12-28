@@ -5,7 +5,7 @@ import type { Source } from "../core/rules.ts";
 import type { Snapshot } from "../core/snapshot.ts";
 import { confidence, ranking } from "../core/trust.ts";
 import { useLanguage } from "../i18n/index.tsx";
-import { describe } from "../ui/Ledger.tsx";
+import { entryText } from "../ui/Ledger.tsx";
 
 const SHOWN = 7;
 
@@ -31,7 +31,9 @@ export function TrustSection({ snapshot, heading = true, truth }: Props) {
     target &&
     setForged(
       snapshot.ledger.map((entry) =>
-        entry.seq === target.seq ? { ...entry, data: { ...entry.data, cost: Math.round(Number(entry.data["cost"]) / 2) } } : entry,
+        entry.seq === target.seq
+          ? { ...entry, data: { ...entry.data, cost: Math.round(Number(entry.data["cost"]) / 2) } }
+          : entry,
       ),
     );
 
@@ -45,39 +47,44 @@ export function TrustSection({ snapshot, heading = true, truth }: Props) {
       )}
       <div className="split even">
         <div>
-        <table className="sources">
-          <thead>
-            <tr>
-              <th scope="col">{t.trust.source}</th>
-              <th scope="col" className="num">
-                {t.trust.record}
-              </th>
-              <th scope="col">{t.trust.interval}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {records.map((record) => (
-              <tr key={record.source}>
-                <th scope="row">
-                  {t.names.sources[record.source]}
-                  <small>{t.names.confidence[confidence(record)]}</small>
+          <table className="sources">
+            <thead>
+              <tr>
+                <th scope="col">{t.trust.source}</th>
+                <th scope="col" className="num">
+                  {t.trust.record}
                 </th>
-                <td className="num">
-                  {record.hits}/{record.measured}
-                </td>
-                <td>
-                  <Interval low={record.low} high={record.high} rate={record.rate} truth={answers ? truth?.[record.source] : undefined} />
-                </td>
+                <th scope="col">{t.trust.interval}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-        {truth && (
-          <label className="check">
-            <input type="checkbox" checked={answers} onChange={(event) => setAnswers(event.target.checked)} />
-            {t.room.truth}
-          </label>
-        )}
+            </thead>
+            <tbody>
+              {records.map((record) => (
+                <tr key={record.source}>
+                  <th scope="row">
+                    {t.names.sources[record.source]}
+                    <small>{t.names.confidence[confidence(record)]}</small>
+                  </th>
+                  <td className="num">
+                    {record.hits}/{record.measured}
+                  </td>
+                  <td>
+                    <Interval
+                      low={record.low}
+                      high={record.high}
+                      rate={record.rate}
+                      truth={answers ? truth?.[record.source] : undefined}
+                    />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {truth && (
+            <label className="check">
+              <input type="checkbox" checked={answers} onChange={(event) => setAnswers(event.target.checked)} />
+              {t.room.truth}
+            </label>
+          )}
         </div>
         <div>
           <h3>{t.trust.ledger}</h3>
@@ -88,7 +95,7 @@ export function TrustSection({ snapshot, heading = true, truth }: Props) {
               return (
                 <li key={entry.seq} className={bad ? "bad" : undefined}>
                   <span className="date">{entry.seq}</span>
-                  <span>{describe(entry, snapshot, t, fmt)}</span>
+                  <span>{entryText(entry, snapshot, t, fmt)}</span>
                   <code>{entry.hash.slice(0, 8)}</code>
                 </li>
               );

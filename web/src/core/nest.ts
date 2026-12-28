@@ -26,8 +26,7 @@ export interface Filter {
   channel?: string | undefined;
 }
 
-const emptyCauses = (): Record<Cause, number> =>
-  Object.fromEntries(CAUSES.map((cause) => [cause, 0])) as Record<Cause, number>;
+const emptyCauses = (): Record<Cause, number> => Object.fromEntries(CAUSES.map((cause) => [cause, 0])) as Record<Cause, number>;
 
 export const emptyPool = (): Pool => ({ total: 0, positive: 0, negative: 0, causes: emptyCauses() });
 
@@ -112,7 +111,9 @@ export function baselineOf(points: readonly DailyPoint[]): Baseline | null {
   const base = pool(used);
   const center = base.negative / base.total;
   if (center === 0 || center === 1) return { center, spread: 1 };
-  const scores = used.map((point) => (point.negative / point.total - center) / Math.sqrt((center * (1 - center)) / point.total));
+  const scores = used.map(
+    (point) => (point.negative / point.total - center) / Math.sqrt((center * (1 - center)) / point.total),
+  );
   const mean = sum(scores, (score) => score) / scores.length;
   const spread = Math.sqrt(sum(scores, (score) => (score - mean) ** 2) / (scores.length - 1));
   return { center, spread: Math.max(1, spread) };
@@ -257,7 +258,11 @@ export function excessSince(detection: Detection, start: number): number[] {
 
 /** Altura de uma crise: excesso já observado ÷ o que a curva típica teria nesses mesmos dias. */
 const heightOf = (excess: readonly number[], curve: readonly number[]): number =>
-  sum(excess, (value) => value) / Math.max(0.05, sum([...excess.keys()], (i) => curve[Math.min(i, curve.length - 1)] ?? 0));
+  sum(excess, (value) => value) /
+  Math.max(
+    0.05,
+    sum([...excess.keys()], (i) => curve[Math.min(i, curve.length - 1)] ?? 0),
+  );
 
 /**
  * Curva típica de uma crise, dia a dia, em proporção da altura dela. Começa numa curva combinada
@@ -266,7 +271,9 @@ const heightOf = (excess: readonly number[], curve: readonly number[]): number =
 export function typicalCurve(detections: readonly Detection[]): { curve: number[]; learned: number } {
   const { curve: agreed, curveWeight } = rules.nest;
   const past = detections.flatMap((detection) =>
-    detection.alerts.flatMap((alert) => (alert.end === undefined ? [] : [excessSince(detection, alert.start).slice(0, agreed.length)])),
+    detection.alerts.flatMap((alert) =>
+      alert.end === undefined ? [] : [excessSince(detection, alert.start).slice(0, agreed.length)],
+    ),
   );
   const height = sum(past, (excess) => heightOf(excess.slice(0, 2), agreed));
   if (past.length === 0 || height === 0) return { curve: [...agreed], learned: 0 };

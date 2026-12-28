@@ -513,7 +513,6 @@ export const es: Dictionary = {
       tests: ["Pruebas", "Tipos, pruebas unitarias del motor y cinco experimentos que cualquiera puede repetir"],
       code: ["Código", "github.com/vitordbguedes/projeto-ant"],
     },
-    footer:
-      "Construido con agentes de IA; las reglas de negocio, las decisiones de producto y la validación son mías.",
+    footer: "Construido con agentes de IA; las reglas de negocio, las decisiones de producto y la validación son mías.",
   },
 };

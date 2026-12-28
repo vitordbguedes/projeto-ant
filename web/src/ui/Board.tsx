@@ -75,30 +75,35 @@ export function Board({ snapshot, campaign: campaignId, line, from, to, twin }: 
   const trustTop = plotBottom + 20;
   const y = (value: number) => plotBottom - (clamp(value, 0, TOP) / TOP) * plot;
 
-  const decisions = useMemo(() => {
-    const ends: number[] = [];
-    const size = compact ? 5.6 : 6.1;
-    return snapshot.cases
-      .filter((item) => item.decision && item.decision.day >= from && item.decision.day <= to)
-      .map((item) => {
-        const { decision, result } = item;
-        const name = item.module === "nest" ? (t.names.lines[item.line] ?? item.line) : nameOf(item, snapshot, t);
-        const start = decision?.day ?? 0;
-        const end = result?.day ?? Math.min(today, start);
-        const amount = (value: number) => (item.module === "nest" ? fmt.points(value) : fmt.whole(value));
-        const promised = item.module === "nest" ? t.unit.points(decision?.estimate ?? 0, amount(decision?.estimate ?? 0)) : t.unit.days(decision?.estimate ?? 0);
-        const text =
-          decision?.option === NONE ? t.names.plays.none : result ? t.board.got(amount(result.effect), promised) : (t.names.plays[decision?.option ?? ""] ?? "");
-        const label = compact ? `${text}` : `${name}: ${text}`;
-        const long = label.length * size;
-        const before = mid(end) + 14 + long > width - right;
-        const span = before ? [mid(start) - 14 - long, mid(end) + 10] : [mid(start) - 8, mid(end) + 14 + long];
-        let lane = ends.findIndex((edge) => edge < (span[0] ?? 0));
-        if (lane < 0) lane = ends.length;
-        ends[lane] = span[1] ?? 0;
-        return { item, start, end, label, before, lane };
-      });
-  }, [snapshot, from, to, today, width, compact, t, fmt]);
+  const ends: number[] = [];
+  const size = compact ? 5.6 : 6.1;
+  const decisions = snapshot.cases
+    .filter((item) => item.decision && item.decision.day >= from && item.decision.day <= to)
+    .map((item) => {
+      const { decision, result } = item;
+      const name = item.module === "nest" ? (t.names.lines[item.line] ?? item.line) : nameOf(item, snapshot, t);
+      const start = decision?.day ?? 0;
+      const end = result?.day ?? Math.min(today, start);
+      const amount = (value: number) => (item.module === "nest" ? fmt.points(value) : fmt.whole(value));
+      const promised =
+        item.module === "nest"
+          ? t.unit.points(decision?.estimate ?? 0, amount(decision?.estimate ?? 0))
+          : t.unit.days(decision?.estimate ?? 0);
+      const text =
+        decision?.option === NONE
+          ? t.names.plays.none
+          : result
+            ? t.board.got(amount(result.effect), promised)
+            : (t.names.plays[decision?.option ?? ""] ?? "");
+      const label = compact ? `${text}` : `${name}: ${text}`;
+      const long = label.length * size;
+      const before = mid(end) + 14 + long > width - right;
+      const span = before ? [mid(start) - 14 - long, mid(end) + 10] : [mid(start) - 8, mid(end) + 14 + long];
+      let lane = ends.findIndex((edge) => edge < (span[0] ?? 0));
+      if (lane < 0) lane = ends.length;
+      ends[lane] = span[1] ?? 0;
+      return { item, start, end, label, before, lane };
+    });
 
   const lanes = Math.max(compact ? 1 : 3, ...decisions.map((item) => item.lane + 1));
   const height = trustTop + header + lanes * (compact ? 18 : 21) + 6;
@@ -109,7 +114,9 @@ export function Board({ snapshot, campaign: campaignId, line, from, to, twin }: 
   const values = shown.flatMap((point) => {
     const value = rate(point);
     const limit = limitAt(point.day);
-    return value === null ? [] : [{ day: point.day, value, out: limit?.out ?? false, alert: Boolean(limit?.out && limit.alert) }];
+    return value === null
+      ? []
+      : [{ day: point.day, value, out: limit?.out ?? false, alert: Boolean(limit?.out && limit.alert) }];
   });
   const ghost = (twin ?? []).flatMap((point) => {
     const value = rate(point);
@@ -118,7 +125,9 @@ export function Board({ snapshot, campaign: campaignId, line, from, to, twin }: 
   const open = snapshot.cases.findLast(
     (item) => item.module === "nest" && item.line === line && item.decision?.by === "visitor" && item.decision.day >= from,
   );
-  const projection = (open?.decision?.projection ?? []).map((value, i) => [mid((open?.decision?.day ?? 0) + 1 + i), y(value)] as const);
+  const projection = (open?.decision?.projection ?? []).map(
+    (value, i) => [mid((open?.decision?.day ?? 0) + 1 + i), y(value)] as const,
+  );
 
   /** O nome da campanha sai de cena quando a data de estreia precisa do mesmo espaço. */
   const caption = campaign ? t.board.align(campaignName(campaign, t)) : "";
@@ -150,13 +159,17 @@ export function Board({ snapshot, campaign: campaignId, line, from, to, twin }: 
 
   return (
     <div ref={ref} className="board">
-      {/* biome-ignore lint/a11y/noNoninteractiveTabindex: as setas percorrem os dias e mostram os números de cada um */}
       <svg
         width={width}
         height={height}
         role="img"
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: as setas percorrem os dias e mostram os números de cada um
         tabIndex={0}
-        aria-label={t.board.label(fmt.date(today), fmt.percent(rate(points[today] ?? points[0] ?? emptyPoint) ?? 0), fmt.percent(last?.upper ?? 0))}
+        aria-label={t.board.label(
+          fmt.date(today),
+          fmt.percent(rate(points[today] ?? points[0] ?? emptyPoint) ?? 0),
+          fmt.percent(last?.upper ?? 0),
+        )}
         onPointerMove={pick}
         onPointerLeave={() => setHover(undefined)}
         onKeyDown={walk}
@@ -184,8 +197,19 @@ export function Board({ snapshot, campaign: campaignId, line, from, to, twin }: 
           <line key={top} x1={0} x2={width} y1={top} y2={top} className="rule" />
         ))}
 
+        {launchAt !== undefined && (
+          <line x1={launchAt} x2={launchAt} y1={alignTop + header - 4} y2={plotBottom} className="launch" />
+        )}
+        {today >= from && today <= to && <line x1={mid(today)} x2={mid(today)} y1={axis - 4} y2={height} className="pen" />}
+
         <LaneTitle name="Align" text={captionFits ? caption : ""} y={alignTop + 18} gutter={gutter} compact={compact} />
-        <LaneTitle name="Nest" text={t.board.nest(t.names.lines[line] ?? line)} y={nestTop + 18} gutter={gutter} compact={compact} />
+        <LaneTitle
+          name="Nest"
+          text={t.board.nest(t.names.lines[line] ?? line)}
+          y={nestTop + 18}
+          gutter={gutter}
+          compact={compact}
+        />
         <LaneTitle name="Trust" text={t.board.trust} y={trustTop + 18} gutter={gutter} compact={compact} />
 
         {/* Align */}
@@ -196,7 +220,16 @@ export function Board({ snapshot, campaign: campaignId, line, from, to, twin }: 
               const b = plan.slots.findIndex((slot) => slot.id === id);
               const end = plan.slots[a]?.forecast[1] ?? 0;
               if (end <= from || end > to) return null;
-              return <line key={id} x1={x(end)} x2={x(end)} y1={rowsTop + a * row + row / 2} y2={rowsTop + b * row + row / 2} className="link" />;
+              return (
+                <line
+                  key={id}
+                  x1={x(end)}
+                  x2={x(end)}
+                  y1={rowsTop + a * row + row / 2}
+                  y2={rowsTop + b * row + row / 2}
+                  className="link"
+                />
+              );
             })}
             {plan.slots.map((slot, i) => {
               const top = rowsTop + i * row;
@@ -209,11 +242,22 @@ export function Board({ snapshot, campaign: campaignId, line, from, to, twin }: 
               return (
                 <g key={slot.id}>
                   {!compact && (
-                    <text x={gutter - 12} y={top + row / 2 + 4} textAnchor="end" className={slot.critical ? "task strong" : "task"}>
+                    <text
+                      x={gutter - 12}
+                      y={top + row / 2 + 4}
+                      textAnchor="end"
+                      className={slot.critical ? "task strong" : "task"}
+                    >
                       {name}
                     </text>
                   )}
-                  <line x1={x(clip(slot.plan[0]))} x2={x(clip(slot.plan[1]))} y1={top + row - 3} y2={top + row - 3} className="plan" />
+                  <line
+                    x1={x(clip(slot.plan[0]))}
+                    x2={x(clip(slot.plan[1]))}
+                    y1={top + row - 3}
+                    y2={top + row - 3}
+                    className="plan"
+                  />
                   {wide > 0 && (
                     <rect
                       x={left + 0.75}
@@ -233,7 +277,12 @@ export function Board({ snapshot, campaign: campaignId, line, from, to, twin }: 
                     />
                   )}
                   {compact && (
-                    <text x={flip ? left - 5 : after} y={top + 11} textAnchor={flip ? "end" : "start"} className={slot.critical ? "task strong" : "task"}>
+                    <text
+                      x={flip ? left - 5 : after}
+                      y={top + 11}
+                      textAnchor={flip ? "end" : "start"}
+                      className={slot.critical ? "task strong" : "task"}
+                    >
                       {name}
                     </text>
                   )}
@@ -246,12 +295,14 @@ export function Board({ snapshot, campaign: campaignId, line, from, to, twin }: 
               );
             })}
             {launchAt !== undefined && (
-              <g>
-                <line x1={launchAt} x2={launchAt} y1={alignTop + header - 4} y2={plotBottom} className="launch" />
-                <text x={launchAt + (airsAfter ? 6 : -6)} y={alignTop + 18} textAnchor={airsAfter ? "start" : "end"} className="mark strong">
-                  {airs}
-                </text>
-              </g>
+              <text
+                x={launchAt + (airsAfter ? 6 : -6)}
+                y={alignTop + 18}
+                textAnchor={airsAfter ? "start" : "end"}
+                className="mark strong"
+              >
+                {airs}
+              </text>
             )}
           </g>
         )}
@@ -266,7 +317,9 @@ export function Board({ snapshot, campaign: campaignId, line, from, to, twin }: 
           </g>
         ))}
         {snapshot.campaigns
-          .filter((item) => item.line === line && item.aired !== undefined && item.aired <= to && item.aired + item.flight > from)
+          .filter(
+            (item) => item.line === line && item.aired !== undefined && item.aired <= to && item.aired + item.flight > from,
+          )
           .map((item) => {
             const start = x(clip(item.aired ?? 0));
             const wide = x(clip(Math.min(today + 1, (item.aired ?? 0) + item.flight))) - start;
@@ -275,7 +328,12 @@ export function Board({ snapshot, campaign: campaignId, line, from, to, twin }: 
               <g key={item.id}>
                 <rect x={start} y={plotBottom + 3} width={Math.max(0, wide)} height={7} fill={`url(#${hatch})`} />
                 {wide > 60 && (
-                  <text x={cut ? start + wide + 5 : start - 5} y={plotBottom + 11} textAnchor={cut ? "start" : "end"} className="tick">
+                  <text
+                    x={cut ? start + wide + 5 : start - 5}
+                    y={plotBottom + 11}
+                    textAnchor={cut ? "start" : "end"}
+                    className="tick"
+                  >
                     {t.board.onAir(t.names.media[item.media])}
                   </text>
                 )}
@@ -283,7 +341,11 @@ export function Board({ snapshot, campaign: campaignId, line, from, to, twin }: 
             );
           })}
         <path
-          d={path(limits.flatMap(({ day, upper }) => (upper !== null && day >= from && day <= to ? [[mid(day), y(upper)] as const] : [])))}
+          d={path(
+            limits.flatMap(({ day, upper }) =>
+              upper !== null && day >= from && day <= to ? [[mid(day), y(upper)] as const] : [],
+            ),
+          )}
           className="limit"
         />
         {last && last.upper !== null && today < to && (
@@ -306,7 +368,11 @@ export function Board({ snapshot, campaign: campaignId, line, from, to, twin }: 
         {values.map(({ day, value, out, alert }) =>
           out ? <circle key={day} cx={mid(day)} cy={y(value)} r={4} className={alert ? "out" : "out alone"} /> : null,
         )}
-        <GhostLabel points={ghost.length > 1 ? ghost : projection} text={ghost.length > 1 ? t.board.twin : t.board.projection} width={width} />
+        <GhostLabel
+          points={ghost.length > 1 ? ghost : projection}
+          text={ghost.length > 1 ? t.board.twin : t.board.projection}
+          width={width}
+        />
 
         {/* Trust */}
         {decisions.map(({ item, start, end, label, before, lane }) => {
@@ -318,7 +384,12 @@ export function Board({ snapshot, campaign: campaignId, line, from, to, twin }: 
               <line x1={mid(start)} x2={mid(end)} y1={cy} y2={cy} className="wait" />
               <rect x={mid(start) - 4.5} y={cy - 4.5} width={9} height={9} className={mine ? "choice mine" : "choice"} />
               {item.result && <circle cx={mid(end)} cy={cy} r={4.5} className={good ? "result hit" : "result"} />}
-              <text x={before ? mid(start) - 10 : mid(end) + 10} y={cy + 4} textAnchor={before ? "end" : "start"} className="task">
+              <text
+                x={before ? mid(start) - 10 : mid(end) + 10}
+                y={cy + 4}
+                textAnchor={before ? "end" : "start"}
+                className="task"
+              >
                 {label}
               </text>
             </g>
@@ -328,7 +399,6 @@ export function Board({ snapshot, campaign: campaignId, line, from, to, twin }: 
         {/* a pena: o dia de hoje */}
         {today >= from && today <= to && (
           <g>
-            <line x1={mid(today)} x2={mid(today)} y1={axis - 4} y2={height} className="pen" />
             <rect x={mid(today) - 24} y={3} width={48} height={19} className="pen-tag" />
             <text x={mid(today)} y={17} textAnchor="middle" className="pen-text">
               {fmt.date(today)}
@@ -366,7 +436,19 @@ function nameOf(item: Case, snapshot: Snapshot, t: ReturnType<typeof useLanguage
   return campaign ? campaignName(campaign, t) : (t.names.lines[item.line] ?? item.line);
 }
 
-function LaneTitle({ name, text, y, gutter, compact }: { name: string; text: string; y: number; gutter: number; compact: boolean }) {
+function LaneTitle({
+  name,
+  text,
+  y,
+  gutter,
+  compact,
+}: {
+  name: string;
+  text: string;
+  y: number;
+  gutter: number;
+  compact: boolean;
+}) {
   return (
     <>
       <text x={compact ? 6 : 0} y={y} className="lane">

@@ -42,7 +42,7 @@ export function CasePanel({ snapshot, item, ahead = [], onDecide }: Props) {
               <span>
                 {promise(item, option)}, {option.cost > 0 ? fmt.money(option.cost) : t.desk.free}
               </span>
-              <Record option={option} />
+              <Record source={option.source} history={history} />
               {option.id === best?.id && <em>{t.desk.suggested}</em>}
             </button>
           </li>
@@ -58,21 +58,24 @@ export function CasePanel({ snapshot, item, ahead = [], onDecide }: Props) {
   );
 
   function promise(owner: Case, option: Option): string {
-    return owner.module === "align" ? t.desk.recovers(option.estimate) : t.desk.removes(t.unit.points(option.estimate, fmt.points(option.estimate)));
+    return owner.module === "align"
+      ? t.desk.recovers(option.estimate)
+      : t.desk.removes(t.unit.points(option.estimate, fmt.points(option.estimate)));
   }
+}
 
-  function Record({ option }: { option: Option }) {
-    const record = recordOf(option.source, history);
-    const name = t.names.sources[option.source];
-    if (record.measured === 0) return <span>{t.desk.unmeasured(name)}</span>;
-    const few = confidence(record) === "few";
-    return (
-      <span>
-        {t.desk.record(name, record.hits, record.measured)}
-        {few ? `, ${t.desk.few}` : ""}
-      </span>
-    );
-  }
+/** Quantas vezes quem recomenda acertou, e se já dá para confiar nisso. */
+function Record({ source, history }: { source: Option["source"]; history: ReturnType<typeof historyOf> }) {
+  const { t } = useLanguage();
+  const record = recordOf(source, history);
+  const name = t.names.sources[source];
+  if (record.measured === 0) return <span>{t.desk.unmeasured(name)}</span>;
+  return (
+    <span>
+      {t.desk.record(name, record.hits, record.measured)}
+      {confidence(record) === "few" ? `, ${t.desk.few}` : ""}
+    </span>
+  );
 }
 
 function CaseText({ snapshot, item, ahead }: { snapshot: Snapshot; item: Case; ahead: readonly number[] }) {
@@ -102,7 +105,12 @@ function CaseText({ snapshot, item, ahead }: { snapshot: Snapshot; item: Case; a
     <>
       <h2>{titleOf(item, snapshot, t)}</h2>
       <p>
-        {t.desk.alignText(left, fmt.date(campaign.launch), fmt.date(end), `${campaignName(campaign, t)} (${t.names.media[campaign.media]})`)}
+        {t.desk.alignText(
+          left,
+          fmt.date(campaign.launch),
+          fmt.date(end),
+          `${campaignName(campaign, t)} (${t.names.media[campaign.media]})`,
+        )}
       </p>
       <dl className="facts">
         <div>

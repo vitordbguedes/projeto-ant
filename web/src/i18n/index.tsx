@@ -3,7 +3,13 @@ import type { Lang } from "../core/guard.ts";
 import { type Dictionary, pt } from "./pt.ts";
 
 export const LANGS: readonly Lang[] = ["pt", "en", "es", "it", "fr"];
-export const LANG_NAMES: Record<Lang, string> = { pt: "Português", en: "English", es: "Español", it: "Italiano", fr: "Français" };
+export const LANG_NAMES: Record<Lang, string> = {
+  pt: "Português",
+  en: "English",
+  es: "Español",
+  it: "Italiano",
+  fr: "Français",
+};
 const LOCALES: Record<Lang, string> = { pt: "pt-BR", en: "en-GB", es: "es-ES", it: "it-IT", fr: "fr-FR" };
 
 /** Só o português vem no pacote principal. As outras línguas são baixadas quando alguém pede. */
@@ -39,7 +45,11 @@ function firstLang(): Lang {
 function formatters(lang: Lang, day0: string) {
   const locale = LOCALES[lang];
   const number = (digits: number) =>
-    new Intl.NumberFormat(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits, useGrouping: "always" } as Intl.NumberFormatOptions);
+    new Intl.NumberFormat(locale, {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
+      useGrouping: "always",
+    } as Intl.NumberFormatOptions);
   const whole = number(0);
   const tenth = number(1);
   const money = new Intl.NumberFormat(locale, { style: "currency", currency: "BRL", maximumFractionDigits: 0 });

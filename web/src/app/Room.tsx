@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { schedule } from "../core/align.ts";
 import { clamp } from "../core/num.ts";
-import type { Case } from "../core/snapshot.ts";
+import type { Case, Snapshot } from "../core/snapshot.ts";
 import { AlignSection } from "../home/AlignSection.tsx";
 import { NestSection } from "../home/NestSection.tsx";
 import { TrustSection } from "../home/TrustSection.tsx";
@@ -55,7 +55,8 @@ export function Room() {
 
   const item = pending.find((other) => other.id === caseId) ?? pending[0];
   const queue = useMemo(() => inOrder(snapshot), [snapshot]);
-  const focus = focusOf(item) ?? picked ?? { campaign: queue[0]?.campaign.id, line: queue[0]?.campaign.line ?? snapshot.lines[0] ?? "" };
+  const focus = focusOf(item) ??
+    picked ?? { campaign: queue[0]?.campaign.id, line: queue[0]?.campaign.line ?? snapshot.lines[0] ?? "" };
   const shown = picked ?? focus;
   const latest = snapshot.campaigns.findLast((campaign) => campaign.line === shown.line);
   const campaign = snapshot.campaigns.find((other) => other.id === shown.campaign) ?? latest;
@@ -86,7 +87,10 @@ export function Room() {
         <div className="bar-top">
           <label>
             {t.room.company}
-            <select value={typeof room.company === "string" ? room.company : "own"} onChange={(event) => choose(event.target.value)}>
+            <select
+              value={typeof room.company === "string" ? room.company : "own"}
+              onChange={(event) => choose(event.target.value)}
+            >
               {PRESETS.map((id) => (
                 <option key={id} value={id}>
                   {names.get(id)}
@@ -169,7 +173,12 @@ export function Room() {
                     </div>
                   )}
                   {item ? (
-                    <CasePanel snapshot={snapshot} item={item} ahead={room.ahead(item.id)} onDecide={(option) => room.decide(item.id, option)} />
+                    <CasePanel
+                      snapshot={snapshot}
+                      item={item}
+                      ahead={room.ahead(item.id)}
+                      onDecide={(option) => room.decide(item.id, option)}
+                    />
                   ) : (
                     <section className="case">
                       <h2>{t.room.calm}</h2>
@@ -182,14 +191,18 @@ export function Room() {
               </div>
               <DayTable snapshot={snapshot} line={shown.line} from={snapshot.today - 35} />
               <div className="desk">
-                <Campaigns snapshot={snapshot} chosen={campaign?.id} onChoose={(id, line) => setPicked({ campaign: id, line })} />
+                <Campaigns
+                  snapshot={snapshot}
+                  chosen={campaign?.id}
+                  onChoose={(id, line) => setPicked({ campaign: id, line })}
+                />
                 <Lines snapshot={snapshot} chosen={shown.line} onChoose={(line) => setPicked({ line })} />
                 <ScoreTable snapshot={snapshot} nobody={room.nobody} />
                 <WeekText snapshot={snapshot} />
               </div>
             </>
           )}
-          {view === "align" && <AlignView />}
+          {view === "align" && <AlignView snapshot={snapshot} queue={queue} picked={picked?.campaign} onPick={setPicked} />}
           {view === "nest" && <NestSection snapshot={snapshot} heading={false} />}
           {view === "trust" && <TrustSection snapshot={snapshot} heading={false} truth={room.truth.reliability} />}
           {view === "livro" && <LedgerView snapshot={snapshot} />}
@@ -206,36 +219,45 @@ export function Room() {
     const own = other.module === "align" ? snapshot.campaigns.find(({ id }) => id === other.campaign) : undefined;
     return own ? campaignName(own, t) : (t.names.lines[other.line] ?? other.line);
   }
-
-  function AlignView() {
-    const inWork = queue.filter((row) => row.campaign.aired === undefined);
-    const chosen = inWork.find((row) => row.campaign.id === picked?.campaign) ?? inWork[0];
-    if (!chosen) return <p className="module">{t.room.noCampaign}</p>;
-    return (
-      <>
-        <div className="module controls">
-          <label>
-            {t.room.queue.campaign}
-            <select
-              value={chosen.campaign.id}
-              onChange={(event) => {
-                const next = inWork.find((row) => row.campaign.id === event.target.value);
-                if (next) setPicked({ campaign: next.campaign.id, line: next.campaign.line });
-              }}
-            >
-              {inWork.map(({ campaign: other }) => (
-                <option key={other.id} value={other.id}>
-                  {campaignName(other, t)}, {fmt.date(other.launch)}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-        <AlignSection key={chosen.campaign.id} campaign={chosen.campaign} today={snapshot.today} heading={false} />
-      </>
-    );
-  }
 }
 
 const focusOf = (item: Case | undefined) =>
   item && (item.module === "align" ? { campaign: item.campaign, line: item.line } : { line: item.line });
+
+interface AlignViewProps {
+  snapshot: Snapshot;
+  queue: ReturnType<typeof inOrder>;
+  picked: string | undefined;
+  onPick(choice: { campaign: string; line: string }): void;
+}
+
+/** O Align de uma campanha em andamento, com a lista na mesma ordem da fila: mídia exposta primeiro. */
+function AlignView({ snapshot, queue, picked, onPick }: AlignViewProps) {
+  const { t, fmt } = useLanguage();
+  const inWork = queue.filter((row) => row.campaign.aired === undefined);
+  const chosen = inWork.find((row) => row.campaign.id === picked) ?? inWork[0];
+  if (!chosen) return <p className="module">{t.room.noCampaign}</p>;
+  return (
+    <>
+      <div className="module controls">
+        <label>
+          {t.room.queue.campaign}
+          <select
+            value={chosen.campaign.id}
+            onChange={(event) => {
+              const next = inWork.find((row) => row.campaign.id === event.target.value);
+              if (next) onPick({ campaign: next.campaign.id, line: next.campaign.line });
+            }}
+          >
+            {inWork.map(({ campaign }) => (
+              <option key={campaign.id} value={campaign.id}>
+                {campaignName(campaign, t)}, {fmt.date(campaign.launch)}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <AlignSection key={chosen.campaign.id} campaign={chosen.campaign} today={snapshot.today} heading={false} />
+    </>
+  );
+}

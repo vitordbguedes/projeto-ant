@@ -9,7 +9,11 @@ export function CompanyForm({ onCreate, onClose }: { onCreate(company: CustomCom
   const { form } = t.room;
   const [channels, setChannels] = useState(["instagram", "complaints", "desk"]);
   const toggle = (channel: string) =>
-    setChannels((now) => (now.includes(channel) ? now.filter((item) => item !== channel) : CHANNELS.filter((item) => item === channel || now.includes(item))));
+    setChannels((now) =>
+      now.includes(channel)
+        ? now.filter((item) => item !== channel)
+        : CHANNELS.filter((item) => item === channel || now.includes(item)),
+    );
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();

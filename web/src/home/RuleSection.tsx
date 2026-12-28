@@ -36,7 +36,13 @@ export function RuleSection({ snapshot }: { snapshot: Snapshot }) {
         <div className="play">
           <h3>{t.rule.play}</h3>
           <p id="resumo">{t.rule.playText}</p>
-          <textarea aria-labelledby="resumo" rows={5} value={text} onChange={(event) => setText(event.target.value)} spellCheck={false} />
+          <textarea
+            aria-labelledby="resumo"
+            rows={5}
+            value={text}
+            onChange={(event) => setText(event.target.value)}
+            spellCheck={false}
+          />
           <ul className="tricks">
             {TRICKS.map((trick) => (
               <li key={trick}>

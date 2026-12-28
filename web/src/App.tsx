@@ -22,5 +22,15 @@ export function App() {
     else if (location.hash) scrollTo(0, 0);
   }, [room]);
 
-  return <LanguageProvider day0={DAY0}>{room ? <Suspense fallback={null}><Room /></Suspense> : <Home />}</LanguageProvider>;
+  return (
+    <LanguageProvider day0={DAY0}>
+      {room ? (
+        <Suspense fallback={null}>
+          <Room />
+        </Suspense>
+      ) : (
+        <Home />
+      )}
+    </LanguageProvider>
+  );
 }

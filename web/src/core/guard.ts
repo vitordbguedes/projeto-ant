@@ -35,7 +35,7 @@ interface Found {
 }
 
 const LETTER = /[\p{L}\p{N}]/u;
-const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const literal = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /** Acha palavras inteiras, sem confundir "mil" com "milho". */
 function* wordsIn(text: string, words: readonly string[]): Generator<{ word: string; at: number }> {
@@ -77,7 +77,7 @@ function suffix(rest: string): { scale: number; unit?: Unit; length: number } {
 export function numbersIn(text: string, lang: Lang): Found[] {
   const point = lexicon.decimal[lang];
   const group = point === "," ? "[.\\u0020\\u00a0\\u202f]" : ",";
-  const pattern = new RegExp(`\\d{1,3}(?:${group}\\d{3})+(?:${escape(point)}\\d+)?|\\d+(?:${escape(point)}\\d+)?`, "g");
+  const pattern = new RegExp(`\\d{1,3}(?:${group}\\d{3})+(?:${literal(point)}\\d+)?|\\d+(?:${literal(point)}\\d+)?`, "g");
   const found: Found[] = [];
   for (const match of text.matchAll(pattern)) {
     const at = match.index;
@@ -152,7 +152,8 @@ export function check(draft: Draft): Issue[] {
     if (signed.length === 0) continue;
     const told = directionAt(text, lang, found);
     const agrees = signed.some((fact) => Math.sign(fact.value) === told);
-    if (!agrees && (told !== 0 || signed.length === right.length)) issues.push({ kind: "direction", text: found.text, at: found.at });
+    if (!agrees && (told !== 0 || signed.length === right.length))
+      issues.push({ kind: "direction", text: found.text, at: found.at });
   }
   for (const { word, at } of wordsIn(text, lexicon.math[lang])) {
     issues.push({ kind: "math", text: text.slice(at, at + word.length), at });

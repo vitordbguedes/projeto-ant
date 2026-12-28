@@ -57,7 +57,11 @@ const fill = (template: string, values: Record<string, string>) =>
 export function narrate(week: Week, lang: Lang, lineName: string): Draft {
   const words = narratives[lang];
   const plain = (value: number, digits = 0) =>
-    value.toLocaleString(LOCALE[lang], { minimumFractionDigits: digits, maximumFractionDigits: digits, useGrouping: "always" as unknown as boolean });
+    value.toLocaleString(LOCALE[lang], {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
+      useGrouping: "always" as unknown as boolean,
+    });
   const count = ([one, many]: string[], value: number, digits = 0) =>
     fill((isOne(lang, value) ? one : many) ?? "", { n: plain(value, digits) });
   const change = Math.abs(week.change);

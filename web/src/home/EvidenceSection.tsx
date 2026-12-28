@@ -3,6 +3,7 @@ import results from "../../../evidencia/resultados.json" with { type: "json" };
 import { useLanguage } from "../i18n/index.tsx";
 import { useWidth } from "../ui/Board.tsx";
 import { REPO } from "../ui/Top.tsx";
+import { WideTable } from "../ui/WideTable.tsx";
 
 const { alarme, fila, efeito, fontes, texto } = results;
 
@@ -42,7 +43,11 @@ export function EvidenceSection() {
 
       <Finding
         question={queue.question}
-        answer={queue.answer({ queues: whole(fila.filas), score: percent(fila.protege.risco), budget: percent(fila.protege.verba) })}
+        answer={queue.answer({
+          queues: whole(fila.filas),
+          score: percent(fila.protege.risco),
+          budget: percent(fila.protege.verba),
+        })}
         changed={queue.changed(percent(fila.protege.exposta), percent(fila.protege.perfeita))}
       >
         <figure>
@@ -55,7 +60,10 @@ export function EvidenceSection() {
                   <tr key={order}>
                     <th scope="row">{queue.orders[order]}</th>
                     <td>
-                      <Bar value={fila.protege[order]} kind={order === "exposta" ? "main" : order === "perfeita" ? "less" : undefined} />
+                      <Bar
+                        value={fila.protege[order]}
+                        kind={order === "exposta" ? "main" : order === "perfeita" ? "less" : undefined}
+                      />
                     </td>
                     <td className="num">{percent(fila.protege[order])}</td>
                   </tr>
@@ -67,7 +75,10 @@ export function EvidenceSection() {
 
       <Finding
         question={effect.question}
-        answer={effect.answer({ cases: whole(efeito.sem_acao.casos), before: percent(efeito.sem_acao.antes_e_depois.diz_que_funcionou) })}
+        answer={effect.answer({
+          cases: whole(efeito.sem_acao.casos),
+          before: percent(efeito.sem_acao.antes_e_depois.diz_que_funcionou),
+        })}
         changed={effect.changed(percent(efeito.sem_acao.projecao.diz_que_funcionou))}
       >
         <figure>
@@ -110,12 +121,16 @@ export function EvidenceSection() {
 
       <Finding
         question={guard.question}
-        answer={guard.answer({ used: whole(texto.usado_na_regra.erros), fresh: whole(texto.novo.erros), caught: whole(texto.novo.barrados) })}
+        answer={guard.answer({
+          used: whole(texto.usado_na_regra.erros),
+          fresh: whole(texto.novo.erros),
+          caught: whole(texto.novo.barrados),
+        })}
         changed={guard.changed}
       >
         <figure>
           <figcaption>{guard.caption}</figcaption>
-          <div className="wide-table">
+          <WideTable label={guard.caption}>
             <table>
               <thead>
                 <tr>
@@ -144,14 +159,24 @@ export function EvidenceSection() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </WideTable>
         </figure>
       </Finding>
     </section>
   );
 }
 
-function Finding({ question, answer, changed, children }: { question: string; answer: string; changed: string; children: ReactNode }) {
+function Finding({
+  question,
+  answer,
+  changed,
+  children,
+}: {
+  question: string;
+  answer: string;
+  changed: string;
+  children: ReactNode;
+}) {
   return (
     <article className="finding">
       <div>

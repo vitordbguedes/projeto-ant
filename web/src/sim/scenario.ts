@@ -146,7 +146,10 @@ export const CHANNEL_TILT: Record<string, number> = {
 
 export const SECTORS: Record<Sector, { lines: string[]; causes: Partial<Record<Cause, number>> }> = {
   food: { lines: ["beans", "ground", "iced"], causes: { availability: 5, price: 4, quality: 3, message: 2, service: 1 } },
-  delivery: { lines: ["restaurants", "grocery", "pharmacy"], causes: { delivery: 6, digital: 3, service: 3, price: 2, message: 1 } },
+  delivery: {
+    lines: ["restaurants", "grocery", "pharmacy"],
+    causes: { delivery: 6, digital: 3, service: 3, price: 2, message: 1 },
+  },
   retail: { lines: ["stores", "online", "card"], causes: { availability: 4, price: 4, service: 3, delivery: 3, digital: 1 } },
   bank: { lines: ["account", "card", "credit"], causes: { digital: 5, service: 4, price: 3, message: 1 } },
   fitness: { lines: ["gyms", "plans", "app"], causes: { service: 5, quality: 3, price: 3, digital: 2, message: 1 } },

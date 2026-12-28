@@ -40,7 +40,8 @@ export function toHash(view: View, { company, day, choices }: Setup): string {
     query.set("canais", company.channels.join(" "));
   }
   if (day !== TODAY) query.set("dia", String(day));
-  if (choices.length > 0) query.set("decisoes", choices.map((choice) => `${choice.id}~${choice.day}~${choice.option}`).join(" "));
+  if (choices.length > 0)
+    query.set("decisoes", choices.map((choice) => `${choice.id}~${choice.day}~${choice.option}`).join(" "));
   return `#operacao/${view}?${query}`;
 }
 

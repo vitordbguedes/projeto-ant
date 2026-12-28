@@ -20,7 +20,9 @@ export function Top({ page = "home" }: { page?: "home" | "room" }) {
         <a href={page === "home" ? "#operacao" : "#inicio"} className="wide">
           {page === "home" ? t.top.room : t.top.case}
         </a>
-        <a href={REPO}>{t.top.code}</a>
+        <a href={REPO} className="code">
+          {t.top.code}
+        </a>
         <nav className="langs" aria-label={t.top.language}>
           {LANGS.map((item) => (
             <button
