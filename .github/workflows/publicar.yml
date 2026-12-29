@@ -18,7 +18,8 @@ concurrency:
 
 jobs:
   site:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    # Enquanto o Pages está desligado não há onde publicar, e a etapa é pulada em vez de falhar.
+    if: github.event.repository.has_pages && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     environment:
       name: github-pages
