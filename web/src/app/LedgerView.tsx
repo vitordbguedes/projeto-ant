@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { verify } from "../core/ledger.ts";
 import type { Snapshot } from "../core/snapshot.ts";
 import { useLanguage } from "../i18n/index.tsx";
+import { download } from "../ui/download.ts";
 import { entryText } from "../ui/Ledger.tsx";
 import { WideTable } from "../ui/WideTable.tsx";
 
@@ -11,11 +12,7 @@ export function LedgerView({ snapshot }: { snapshot: Snapshot }) {
   const { ledger } = snapshot;
   const check = useMemo(() => verify(ledger), [ledger]);
 
-  const save = () => {
-    const url = URL.createObjectURL(new Blob([JSON.stringify(ledger, null, 1)], { type: "application/json" }));
-    Object.assign(document.createElement("a"), { href: url, download: "livro-ant.json" }).click();
-    URL.revokeObjectURL(url);
-  };
+  const save = () => download("livro-ant.json", JSON.stringify(ledger, null, 1), "application/json");
 
   return (
     <section className="module">

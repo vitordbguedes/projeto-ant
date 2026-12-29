@@ -12,7 +12,8 @@ export function DayTable({ snapshot, line, from }: { snapshot: Snapshot; line: s
   return (
     <details className="numbers">
       <summary>{t.board.table}</summary>
-      <div className="scroll">
+      {/* biome-ignore lint/a11y/noNoninteractiveTabindex: quem usa teclado precisa do foco para rolar a tabela */}
+      <section className="scroll" tabIndex={0} aria-label={t.board.table}>
         <table>
           <thead>
             <tr>
@@ -45,7 +46,7 @@ export function DayTable({ snapshot, line, from }: { snapshot: Snapshot; line: s
             })}
           </tbody>
         </table>
-      </div>
+      </section>
     </details>
   );
 }

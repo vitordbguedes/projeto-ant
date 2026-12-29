@@ -93,6 +93,9 @@ export function Story() {
         <div className="say">
           <h1>{t.hero.title}</h1>
           <p>{t.hero.lead}</p>
+          <p className="go">
+            <a href="#minha">{t.hero.own}</a>
+          </p>
         </div>
         <Stage
           snapshot={snapshot}

@@ -73,7 +73,7 @@ export function Stage({ snapshot, focus, campaign, line, from, to, ahead }: Prop
 
   useEffect(() => {
     engine?.update(scene, {
-      rows: { align: scene.teams.map((team) => t.names.teams[team]), nest: CAUSES.map((item) => t.names.causes[item]) },
+      rows: { align: scene.teams.map((team) => t.names.teams[team] ?? team), nest: CAUSES.map((item) => t.names.causes[item]) },
       date: fmt.date,
       monday: fmt.isMonday,
     });

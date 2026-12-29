@@ -120,6 +120,13 @@ export function LanguageProvider({ day0, children }: { day0: string; children: R
   return value ? <Context value={value}>{children}</Context> : null;
 }
 
+/** O mesmo idioma com outro dia 0: a operação de quem usa conta os dias a partir da própria data. */
+export function Calendar({ day0, children }: { day0: string; children: ReactNode }) {
+  const outer = useLanguage();
+  const value = useMemo(() => ({ ...outer, fmt: formatters(outer.lang, day0) }), [outer, day0]);
+  return <Context value={value}>{children}</Context>;
+}
+
 export function useLanguage(): Language {
   const value = useContext(Context);
   if (!value) throw new Error("useLanguage precisa estar dentro de LanguageProvider");

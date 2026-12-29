@@ -58,7 +58,7 @@ export interface Desk {
   note(day: number, kind: Kind, data: Record<string, Value>): void;
 }
 
-const lengthOf = (campaign: Campaign, day: number, task: string): number => {
+export const lengthOf = (campaign: Campaign, day: number, task: string): number => {
   const slot = schedule(campaign, day).slots.find((item) => item.id === task);
   return slot ? slot.forecast[1] - slot.forecast[0] : 0;
 };
@@ -71,20 +71,25 @@ function targetOf(play: string, critical: readonly Task[]): Task | undefined {
 }
 
 function alignCase(campaign: Campaign, day: number, contingency: number): AlignCase | undefined {
+  const { score, delay } = rules.align.openAt;
+  const item = draftAlign(campaign, day, contingency);
+  return item && item.score >= score && item.delay >= delay && item.options.length > 0 ? item : undefined;
+}
+
+/** O caso de uma campanha como ela está hoje, mesmo que o atraso ainda não passe do limite que abre um caso. */
+export function draftAlign(campaign: Campaign, day: number, contingency: number): AlignCase | undefined {
   const { delay, path } = schedule(campaign, day);
   const { score } = risk({ delay, media: campaign.media, daysToLaunch: campaign.launch - day });
-  if (score < rules.align.openAt.score || delay < rules.align.openAt.delay) return undefined;
   const critical = path.flatMap((id) => campaign.tasks.filter((task) => task.id === id && task.finished === undefined));
   const [holding] = critical;
   if (!holding) return undefined;
   const options = alignPlays.flatMap(({ id, source, impact, effort, cost, recovers }): Option[] => {
     const target = targetOf(id, critical);
     if (!target) return [];
-    const left = target.started === undefined ? target.days : (target.remaining ?? 1);
+    const left = target.remaining ?? (target.started === undefined ? target.days : 1);
     const estimate = Math.min(Math.max(1, round(delay * recovers)), left - 1);
     return estimate > 0 ? [{ id, source, impact, effort, cost: round(cost * contingency), estimate, target: target.id }] : [];
   });
-  if (options.length === 0) return undefined;
   return {
     module: "align",
     id: `align:${campaign.id}:${day}`,
@@ -113,7 +118,7 @@ function shortage(seen: Seen, line: string): number {
 }
 
 /** Projeção sem ação a partir de hoje, com a curva aprendida em todas as linhas da empresa. */
-function projection(seen: Seen, line: string, cause: Cause): number[] {
+export function projection(seen: Seen, line: string, cause: Cause): number[] {
   const own = seen.lines.get(line)?.detection;
   const start = own?.alerts.at(-1)?.start;
   const center = own?.limits.at(-1)?.center;
@@ -124,10 +129,16 @@ function projection(seen: Seen, line: string, cause: Cause): number[] {
 }
 
 function nestCase(seen: Seen, line: string, contingency: number): NestCase | undefined {
+  const alert = seen.lines.get(line)?.detection.alerts.at(-1);
+  return alert?.opened === seen.day ? draftNest(seen, line, contingency) : undefined;
+}
+
+/** O caso do alerta mais recente de uma linha, com os números do último dia lido. */
+export function draftNest(seen: Seen, line: string, contingency: number): NestCase | undefined {
   const own = seen.lines.get(line);
   const alert = own?.detection.alerts.at(-1);
   const limit = own?.detection.limits.at(-1);
-  if (!own || alert?.opened !== seen.day || !limit || limit.value === null || limit.center === null) return undefined;
+  if (!own || !alert || !limit || limit.value === null || limit.center === null) return undefined;
   const base = new Set(alert.baseline);
   const before = pool(own.points.filter((point) => base.has(point.day)));
   const [top] = decompose(before, pool(own.points.filter((point) => point.day >= alert.start)));
@@ -160,7 +171,7 @@ const raised = (item: Case) => ({
   evidence: item.module === "nest" ? item.value : item.delay,
 });
 
-function resultOf(item: Case, seen: Seen): Result | undefined {
+export function resultOf(item: Case, seen: Seen): Result | undefined {
   const { decision } = item;
   if (!decision) return undefined;
   const option = item.options.find((candidate) => candidate.id === decision.option);

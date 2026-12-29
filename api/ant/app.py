@@ -73,7 +73,7 @@ async def sheet(request: Request) -> str:
 
 
 Sheet = Annotated[str, Depends(sheet)]
-app = FastAPI(title="Projeto ANT", version="1.2.0", lifespan=_start)
+app = FastAPI(title="Projeto ANT", version="1.3.0", lifespan=_start)
 private = [Depends(allowed)]
 
 

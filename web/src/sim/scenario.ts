@@ -125,7 +125,8 @@ const MEDIA_OF: Record<NetworkId, readonly Media[]> = {
 };
 
 /** Chance de atraso e tamanho máximo, por área. São hipóteses do simulador, não medições. */
-const SLIP: Record<Task["team"], { chance: number; max: number; silent: number }> = {
+const CALM = { chance: 0, max: 0, silent: 0 };
+const SLIP: Record<string, typeof CALM> = {
   marketing: { chance: 0.12, max: 2, silent: 0.2 },
   agency: { chance: 0.3, max: 3, silent: 0.35 },
   legal: { chance: 0.42, max: 6, silent: 0.5 },
@@ -169,7 +170,7 @@ export function drawCampaign(random: Random, id: string, start: number, line: st
   const slips: Record<string, number> = {};
   const silent: string[] = [];
   for (const item of NETWORKS[network]) {
-    const odds = SLIP[item.team];
+    const odds = SLIP[item.team] ?? CALM;
     if (chance(random, odds.chance)) slips[item.id] = whole(random, 1, odds.max);
     if (chance(random, odds.silent)) silent.push(item.id);
   }

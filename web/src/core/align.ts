@@ -1,7 +1,8 @@
 import { clamp, round } from "./num.ts";
 import { type Media, rules } from "./rules.ts";
 
-export type Team = "marketing" | "agency" | "legal" | "trade" | "ecommerce" | "crm";
+/** Os times do simulador têm chave de tradução ("agency"). Quem usa os próprios dados escreve o nome que quiser. */
+export type Team = string;
 export type Report = "waiting" | "on_time" | "late" | "blocked" | "done";
 
 /** Dias são inteiros. Uma tarefa que começa no dia 4 e dura 3 ocupa os dias 4, 5 e 6 e libera a próxima no dia 7. */
@@ -12,7 +13,7 @@ export interface Task {
   after: string[];
   started?: number;
   finished?: number;
-  /** Dias que faltam, segundo o time, para uma tarefa em andamento. */
+  /** Dias que faltam, segundo o time. Numa tarefa que não começou, é a duração revista depois de uma decisão. */
   remaining?: number;
   /** O que o time responsável diz sobre a própria tarefa. */
   report?: Report;
@@ -101,7 +102,7 @@ export function schedule(campaign: Campaign, today: number, extra: Extra = {}): 
       forecast.set(task.id, [task.started, today + Math.max(1, left + more)]);
     } else {
       const start = Math.max(today, campaign.start, ...task.after.map((id) => forecast.get(id)?.[1] ?? 0));
-      forecast.set(task.id, [start, start + Math.max(1, task.days + more)]);
+      forecast.set(task.id, [start, start + Math.max(1, (task.remaining ?? task.days) + more)]);
     }
   }
 

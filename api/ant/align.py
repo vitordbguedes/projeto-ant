@@ -87,7 +87,8 @@ def schedule(campaign: Campaign, today: int) -> Schedule:
             forecast[task.id] = (task.started, today + max(1, left))
         else:
             begin = max([today, campaign.start, *(forecast[dep][1] for dep in task.after)])
-            forecast[task.id] = (begin, begin + max(1, task.days))
+            length = task.days if task.remaining is None else task.remaining
+            forecast[task.id] = (begin, begin + max(1, length))
 
     end = max(finish for _, finish in forecast.values())
     latest: dict[str, int] = {}

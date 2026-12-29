@@ -4,33 +4,30 @@ import { LanguageProvider } from "./i18n/index.tsx";
 import { DAY0 } from "./sim/scenario.ts";
 
 const Room = lazy(async () => ({ default: (await import("./app/Room.tsx")).Room }));
-const inRoom = () => location.hash.startsWith("#operacao");
+const OwnRoom = lazy(async () => ({ default: (await import("./own/OwnRoom.tsx")).OwnRoom }));
+type Page = "home" | "room" | "own";
+const pageOf = (): Page =>
+  location.hash.startsWith("#operacao") ? "room" : /^#minha(\/|$)/.test(location.hash) ? "own" : "home";
 
-/** Duas páginas num arquivo só: o estudo de caso e a operação completa, separados pelo que vem depois do #. */
+/** Três páginas num arquivo só, separadas pelo que vem depois do #: o caso, a operação simulada e a de quem usa. */
 export function App() {
-  const [room, setRoom] = useState(inRoom);
+  const [page, setPage] = useState(pageOf);
 
   useEffect(() => {
-    const read = () => setRoom(inRoom());
+    const read = () => setPage(pageOf());
     addEventListener("hashchange", read);
     return () => removeEventListener("hashchange", read);
   }, []);
 
   useEffect(() => {
-    const target = room ? null : document.getElementById(location.hash.slice(1));
+    const target = page !== "home" ? null : document.getElementById(location.hash.slice(1));
     if (target) target.scrollIntoView();
     else if (location.hash) scrollTo(0, 0);
-  }, [room]);
+  }, [page]);
 
   return (
     <LanguageProvider day0={DAY0}>
-      {room ? (
-        <Suspense fallback={null}>
-          <Room />
-        </Suspense>
-      ) : (
-        <Home />
-      )}
+      {page === "home" ? <Home /> : <Suspense fallback={null}>{page === "room" ? <Room /> : <OwnRoom />}</Suspense>}
     </LanguageProvider>
   );
 }

@@ -6,6 +6,7 @@
 flowchart LR
   subgraph produz[Quem produz os dados]
     sim[Simulador com semente]
+    own[Minha operação<br/>formulário e CSV]
   end
   subgraph motor[Motor, sem tela e sem rede]
     align[Align<br/>caminho crítico]
@@ -17,6 +18,8 @@ flowchart LR
   spec[(spec/<br/>pesos e regras)] --> motor
   sim -->|campanhas e menções| align
   sim -->|contagens por dia| nest
+  own -->|campanhas| align
+  own -->|contagens por dia| nest
   align -->|falta de estoque prevista| nest
   align --> desk
   nest --> desk
@@ -36,7 +39,17 @@ flowchart LR
 
 `api/` repete em Python as contas que precisam de banco: cronograma, fila, índice, alerta, causa e livro. A importação valida a planilha inteira antes de gravar. O índice de 7 dias é uma janela em SQL sobre as contagens somadas, e um gatilho recusa alterar ou apagar registro do livro. Os dois motores são comparados caso a caso ([decisão 6](decisoes/0006-duas-linguagens-um-resultado.md)).
 
-O contrato já prevê as origens `imported` e `api`, mas hoje as telas só recebem dados do simulador.
+O contrato já prevê a origem `api`, mas hoje as telas só recebem dados do simulador e de Minha operação.
+
+## Minha operação
+
+`core/own.ts` guarda o que a pessoa preenche e monta um `Snapshot` com origem `imported`. As telas são as mesmas da simulação. Três diferenças:
+
+- Guarda datas, e não "faltam 3 dias": a previsão de término continua certa amanhã sem ninguém editar.
+- Quem registra a medição é a pessoa. Uma data digitada errado não vira histórico sozinha.
+- A leitura das menções para no último dia da planilha. Dia sem planilha não é dia sem reclamação.
+
+A operação fica no `localStorage`. O arquivo salvo só reabre se estiver inteiro e com os hashes do livro certos. Isso pega um registro alterado por engano ou por outra pessoa, mas não quem refaz o livro inteiro: para isso seria preciso um servidor.
 
 ## Um dia na operação
 
@@ -57,6 +70,8 @@ O contrato já prevê as origens `imported` e `api`, mas hoje as telas só receb
 | Mesa | `core/desk.ts` | Abre caso, guarda evidência, registra a escolha, confere o resultado |
 | Confiança | `core/trust.ts` | Intervalo de Wilson de 90%. Duas de duas não passa na frente de catorze de dezoito |
 | Livro | `core/ledger.ts` | Cada registro leva o hash SHA-256 do anterior. Alterar, tirar ou trocar um de lugar quebra a sequência |
+| Operação própria | `core/own.ts` | Junta o que a pessoa preenche, decide e mede num estado só, que cabe num arquivo |
+| Planilha | `core/sheet.ts` | Lê e escreve CSV com as colunas da API. Ou entra tudo, ou nada entra e cada erro diz a linha |
 | Verificador | `core/guard.ts` | Compara cada número do texto com os dados, a unidade e a direção |
 
 ## A cena da primeira tela

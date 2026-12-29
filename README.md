@@ -2,7 +2,7 @@
 
 Sala de operação para marketing. Mostra quem um atraso atinge, espera a decisão de uma pessoa e mede o que essa decisão entregou.
 
-É um MVP em desenvolvimento, com dados simulados e empresas fictícias. Nenhuma empresa usa o ANT.
+É um MVP em desenvolvimento. A demonstração usa dados simulados e empresas fictícias, e quem visita também pode montar a própria operação. Nenhuma empresa usa o ANT.
 
 Site: https://vitordbguedes.github.io/projeto-ant/
 
@@ -25,6 +25,17 @@ O ANT põe as três na mesma linha do tempo. Um jurídico quatro dias atrasado e
 3. **Trust** guarda cada caso, a escolha feita e a projeção registrada antes dela. Depois mede o efeito e atualiza a taxa de acerto de quem recomendou.
 
 Quem decide é sempre uma pessoa. O sistema abre o caso, mostra as saídas com o histórico de cada fonte e registra a escolha, inclusive a de não agir.
+
+## Usar com os seus dados
+
+Em [Minha operação](https://vitordbguedes.github.io/projeto-ant/#minha) dá para montar a própria campanha ou importar uma planilha:
+
+1. Escreva tarefas, times, prazos, dependências, datas e verba. A data em que tudo fica pronto, o atraso, a mídia exposta e o risco mudam na hora.
+2. Importe a contagem diária de menções em CSV. O site mostra quando a reclamação passa do normal e qual causa pesou. As colunas são as mesmas que a API lê, e há modelo para baixar.
+3. Escolha uma saída do catálogo ou escreva a sua, com ganho e custo próprios. A decisão entra no livro com a projeção de antes.
+4. Quando a tarefa termina, ou quando entram sete dias novos de menções, registre o que foi entregue. É esse histórico que dá peso a quem recomenda.
+
+Tudo fica no navegador de quem usa. Nada é enviado, e o arquivo salvo reabre em outro computador.
 
 ## Como decide
 
@@ -55,10 +66,10 @@ Detalhes, código e o que cada um mudou no produto: [`evidencia/`](evidencia/REA
 
 ## Limites
 
-- Os dados são simulados, e o simulador é meu. Os experimentos testam a regra num mundo assim, e não se o mundo é assim.
+- Os dados da demonstração são simulados, e o simulador é meu. Os experimentos testam a regra num mundo assim, e não se o mundo é assim.
 - A causa de cada menção já chega classificada. Ler o texto e classificar não faz parte do produto.
 - Rede social mostra quem fala, e quem fala não representa todos os clientes.
-- A API não está hospedada, e o site ainda não abre uma planilha importada. A mesa de decisão e a projeção só existem no motor do site.
+- A API não está hospedada. Em Minha operação os dados moram num navegador só: não há conta nem trabalho a várias mãos. A mesa de decisão e a projeção só existem no motor do site.
 - Os pesos do risco são uma hipótese de negócio. Mudá-los em 20% altera de 1% a 3% da fila.
 
 ## Como rodar
@@ -87,6 +98,7 @@ A API em Python, com as planilhas de exemplo, tem instruções em [`api/README.m
 | `web/src/core/` | Motor: cronograma, carta de controle, projeção, mesa de decisão, livro de auditoria |
 | `web/src/sim/` | Simulador de empresas, com semente. A mesma empresa com as mesmas decisões dá sempre o mesmo resultado |
 | `web/src/home/`, `web/src/app/` | Estudo de caso e operação completa |
+| `web/src/own/` | Minha operação: os dados de quem usa, com planilha, decisão e conferência |
 | `web/src/i18n/` | Português, inglês, espanhol, italiano e francês |
 | `evidencia/` | Experimentos e resultados |
 | `docs/` | [Arquitetura](docs/arquitetura.md) e [decisões](docs/decisoes/) |

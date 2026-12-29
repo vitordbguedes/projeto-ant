@@ -17,7 +17,7 @@ function leaves(value: unknown, path = ""): Map<string, unknown> {
 
 /** Nomes que são iguais em mais de uma língua. */
 const SAME =
-  /^(names|top\.project|signature\.links|room\.views|rule\.unitTrick|room\.form\.sectors\.software|sheet\.rows\.(stack|code)|evidence\.guard\.kinds\.inventado|board\.(limit|table)|desk\.risk|align\.risk|room\.queue\.risk)/;
+  /^(names|top\.project|signature\.links|room\.views|rule\.unitTrick|room\.form\.sectors\.software|sheet\.rows\.(stack|code)|evidence\.guard\.kinds\.inventado|board\.(limit|table)|desk\.risk|align\.risk|room\.queue\.risk|own\.media)/;
 
 describe("traduções", () => {
   const original = leaves(pt);

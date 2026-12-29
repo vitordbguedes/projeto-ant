@@ -85,7 +85,7 @@ export function AlignSection({ campaign, today, heading = true }: { campaign: Ca
             <ul className="lines">
               {result.moved.map((item) => (
                 <li key={item.id}>
-                  {t.align.moved(t.names.teams[item.team], lower(t.names.tasks[item.id] ?? item.id), item.days)}
+                  {t.align.moved(t.names.teams[item.team] ?? item.team, lower(t.names.tasks[item.id] ?? item.id), item.days)}
                 </li>
               ))}
             </ul>
@@ -123,6 +123,6 @@ export function AlignSection({ campaign, today, heading = true }: { campaign: Ca
 
   function teamOf(id: string): string {
     const found = campaign.tasks.find((item) => item.id === id);
-    return found ? t.names.teams[found.team] : id;
+    return found ? (t.names.teams[found.team] ?? found.team) : id;
   }
 }

@@ -1,5 +1,6 @@
 import pytest
 
+from ant.align import Campaign, Task, schedule
 from ant.importer import SheetError, read_mentions, read_tasks
 
 from .conftest import ROOT
@@ -48,3 +49,11 @@ def test_recusa_ciclo_e_dependencia_inexistente() -> None:
     assert problems(read_tasks, cycle) == ["campanha c: dependência circular no cronograma"]
     lost = f"{header}\n{base};a;x;2;z;;;\n"
     assert problems(read_tasks, lost) == ["campanha c: dependência inexistente: a depende de z"]
+
+
+def test_tarefa_que_nao_comecou_usa_a_duracao_revista() -> None:
+    def ready(remaining: int | None) -> int:
+        tasks = (Task("a", "x", 9, (), remaining=remaining),)
+        return schedule(Campaign("c", "tv", "iced", 0, 9, 7, 700, tasks), 0).end
+
+    assert (ready(None), ready(4)) == (9, 4)

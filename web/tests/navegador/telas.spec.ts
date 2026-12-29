@@ -2,12 +2,23 @@ import { AxeBuilder } from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const LANGS = ["pt", "en", "es", "it", "fr"];
-const PAGES = ["", "#operacao/sala", "#operacao/align", "#operacao/nest", "#operacao/trust", "#operacao/livro"];
+const PAGES = [
+  "",
+  "#operacao/sala",
+  "#operacao/align",
+  "#operacao/nest",
+  "#operacao/trust",
+  "#operacao/livro",
+  "#minha",
+  "#minha/campanha",
+  "#minha/queixas",
+  "#minha/livro",
+];
 const WIDTHS = [1440, 768, 390, 320];
 
 for (const lang of LANGS) {
   test(`${lang}: nenhuma tela dá erro, passa da largura ou falha em acessibilidade`, async ({ page }) => {
-    test.setTimeout(240_000);
+    test.setTimeout(300_000);
     const problems: string[] = [];
     page.on("console", (message) => message.type() === "error" && problems.push(message.text()));
     page.on("pageerror", (error) => problems.push(String(error)));
@@ -16,7 +27,11 @@ for (const lang of LANGS) {
     for (const hash of PAGES) {
       await page.goto("about:blank");
       await page.goto(`?lang=${lang}${hash}`);
+      // A primeira tela de "minha" é a vazia. As outras três usam o exemplo, que fica salvo no navegador.
+      if (hash === "#minha/campanha") await page.locator(".start li button").last().click();
       await expect(page.locator("h1")).toBeAttached();
+      // Uma decisão registrada enche o livro, que é a última tela.
+      if (hash === "#minha/queixas") await page.locator(".decide .solid").click();
       expect(await page.evaluate(() => document.documentElement.lang)).toMatch(new RegExp(`^${lang}`));
       for (const width of WIDTHS) {
         await page.setViewportSize({ width, height: 900 });

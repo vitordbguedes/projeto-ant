@@ -5,7 +5,7 @@ export const REPO = "https://github.com/vitordbguedes/projeto-ant";
 /** Repositório público desde 29/12/2026. `false` esconde os links do código. */
 export const REPO_OPEN: boolean = true;
 
-export function Top({ page = "home" }: { page?: "home" | "room" }) {
+export function Top({ page = "home" }: { page?: "home" | "room" | "own" }) {
   const { t, lang, setLang } = useLanguage();
   return (
     <header className={page === "home" ? "top night" : "top"}>
@@ -19,9 +19,16 @@ export function Top({ page = "home" }: { page?: "home" | "room" }) {
         <ByLine />
       </p>
       <nav>
-        <a href={page === "home" ? "#operacao" : "#inicio"} className="wide">
-          {page === "home" ? t.top.room : t.top.case}
-        </a>
+        {page !== "own" && (
+          <a href="#minha" className="mine">
+            {t.top.own}
+          </a>
+        )}
+        {page !== "room" && (
+          <a href="#operacao" className="wide">
+            {t.top.room}
+          </a>
+        )}
         {REPO_OPEN && (
           <a href={REPO} className="code">
             {t.top.code}

@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## 1.3.0, 29 de dezembro de 2026
+
+- Minha operação: quem visita monta a própria campanha, com tarefas, times, prazos, dependências, datas e verba, e vê atraso, risco e mídia exposta na hora.
+- Importação de tarefas e de menções em CSV no próprio site, com modelo para baixar e a linha de cada erro. As colunas são as da API.
+- Decisão com saída, ganho e custo escritos por quem decide, registrada no livro e conferida com o que aconteceu.
+- Tudo fica salvo só no navegador, com arquivo para levar a outro computador.
+- Tarefa que não começou aceita duração revista, nos dois motores.
+- Símbolo novo do autor. O nome completo fica só no rodapé.
+
 ## 1.2.0, 29 de dezembro de 2026
 
 - Primeira tela nova: a operação em três andares 3D (Align, Nest e Trust) sobre a mesma linha do tempo. A cena sai do mesmo `Snapshot` das tabelas e muda com a decisão de quem visita. Substitui a maquete da 1.1.0.
