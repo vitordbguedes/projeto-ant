@@ -509,9 +509,15 @@ export const en: Dictionary = {
       state: ["Status", "MVP in development"],
       period: ["Period", "Since January 2025"],
       role: ["Role", "Concept, business rules, product decisions and validation"],
-      stack: ["Stack", "React, TypeScript and Vite. The whole engine runs in the browser"],
+      stack: [
+        "Stack",
+        "React, TypeScript and three.js on the site; Python, FastAPI and PostgreSQL in the API. The site runs by itself in the browser; the API is in the repository and is not online yet",
+      ],
       data: ["Data", "Simulated, with fictional companies"],
-      tests: ["Tests", "Types, unit tests of the engine and five experiments anyone can repeat"],
+      tests: [
+        "Tests",
+        "On every push: types, unit, browser in all five languages, the API against a real PostgreSQL and five experiments anyone can repeat",
+      ],
       code: ["Code", "github.com/vitordbguedes/projeto-ant"],
     },
     footer: "Built with AI agents; the business rules, the product decisions and the validation are mine.",

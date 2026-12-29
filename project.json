@@ -38,5 +38,5 @@
       "fonte": "evidencia/fila.ts, 41 filas de 12 campanhas simuladas"
     }
   ],
-  "stack": ["React", "TypeScript", "three.js", "Vite"]
+  "stack": ["React", "TypeScript", "three.js", "Python", "FastAPI", "PostgreSQL"]
 }

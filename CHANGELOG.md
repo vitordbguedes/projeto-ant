@@ -5,6 +5,8 @@
 - Primeira tela nova: a operação em três andares 3D (Align, Nest e Trust) sobre a mesma linha do tempo. A cena sai do mesmo `Snapshot` das tabelas e muda com a decisão de quem visita. Substitui a maquete da 1.1.0.
 - Botão de pausa, quadro parado para quem pede menos movimento e página inteira sem a cena quando não há WebGL.
 - Imagem de compartilhamento.
+- API em Python com PostgreSQL: importação das planilhas de menções e de tarefas, fila de atrasos, índice com causa e livro que o banco não deixa alterar.
+- Os dois motores, em TypeScript e em Python, são conferidos caso a caso.
 
 ## 1.1.0, 28 de dezembro de 2026
 

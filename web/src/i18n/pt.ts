@@ -536,9 +536,15 @@ export const pt = {
       state: ["Estado", "MVP em desenvolvimento"],
       period: ["Período", "Desde janeiro de 2025"],
       role: ["Papel", "Conceito, regra de negócio, decisão de produto e validação"],
-      stack: ["Stack", "React, TypeScript e Vite. O motor roda inteiro no navegador"],
+      stack: [
+        "Stack",
+        "React, TypeScript e three.js no site; Python, FastAPI e PostgreSQL na API. O site roda sozinho no navegador; a API está no repositório e ainda não está no ar",
+      ],
       data: ["Dados", "Simulados, com empresas fictícias"],
-      tests: ["Testes", "Tipos, testes de unidade do motor e cinco experimentos que qualquer pessoa pode repetir"],
+      tests: [
+        "Testes",
+        "A cada envio: tipos, unidade, navegador nas cinco línguas, API num PostgreSQL de verdade e cinco experimentos que qualquer pessoa pode repetir",
+      ],
       code: ["Código", "github.com/vitordbguedes/projeto-ant"],
     },
     footer: "Construído com agentes de IA; a regra de negócio, a decisão de produto e a validação são minhas.",

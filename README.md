@@ -58,6 +58,7 @@ Detalhes, código e o que cada um mudou no produto: [`evidencia/`](evidencia/REA
 - Os dados são simulados, e o simulador é meu. Os experimentos testam a regra num mundo assim, e não se o mundo é assim.
 - A causa de cada menção já chega classificada. Ler o texto e classificar não faz parte do produto.
 - Rede social mostra quem fala, e quem fala não representa todos os clientes.
+- A API não está hospedada, e o site ainda não abre uma planilha importada. A mesa de decisão e a projeção só existem no motor do site.
 - Os pesos do risco são uma hipótese de negócio. Mudá-los em 20% altera de 1% a 3% da fila.
 
 ## Como rodar
@@ -73,11 +74,16 @@ npm run evidencia:conferir   # refaz os experimentos e compara com o arquivo
 npm run build
 ```
 
+A API em Python, com as planilhas de exemplo, tem instruções em [`api/README.md`](api/README.md).
+
 ## Como o código está organizado
 
 | Pasta | O que tem |
 |---|---|
 | `spec/` | Pesos, limites, catálogo de ações e regras do verificador, em JSON |
+| `spec/vetores/` | Casos que o motor do site e o da API precisam acertar igual |
+| `api/` | Motor em Python, importação de planilha e PostgreSQL |
+| `web/src/ui/scene/` | A cena 3D da primeira tela |
 | `web/src/core/` | Motor: cronograma, carta de controle, projeção, mesa de decisão, livro de auditoria |
 | `web/src/sim/` | Simulador de empresas, com semente. A mesma empresa com as mesmas decisões dá sempre o mesmo resultado |
 | `web/src/home/`, `web/src/app/` | Estudo de caso e operação completa |

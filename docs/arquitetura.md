@@ -32,6 +32,12 @@ flowchart LR
 
 `Snapshot` ([`web/src/core/snapshot.ts`](../web/src/core/snapshot.ts)) é o único formato que as telas leem: campanhas, menções, casos, livro e verba. Quem produz os dados não aparece nas telas, e por isso trocar o simulador por outra origem não muda nenhuma delas.
 
+## A API
+
+`api/` repete em Python as contas que precisam de banco: cronograma, fila, índice, alerta, causa e livro. A importação valida a planilha inteira antes de gravar. O índice de 7 dias é uma janela em SQL sobre as contagens somadas, e um gatilho recusa alterar ou apagar registro do livro. Os dois motores são comparados caso a caso ([decisão 6](decisoes/0006-duas-linguagens-um-resultado.md)).
+
+O contrato já prevê as origens `imported` e `api`, mas hoje as telas só recebem dados do simulador.
+
 ## Um dia na operação
 
 1. O dia avança. Os times relatam as tarefas e as menções do dia entram na série.

@@ -27,7 +27,38 @@ jobs:
       - run: npm test
       - name: A evidência publicada é a que o código produz
         run: npm run evidencia:conferir
+      - name: Os casos de conferência com a API são os que o código produz
+        run: node ../spec/vetores/gerar.ts --conferir
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - name: Fluxo, línguas, larguras e acessibilidade no navegador
         run: npm run test:navegador
+
+  api:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: so-para-o-teste
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:so-para-o-teste@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: api/pyproject.toml
+      - run: pip install -e ".[dev]"
+      - run: ruff format --check .
+      - run: ruff check .
+      - run: mypy
+      - name: Contas iguais às do site, planilhas e caminho inteiro no banco
+        run: pytest

@@ -1,0 +1,14 @@
+campanha;midia;linha;inicio;entrada_no_ar;dias_no_ar;verba;tarefa;time;duracao;depende_de;iniciada;terminada;faltam
+gelado;tv;iced;2026-11-24;2026-12-16;14;518000;brief;marketing;3;;2026-11-24;2026-11-27;
+gelado;tv;iced;2026-11-24;2026-12-16;14;518000;creative;agency;6;brief;2026-11-27;2026-12-03;
+gelado;tv;iced;2026-11-24;2026-12-16;14;518000;page;ecommerce;4;creative;2026-12-03;2026-12-07;
+gelado;tv;iced;2026-11-24;2026-12-16;14;518000;legal;legal;4;creative;2026-12-03;;4
+gelado;tv;iced;2026-11-24;2026-12-16;14;518000;crm;crm;3;legal;;;
+gelado;tv;iced;2026-11-24;2026-12-16;14;518000;assets;agency;5;legal;;;
+gelado;tv;iced;2026-11-24;2026-12-16;14;518000;stock;trade;9;legal;;;
+verao;social;beans;2026-12-01;2026-12-12;14;88000;brief;marketing;2;;2026-12-01;2026-12-03;
+verao;social;beans;2026-12-01;2026-12-12;14;88000;creative;agency;4;brief;2026-12-03;2026-12-07;
+verao;social;beans;2026-12-01;2026-12-12;14;88000;crm;crm;3;creative;2026-12-07;;3
+verao;social;beans;2026-12-01;2026-12-12;14;88000;page;ecommerce;3;creative;2026-12-07;;3
+verao;social;beans;2026-12-01;2026-12-12;14;88000;legal;legal;2;creative;2026-12-07;;2
+verao;social;beans;2026-12-01;2026-12-12;14;88000;assets;agency;3;legal;;;
