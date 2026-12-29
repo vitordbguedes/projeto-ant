@@ -4,7 +4,7 @@ import { useLanguage } from "../i18n/index.tsx";
 import { replay } from "../sim/operation.ts";
 import { preset, TODAY } from "../sim/presets.ts";
 import { CopyrightBand } from "../ui/Signature.tsx";
-import { REPO, Top } from "../ui/Top.tsx";
+import { REPO, REPO_OPEN, Top } from "../ui/Top.tsx";
 import { AlignSection } from "./AlignSection.tsx";
 import { EvidenceSection } from "./EvidenceSection.tsx";
 import { NestSection } from "./NestSection.tsx";
@@ -82,12 +82,14 @@ export function Home() {
       <footer id="ficha">
         <h2>{t.sheet.title}</h2>
         <dl>
-          {Object.entries(t.sheet.rows).map(([key, [name, value]]) => (
-            <div key={key}>
-              <dt>{name}</dt>
-              <dd>{key === "code" ? <a href={REPO}>{value}</a> : value}</dd>
-            </div>
-          ))}
+          {Object.entries(t.sheet.rows)
+            .filter(([key]) => REPO_OPEN || key !== "code")
+            .map(([key, [name, value]]) => (
+              <div key={key}>
+                <dt>{name}</dt>
+                <dd>{key === "code" ? <a href={REPO}>{value}</a> : value}</dd>
+              </div>
+            ))}
         </dl>
         <p>{t.sheet.footer}</p>
         <CopyrightBand />

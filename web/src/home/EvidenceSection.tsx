@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import results from "../../../evidencia/resultados.json" with { type: "json" };
 import { useLanguage } from "../i18n/index.tsx";
 import { useWidth } from "../ui/Board.tsx";
-import { REPO } from "../ui/Top.tsx";
+import { REPO, REPO_OPEN } from "../ui/Top.tsx";
 import { WideTable } from "../ui/WideTable.tsx";
 
 const { alarme, fila, efeito, fontes, texto } = results;
@@ -21,9 +21,11 @@ export function EvidenceSection() {
         <h2>{t.evidence.title}</h2>
         <div>
           <p>{t.evidence.text}</p>
-          <p className="more">
-            <a href={`${REPO}/tree/main/evidencia`}>{t.evidence.how}</a>
-          </p>
+          {REPO_OPEN && (
+            <p className="more">
+              <a href={`${REPO}/tree/main/evidencia`}>{t.evidence.how}</a>
+            </p>
+          )}
         </div>
       </div>
 

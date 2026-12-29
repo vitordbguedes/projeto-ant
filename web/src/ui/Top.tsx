@@ -2,6 +2,8 @@ import { LANG_NAMES, LANGS, useLanguage } from "../i18n/index.tsx";
 import { ByLine } from "./Signature.tsx";
 
 export const REPO = "https://github.com/vitordbguedes/projeto-ant";
+/** Com o repositório privado, o link daria erro para quem visita. Trocar para `true` quando ele for aberto. */
+export const REPO_OPEN: boolean = false;
 
 export function Top({ page = "home" }: { page?: "home" | "room" }) {
   const { t, lang, setLang } = useLanguage();
@@ -20,9 +22,11 @@ export function Top({ page = "home" }: { page?: "home" | "room" }) {
         <a href={page === "home" ? "#operacao" : "#inicio"} className="wide">
           {page === "home" ? t.top.room : t.top.case}
         </a>
-        <a href={REPO} className="code">
-          {t.top.code}
-        </a>
+        {REPO_OPEN && (
+          <a href={REPO} className="code">
+            {t.top.code}
+          </a>
+        )}
         <nav className="langs" aria-label={t.top.language}>
           {LANGS.map((item) => (
             <button
