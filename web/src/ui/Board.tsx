@@ -37,7 +37,7 @@ const path = (points: readonly (readonly [number, number])[]) =>
 
 export function campaignName(campaign: Campaign, t: ReturnType<typeof useLanguage>["t"]): string {
   const kind = t.names.campaigns[campaign.name];
-  return kind ? `${kind}: ${lower(t.names.lines[campaign.line] ?? campaign.line)}` : campaign.name;
+  return kind ? t.unit.named(kind, lower(t.names.lines[campaign.line] ?? campaign.line)) : campaign.name;
 }
 
 export function Board({ snapshot, campaign: campaignId, line, from, to, twin }: Props) {

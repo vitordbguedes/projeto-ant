@@ -3,7 +3,6 @@ import { NONE } from "../core/desk.ts";
 import { useLanguage } from "../i18n/index.tsx";
 import { replay } from "../sim/operation.ts";
 import { preset, TODAY } from "../sim/presets.ts";
-import { ScaleModel } from "../ui/ScaleModel.tsx";
 import { CopyrightBand } from "../ui/Signature.tsx";
 import { REPO, Top } from "../ui/Top.tsx";
 import { AlignSection } from "./AlignSection.tsx";
@@ -27,11 +26,6 @@ export function Home() {
     <>
       <Top />
       <main id="conteudo">
-        <section className="hero" id="inicio">
-          <h1>{t.hero.title}</h1>
-          <p>{t.hero.lead}</p>
-          {launch && <ScaleModel campaign={launch} today={TODAY} />}
-        </section>
         <Story />
 
         <section className="module" id="problema">

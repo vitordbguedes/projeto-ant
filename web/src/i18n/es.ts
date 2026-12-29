@@ -122,6 +122,7 @@ export const es: Dictionary = {
   },
   unit: {
     days,
+    named: (kind, what) => `${kind}: ${what}`,
     points: (value, text) => `${text} ${Math.abs(value) === 1 ? "punto" : "puntos"}`,
   },
   top: {
@@ -143,9 +144,17 @@ export const es: Dictionary = {
     lead: "ANT es una sala de operaciones para marketing: muestra a quién afecta el retraso, espera tu decisión y mide lo que logró. La marca de café es ficticia y los datos son simulados.",
   },
   model: {
-    label: "Maqueta animada del cronograma del lanzamiento del café frío, con un bloque por tarea y una franja por equipo",
-    caption: (n: number, launch: string, end: string) =>
-      `Maqueta del lanzamiento del café frío, con datos simulados. Cada franja es un equipo y cada bloque es una tarea a lo largo del tiempo. Legal necesita ${days(n)} más: el retraso empuja las tareas que dependen de esa área y las eleva en la misma medida, y la última solo termina el ${end}, después de que la TV salga al aire el ${launch}.`,
+    label:
+      "Escena en 3D de la operación del café frío, en tres pisos sobre la misma línea de tiempo: las tareas del lanzamiento, las quejas por causa y el libro de auditoría",
+    floors: {
+      align: ["Align", "el retraso eleva y empuja cada tarea"],
+      nest: ["Nest", "las quejas de cada día, por causa"],
+      trust: ["Trust", "cada decisión se vuelve un registro"],
+    },
+    launch: (date: string) => `TV al aire el ${date}`,
+    caption: "Los tres pisos comparten los mismos días. Todo lo que se mueve sale de los datos simulados de esta operación.",
+    pause: "Pausar",
+    play: "Animar",
   },
   board: {
     align: (name) => `${name}, con la ruta crítica en rojo`,

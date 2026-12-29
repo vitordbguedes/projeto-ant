@@ -5,6 +5,7 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   base: "./",
   plugins: [react()],
-  build: { target: "es2022", assetsInlineLimit: 0 },
+  // O three.js fica num arquivo à parte, baixado depois do texto.
+  build: { target: "es2022", assetsInlineLimit: 0, chunkSizeWarningLimit: 600 },
   test: { include: ["tests/**/*.test.ts"] },
 });

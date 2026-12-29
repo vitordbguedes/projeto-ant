@@ -53,6 +53,16 @@ flowchart LR
 | Livro | `core/ledger.ts` | Cada registro leva o hash SHA-256 do anterior. Alterar, tirar ou trocar um de lugar quebra a sequência |
 | Verificador | `core/guard.ts` | Compara cada número do texto com os dados, a unidade e a direção |
 
+## A cena da primeira tela
+
+`ui/scene/model.ts` transforma o `Snapshot` em blocos, dias e registros, sem nada de 3D, e é testado sozinho. `ui/scene/engine.ts` desenha com three.js, num arquivo baixado só depois do texto. Cada andar é um módulo e os três dividem o mesmo eixo de dias:
+
+- **Align:** a altura do bloco é o atraso em dias; o portão é a data combinada.
+- **Nest:** a altura é o índice do dia, em pontos, e a cor diz quanto do limite ele ocupa. A linha clara é o limite.
+- **Trust:** cada placa é um registro do livro, com os 256 bits do hash gravados na tampa.
+
+Num aparelho lento a cena reduz a definição e depois para de se mexer sozinha. Sem WebGL ela some, e o quadro logo abaixo mostra os mesmos dados.
+
 ## Por que o resultado se repete
 
 O sorteio do simulador é uma função do lugar e do dia, e não uma sequência. Duas operações com a mesma empresa só diferem no que a decisão mudou. É isso que permite mostrar a operação "sem a sua escolha" ao lado da sua, e que faz um link com as decisões abrir sempre a mesma história.

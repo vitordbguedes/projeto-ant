@@ -140,6 +140,7 @@ export const pt = {
   names: { tasks, teams, sources, causes, media, lines, channels, campaigns, plays, reports, levels, confidence },
   unit: {
     days,
+    named: (kind: string, what: string) => `${kind}: ${what}`,
     points: (value: number, text: string) => `${text} ${Math.abs(value) < 2 ? "ponto" : "pontos"}`,
   },
   top: {
@@ -161,9 +162,17 @@ export const pt = {
     lead: "O ANT é uma sala de operação para marketing: mostra quem o atraso atinge, espera a sua decisão e mede o que ela entregou. A marca de café é fictícia e os dados são simulados.",
   },
   model: {
-    label: "Maquete animada do cronograma do lançamento do café gelado, com um bloco por tarefa e uma faixa por time",
-    caption: (n: number, launch: string, end: string) =>
-      `Maquete do lançamento do café gelado, com dados simulados. Cada faixa é um time e cada bloco é uma tarefa ao longo do tempo. O jurídico precisa de mais ${days(n)}: o atraso empurra as tarefas que dependem dele e as ergue na mesma medida, e a última só termina em ${end}, depois de a TV entrar no ar em ${launch}.`,
+    label:
+      "Cena em 3D da operação do café gelado, em três andares sobre a mesma linha do tempo: as tarefas do lançamento, as reclamações por causa e o livro de auditoria",
+    floors: {
+      align: ["Align", "o atraso ergue e empurra cada tarefa"],
+      nest: ["Nest", "a reclamação de cada dia, por causa"],
+      trust: ["Trust", "cada decisão vira um registro"],
+    },
+    launch: (date: string) => `TV no ar em ${date}`,
+    caption: "Os três andares dividem os mesmos dias. Tudo o que se mexe sai dos dados simulados desta operação.",
+    pause: "Pausar",
+    play: "Animar",
   },
   board: {
     align: (name: string) => `${name}, com o caminho crítico em vermelho`,

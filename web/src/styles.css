@@ -148,6 +148,11 @@ button {
   font-size: 0.95rem;
 }
 
+.top.night {
+  border-color: var(--week);
+  background: var(--paper);
+}
+
 .top p,
 .top nav {
   display: flex;
@@ -218,24 +223,206 @@ button {
   text-underline-offset: 0.4em;
 }
 
-/* primeira tela */
+/* primeira tela: a sala de operação à noite, com a cena ao lado da decisão */
 
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 20px clamp(24px, 5vw, 80px);
-  align-items: end;
-  padding: clamp(22px, 3.2vw, 40px) var(--edge) clamp(18px, 2.2vw, 28px);
+.night {
+  --paper: #0c1512;
+  --board: #15221c;
+  --grid: #1d2c26;
+  --week: #33473d;
+  --ink: #eaf2ec;
+  --ink-2: #b4c5bb;
+  --ink-3: #8ba095;
+  --accent: #ff7a55;
+  color: var(--ink);
+  color-scheme: dark;
 }
 
-.hero p {
-  max-width: 33em;
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 372px;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: calc(100svh - 53px);
+  padding: 0 clamp(14px, 1.6vw, 24px) clamp(14px, 1.6vw, 24px) var(--edge);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+/* Calor de forno no horizonte e grão de impressão. A cor quente fica do lado do risco, embaixo da cena. */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero::before {
+  background:
+    radial-gradient(60% 46% at 34% 108%, #b9351d 0%, #7a2a1acc 34%, #3a1d1599 60%, transparent 100%),
+    radial-gradient(52% 60% at 4% 20%, #1c4a4a 0%, transparent 100%), var(--paper);
+}
+
+.hero::after {
+  background-image: url("./grain.svg");
+  background-size: 220px;
+  mix-blend-mode: overlay;
+  opacity: 0.55;
+}
+
+.say {
+  display: grid;
+  gap: 12px;
+  padding: clamp(20px, 2.4vw, 34px) clamp(16px, 2.4vw, 40px) 0 0;
+}
+
+.hero .say p {
+  max-width: 54em;
+  hyphens: none;
+  text-align: left;
   color: var(--ink-2);
+  font-size: 1rem;
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 420px;
+}
+
+.scene {
+  position: relative;
+  flex: 1;
+  touch-action: pan-y;
+}
+
+.scene canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+
+.stage[data-ready="true"] canvas {
+  opacity: 1;
+}
+
+.scene p {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.stage[data-ready="true"] .scene p {
+  opacity: 1;
+}
+
+.scene .floor {
+  width: 164px;
+  margin-top: -2.2em;
+  color: var(--ink-2);
+  font-size: 0.9rem;
+  line-height: 1.35;
+  white-space: normal;
+}
+
+.floor strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.35rem;
+  font-stretch: var(--narrow);
+  font-weight: 600;
+}
+
+.stage[data-ready="true"] .floor[data-on="false"] {
+  opacity: 0.78;
+}
+
+.flag {
+  color: var(--ink);
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+.flag::first-line {
+  font-weight: 600;
+}
+
+.flag.late {
+  padding: 2px 8px;
+  background: #e8482a;
+  color: #160805;
+  font-weight: 600;
+}
+
+/* A etiqueta é posicionada por transform: o recuo dela fica em margin. */
+.scene .flag {
+  margin: -1.6em 0 0 8px;
+}
+
+.scene .flag.now {
+  margin: 4px 0 0 -1.2em;
+}
+
+.scene .flag.late {
+  margin: -2.2em 0 0;
+}
+
+.stage figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 0 24px 0 0;
+  border: 0;
+  color: var(--ink-2);
+  font-size: 0.88rem;
+  font-weight: 400;
+}
+
+.stage figcaption button {
+  flex: none;
+  min-width: 84px;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid var(--ink-3);
+  border-radius: 20px;
+  background: transparent;
+}
+
+.stage figcaption button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.hero .side {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-self: center;
+  margin-top: clamp(14px, 1.6vw, 24px);
+  border-radius: 14px;
+  background: #101b17;
+  box-shadow: 0 0 0 1px var(--week);
 }
 
 .story {
   border-top: 2px solid var(--ink);
   border-bottom: 1px solid var(--ink);
+  background: var(--board);
+}
+
+.story > .board {
+  margin-left: var(--edge);
 }
 
 .room {
@@ -252,6 +439,10 @@ button {
 .side {
   border-left: 1px solid var(--ink);
   background: var(--paper);
+}
+
+.hero .side {
+  border: 0;
 }
 
 /* o quadro */
@@ -675,7 +866,44 @@ tbody th {
 
 @media (max-width: 980px) {
   .hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    padding: 0 0 var(--edge);
+  }
+
+  .say {
+    padding: 18px var(--edge) 0;
+  }
+
+  .stage {
+    min-height: 0;
+  }
+
+  .scene .floor {
+    margin-left: var(--edge);
+  }
+
+  .scene {
+    flex: none;
+    height: clamp(270px, 52vw, 480px);
+  }
+
+  .stage figcaption {
+    padding: 0 var(--edge);
+  }
+
+  .hero .side {
+    grid-column: 1;
+    grid-row: auto;
+    margin: 12px var(--edge) 0;
+  }
+
+  .hero .case {
+    padding: 18px 20px 22px;
+  }
+
+  .story > .board {
+    margin-left: 0;
   }
 
   .room {
@@ -715,9 +943,40 @@ tbody th {
     display: none;
   }
 
-  .hero {
-    padding-top: 18px;
-    gap: 12px;
+  .say {
+    padding-top: 14px;
+  }
+
+  .say p {
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .scene .floor {
+    width: auto;
+    margin: -0.8em 0 0 var(--edge);
+  }
+
+  .stage figcaption span {
+    display: none;
+  }
+
+  .stage figcaption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+  }
+
+  .floor span {
+    display: none;
+  }
+
+  .floor strong {
+    font-size: 1.05rem;
+  }
+
+  .flag {
+    font-size: 0.75rem;
   }
 
   .board svg {
@@ -1647,46 +1906,12 @@ footer.slim .copyright {
   }
 }
 
-/* a maquete do cronograma */
-
-.model {
-  grid-column: 1 / -1;
-  min-width: 0;
-  margin-top: clamp(4px, 1vw, 12px);
-}
-
-.model .stage {
-  position: relative;
-  height: clamp(240px, 30vw, 440px);
-  touch-action: pan-y;
-}
-
-.model canvas {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.hero .model figcaption {
-  max-width: 52em;
-  margin-top: 8px;
-  padding: 0;
-  border: 0;
-  color: var(--ink-2);
-  font-size: 0.9rem;
-  font-weight: 400;
-  line-height: 1.45;
-}
-
 /*
  * Texto corrido alinhado dos dois lados. A hifenização segue o lang da página, que muda com o idioma.
  * Abaixo de 360px a linha fica curta demais e os buracos entre as palavras aparecem.
  */
 @media (min-width: 360px) {
-  :where(.hero, .intro, .split, .finding, .case, .desk section, .company, footer) :where(p:not(.actions)),
-  :where(.model figcaption) {
+  :where(.say, .intro, .split, .finding, .case, .desk section, .company, footer) :where(p:not(.actions)) {
     text-align: justify;
     -webkit-hyphens: auto;
     hyphens: auto;

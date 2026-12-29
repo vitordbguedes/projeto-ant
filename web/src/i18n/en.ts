@@ -115,6 +115,7 @@ export const en: Dictionary = {
   },
   unit: {
     days,
+    named: (kind, what) => `${kind}: ${what}`,
     points: (value, text) => `${text} ${Math.abs(value) === 1 ? "point" : "points"}`,
   },
   top: {
@@ -136,9 +137,17 @@ export const en: Dictionary = {
     lead: "ANT is an operations room for marketing: it shows who a delay hits, waits for your decision and measures what it delivered. The coffee brand is fictional and the data is simulated.",
   },
   model: {
-    label: "Animated scale model of the iced coffee launch schedule, with one block per task and one row per team",
-    caption: (n: number, launch: string, end: string) =>
-      `Scale model of the iced coffee launch, with simulated data. Each row is a team and each block is a task over time. Legal needs ${days(n)} more: the delay pushes the tasks that depend on it and raises them by the same amount, and the last one only finishes on ${end}, after the TV ad goes on air on ${launch}.`,
+    label:
+      "3D scene of the iced coffee operation, on three floors over the same timeline: the launch tasks, the complaints by cause and the audit ledger",
+    floors: {
+      align: ["Align", "a delay lifts and pushes each task"],
+      nest: ["Nest", "each day's complaints, by cause"],
+      trust: ["Trust", "every decision becomes a record"],
+    },
+    launch: (date: string) => `TV on air on ${date}`,
+    caption: "The three floors share the same days. Everything that moves comes from this operation's simulated data.",
+    pause: "Pause",
+    play: "Animate",
   },
   board: {
     align: (name) => `${name}, with the critical path in red`,

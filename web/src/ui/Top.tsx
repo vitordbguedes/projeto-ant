@@ -6,7 +6,7 @@ export const REPO = "https://github.com/vitordbguedes/projeto-ant";
 export function Top({ page = "home" }: { page?: "home" | "room" }) {
   const { t, lang, setLang } = useLanguage();
   return (
-    <header className="top">
+    <header className={page === "home" ? "top night" : "top"}>
       <a className="skip" href="#conteudo">
         {t.top.skip}
       </a>

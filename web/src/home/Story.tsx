@@ -11,6 +11,7 @@ import { Board, useWidth } from "../ui/Board.tsx";
 import { CasePanel } from "../ui/CasePanel.tsx";
 import { DayTable } from "../ui/DayTable.tsx";
 import { LedgerList } from "../ui/Ledger.tsx";
+import { Stage } from "../ui/scene/Stage.tsx";
 
 const CAMPAIGN = "gelado";
 const LINE = "iced";
@@ -66,6 +67,8 @@ export function Story() {
     current.decide(item.id, option);
     setSnapshot(current.view());
     setRunning(true);
+    // No celular as saídas ficam abaixo da cena: sem isto a decisão aconteceria fora da tela.
+    if (small) document.getElementById("inicio")?.scrollIntoView();
   };
 
   const again = () => {
@@ -78,15 +81,28 @@ export function Story() {
   const ahead = useMemo(() => (item ? world.current?.ahead(item.id) : undefined), [item]);
   const small = width > 0 && width < 980;
   const from = small ? (width < 560 ? TODAY - 7 : TODAY - 18) : TODAY - 35;
+  const focus = item ? item.module : done ? "trust" : undefined;
   const mine = (entry: Entry) =>
     entry.data["campaign"] === CAMPAIGN ||
     snapshot.cases.some((other) => other.id === entry.data["case"] && other.line === LINE);
   const entries = snapshot.ledger.filter((entry) => entry.day >= TODAY && mine(entry));
 
   return (
-    <div ref={ref} className="story">
-      <div className="room">
-        <Board snapshot={snapshot} campaign={CAMPAIGN} line={LINE} from={from} to={END + 3} twin={twin} />
+    <>
+      <section className="hero night" id="inicio">
+        <div className="say">
+          <h1>{t.hero.title}</h1>
+          <p>{t.hero.lead}</p>
+        </div>
+        <Stage
+          snapshot={snapshot}
+          campaign={CAMPAIGN}
+          line={LINE}
+          from={small ? TODAY - 7 : TODAY - 18}
+          to={END + 1}
+          ahead={ahead}
+          focus={focus}
+        />
         <aside className="side">
           {item ? (
             <CasePanel snapshot={snapshot} item={item} ahead={ahead} onDecide={decide} />
@@ -115,9 +131,12 @@ export function Story() {
             </section>
           )}
         </aside>
+      </section>
+      <div ref={ref} className="story">
+        <Board snapshot={snapshot} campaign={CAMPAIGN} line={LINE} from={from} to={END + 3} twin={twin} />
+        <DayTable snapshot={snapshot} line={LINE} from={from} />
       </div>
-      <DayTable snapshot={snapshot} line={LINE} from={from} />
-    </div>
+    </>
   );
 }
 

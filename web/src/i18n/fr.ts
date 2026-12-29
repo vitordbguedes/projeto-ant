@@ -4,7 +4,7 @@ const days = (n: number) => (Math.abs(n) < 2 ? `${n} jour` : `${n} jours`);
 
 export const fr: Dictionary = {
   meta: {
-    title: "Projeto ANT : salle d'opération pour le marketing",
+    title: "Projeto ANT : salle d'opération pour le marketing",
     description:
       "Le retard d'une équipe, la plainte du client et le résultat de chaque décision sur la même ligne de temps. MVP de Vitor Guedes, avec des données simulées.",
   },
@@ -127,6 +127,7 @@ export const fr: Dictionary = {
   },
   unit: {
     days,
+    named: (kind, what) => `${kind} : ${what}`,
     points: (value, text) => `${text} ${Math.abs(value) < 2 ? "point" : "points"}`,
   },
   top: {
@@ -145,16 +146,24 @@ export const fr: Dictionary = {
   },
   hero: {
     title: "Le juridique a quatre jours de retard. Que faites-vous ?",
-    lead: "ANT est une salle d'opération pour le marketing : elle montre qui le retard touche, attend votre décision et mesure ce qu'elle a donné. La marque de café est fictive et les données sont simulées.",
+    lead: "ANT est une salle d'opération pour le marketing : elle montre qui le retard touche, attend votre décision et mesure ce qu'elle a donné. La marque de café est fictive et les données sont simulées.",
   },
   model: {
-    label: "Maquette animée du calendrier de lancement du café glacé, avec un bloc par tâche et une bande par équipe",
-    caption: (n: number, launch: string, end: string) =>
-      `Maquette du lancement du café glacé, avec des données simulées. Chaque bande est une équipe et chaque bloc une tâche dans le temps. Le juridique a encore besoin de ${days(n)} : le retard pousse les tâches qui en dépendent et les soulève d'autant, et la dernière ne se termine que le ${end}, après le passage de la pub à la TV le ${launch}.`,
+    label:
+      "Scène en 3D de l'opération du café glacé, sur trois étages et une même ligne du temps : les tâches du lancement, les plaintes par cause et le registre d'audit",
+    floors: {
+      align: ["Align", "le retard soulève et pousse chaque tâche"],
+      nest: ["Nest", "les plaintes de chaque jour, par cause"],
+      trust: ["Trust", "chaque décision devient un enregistrement"],
+    },
+    launch: (date: string) => `TV à l'antenne le ${date}`,
+    caption: "Les trois étages partagent les mêmes jours. Tout ce qui bouge vient des données simulées de cette opération.",
+    pause: "Pause",
+    play: "Animer",
   },
   board: {
     align: (name) => `${name}, avec le chemin critique en rouge`,
-    nest: (line) => `${line} : mentions négatives par jour, en %`,
+    nest: (line) => `${line} : mentions négatives par jour, en %`,
     trust: "décisions et ce que chacune a donné",
     launch: (name, date) => `${name} à l'antenne le ${date}`,
     late: (n) => `+${days(n)}`,
@@ -173,20 +182,20 @@ export const fr: Dictionary = {
   },
   desk: {
     opened: (date) => `Dossier ouvert le ${date}`,
-    align: (task, passed) => `${task} : ${passed ? "délai dépassé" : "retard annoncé"}`,
+    align: (task, passed) => `${task} : ${passed ? "délai dépassé" : "retard annoncé"}`,
     alignText: (left, launch, ready, name) =>
       `Il reste encore ${days(left)} de travail. ${name} passe à l'antenne le ${launch} et le produit n'arrive en magasin que le ${ready}.`,
-    nest: (line) => `${line} : indice au-dessus de la limite`,
+    nest: (line) => `${line} : indice au-dessus de la limite`,
     nestText: (value, center, cause, points, ahead) =>
-      `${value} des mentions du jour sont négatives, contre ${center} un jour normal. ${cause} : ${points} de la hausse. Sans action, la projection des 7 prochains jours est de ${ahead}.`,
+      `${value} des mentions du jour sont négatives, contre ${center} un jour normal. ${cause} : ${points} de la hausse. Sans action, la projection des 7 prochains jours est de ${ahead}.`,
     risk: "Risque",
     exposed: "Médias exposés",
     choose: "Que faire",
     recovers: (n) => `rattrape ${days(n)}`,
     removes: (points) => `retire ${points}`,
     free: "sans coût",
-    record: (source, hits, measured) => `${source} : ${hits} réussites sur ${measured}`,
-    unmeasured: (source) => `${source} : aucune mesure pour l'instant`,
+    record: (source, hits, measured) => `${source} : ${hits} réussites sur ${measured}`,
+    unmeasured: (source) => `${source} : aucune mesure pour l'instant`,
     few: "trop peu pour s'y fier",
     noneText: "rien ne change et rien ne coûte",
     suggested: "suggestion d'ANT",
@@ -198,13 +207,13 @@ export const fr: Dictionary = {
   },
   log: {
     aired: (name, late, empty) =>
-      `${name} : à l'antenne ${late > 0 ? `avec ${days(late)} de retard` : "à la date prévue"}${empty > 0 ? `, ${days(empty)} avant l'arrivée du produit` : ""}`,
-    openedAlign: (task, delay) => `Dossier ouvert : ${task}, ${days(delay)} de retard`,
-    openedNest: (cause, index) => `Alerte ouverte : indice à ${index}, cause ${cause}`,
-    decided: (option) => `Décision : ${option}`,
-    measuredDays: (effect, promised) => `Mesuré : ${effect} sur ${days(promised)} rattrapés`,
-    measuredPoints: (effect, promised) => `Mesuré : ${effect} sur ${promised} points promis`,
-    measuredNone: "Mesuré : aucune action à vérifier",
+      `${name} : à l'antenne ${late > 0 ? `avec ${days(late)} de retard` : "à la date prévue"}${empty > 0 ? `, ${days(empty)} avant l'arrivée du produit` : ""}`,
+    openedAlign: (task, delay) => `Dossier ouvert : ${task}, ${days(delay)} de retard`,
+    openedNest: (cause, index) => `Alerte ouverte : indice à ${index}, cause ${cause}`,
+    decided: (option) => `Décision : ${option}`,
+    measuredDays: (effect, promised) => `Mesuré : ${effect} sur ${days(promised)} rattrapés`,
+    measuredPoints: (effect, promised) => `Mesuré : ${effect} sur ${promised} points promis`,
+    measuredNone: "Mesuré : aucune action à vérifier",
   },
   outcome: {
     aligned: (done, promised) =>
@@ -221,7 +230,7 @@ export const fr: Dictionary = {
   },
   problem: {
     title: "Trois erreurs qui reviennent dans une opération de marketing",
-    lead: "En travaillant avec le CRM, je voyais revenir trois erreurs de décision. Chacune est devenue un module, et le nom réunit les trois : Align, Nest et Trust. En anglais, ant veut aussi dire fourmi : elle porte plus que son propre poids parce qu'elle travaille en réseau.",
+    lead: "En travaillant avec le CRM, je voyais revenir trois erreurs de décision. Chacune est devenue un module, et le nom réunit les trois : Align, Nest et Trust. En anglais, ant veut aussi dire fourmi : elle porte plus que son propre poids parce qu'elle travaille en réseau.",
     head: ["L'erreur", "Comment elle se voit", "Ce que fait ANT"],
     rows: [
       [
@@ -242,7 +251,7 @@ export const fr: Dictionary = {
     ],
   },
   align: {
-    title: "Align : qui paie pour un jour de retard",
+    title: "Align : qui paie pour un jour de retard",
     text: "Chaque campagne est un réseau de tâches. Le code refait le réseau avec ce qui est terminé et ce que chaque équipe dit qu'il reste. Choisissez une tâche, retardez-la et voyez jusqu'où va le retard.",
     task: "Tâche",
     more: "Jours en plus",
@@ -250,9 +259,9 @@ export const fr: Dictionary = {
     exposed: "Médias exposés",
     risk: "Risque",
     hit: "Qui est touché",
-    nobody: "Personne : la tâche a de la marge et absorbe le retard.",
+    nobody: "Personne : la tâche a de la marge et absorbe le retard.",
     slack: (n) => (n > 0 ? `marge de ${days(n)}` : "sans marge"),
-    moved: (team, task, n) => `${team} : ${task}, ${days(n)} plus tard`,
+    moved: (team, task, n) => `${team} : ${task}, ${days(n)} plus tard`,
     how: "Comment le risque est calculé",
     parts: ["Retard", "Canal", "Échéance"],
     gap: "Deux équipes, deux récits",
@@ -260,7 +269,7 @@ export const fr: Dictionary = {
       `${up} a déjà annoncé son retard. ${down} dépend de cette livraison et se dit encore dans les temps, sans savoir qu'il va perdre ${days(n)}.`,
   },
   nest: {
-    title: "Nest : d'où vient la hausse",
+    title: "Nest : d'où vient la hausse",
     text: "La limite bouge avec le volume du jour, car 30 plaintes sur 60 mentions et 30 sur 600 ne disent pas la même chose. L'alerte ne s'ouvre qu'après deux jours de suite au-dessus. Quand elle s'ouvre, la hausse est répartie entre les causes et le compte tombe juste.",
     pick: "Alerte",
     alert: (line, date) => `${line}, ${date}`,
@@ -274,8 +283,8 @@ export const fr: Dictionary = {
     louder: "Plus de poids",
   },
   trust: {
-    title: "Trust : la recommandation rend des comptes",
-    text: "Chaque recommandation porte sa source et la part de ses promesses que cette source a tenue. L'ordre suit le pire cas de l'intervalle de confiance : 2 sur 2 ne passe donc pas devant 8 sur 9.",
+    title: "Trust : la recommandation rend des comptes",
+    text: "Chaque recommandation porte sa source et la part de ses promesses que cette source a tenue. L'ordre suit le pire cas de l'intervalle de confiance : 2 sur 2 ne passe donc pas devant 8 sur 9.",
     source: "Source",
     record: "Réussites",
     interval: "Taux de réussite, avec un intervalle de 90 %",
@@ -305,14 +314,14 @@ export const fr: Dictionary = {
     },
     unitTrick: [/ points?/, " %"],
     mathTrick: "C'est presque le double d'un jour normal.",
-    pass: "Bon à publier : tous les chiffres viennent du calcul.",
+    pass: "Bon à publier : tous les chiffres viennent du calcul.",
     fail: "Non publié",
     issues: {
       number: (text) => `« ${text} » ne figure pas parmi les chiffres calculés.`,
       unit: (text) => `« ${text} » n'a pas la bonne unité.`,
       direction: (text) => `« ${text} » est allé dans le sens contraire de ce que dit la phrase.`,
       math: (text) => `« ${text} » est un calcul fait par le texte.`,
-      missing: (text) => `Il manque la cause : ${text}.`,
+      missing: (text) => `Il manque la cause : ${text}.`,
       length: (text) => `Texte de ${text} mots, au-delà de la limite.`,
     },
     formulas: "Les calculs, à découvert",
@@ -366,7 +375,7 @@ export const fr: Dictionary = {
       answer: (n) =>
         `Non. Dans ${n.cases} crises où personne n'a rien fait, la comparaison avant et après dirait que l'action a marché dans ${n.before} des cas. La crise retombe seule et l'amélioration semble être le mérite de quelqu'un.`,
       changed: (lucky) =>
-        `ANT enregistre la projection avant la décision et mesure contre elle. Il approuve encore ${lucky} par hasard : une réussite isolée ne prouve donc rien.`,
+        `ANT enregistre la projection avant la décision et mesure contre elle. Il approuve encore ${lucky} par hasard : une réussite isolée ne prouve donc rien.`,
       caption: "Cas où la méthode dit que l'action a marché",
       method: "Méthode",
       idle: "Personne n'a agi",
@@ -475,7 +484,7 @@ export const fr: Dictionary = {
       copied: "Texte copié",
     },
     truth: "Montrer le taux réel de chaque source, que seul le simulateur connaît",
-    truthMark: (value) => `taux réel : ${value}`,
+    truthMark: (value) => `taux réel : ${value}`,
     form: {
       name: "Nom de l'entreprise",
       sector: "Secteur",
@@ -508,7 +517,7 @@ export const fr: Dictionary = {
     ],
     next: "Prochaine étape",
     nextText:
-      "Tourner 30 jours en silence à côté d'une opération réelle : ANT enregistre ses alertes, personne n'agit à cause d'elles, et à la fin je compare ce qu'il a vu avec ce que l'équipe a remarqué, et quand.",
+      "Tourner 30 jours en silence à côté d'une opération réelle : ANT enregistre ses alertes, personne n'agit à cause d'elles, et à la fin je compare ce qu'il a vu avec ce que l'équipe a remarqué, et quand.",
   },
   sheet: {
     title: "Fiche du projet",
@@ -521,6 +530,6 @@ export const fr: Dictionary = {
       tests: ["Tests", "Types, tests unitaires du moteur et cinq expériences que chacun peut refaire"],
       code: ["Code", "github.com/vitordbguedes/projeto-ant"],
     },
-    footer: "Construit avec des agents d'IA ; les règles métier, les décisions produit et la validation sont les miennes.",
+    footer: "Construit avec des agents d'IA ; les règles métier, les décisions produit et la validation sont les miennes.",
   },
 };

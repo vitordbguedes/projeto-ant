@@ -50,3 +50,24 @@ test("mudar um registro do livro quebra a sequência de hashes", async ({ page }
   await page.getByRole("button", { name: /Mudar o custo no registro/ }).click();
   await expect(page.locator(".verdict.bad")).toBeVisible();
 });
+
+test("a cena 3D aparece e pode ser pausada", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("?lang=pt");
+  await expect(page.locator('.stage[data-ready="true"]')).toBeVisible({ timeout: 20_000 });
+  await page.getByRole("button", { name: "Pausar" }).click();
+  await expect(page.getByRole("button", { name: "Animar" })).toBeVisible();
+});
+
+test("sem WebGL a página continua inteira", async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, ...rest: unknown[]) {
+      return kind.startsWith("webgl") ? null : Reflect.apply(original, this, [kind, ...rest]);
+    } as typeof original;
+  });
+  await page.goto("?lang=pt");
+  await expect(page.locator(".stage")).toHaveCount(0, { timeout: 20_000 });
+  await page.getByRole("button", { name: /Revisar com urgência/ }).click();
+  await expect(page.getByText("A decisão recuperou 3 dias, como prometido.")).toBeVisible({ timeout: 15_000 });
+});
