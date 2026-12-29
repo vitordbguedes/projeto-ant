@@ -2,8 +2,8 @@ import { LANG_NAMES, LANGS, useLanguage } from "../i18n/index.tsx";
 import { ByLine } from "./Signature.tsx";
 
 export const REPO = "https://github.com/vitordbguedes/projeto-ant";
-/** Com o repositório privado, o link daria erro para quem visita. Trocar para `true` quando ele for aberto. */
-export const REPO_OPEN: boolean = false;
+/** Repositório público desde 29/12/2026. `false` esconde os links do código. */
+export const REPO_OPEN: boolean = true;
 
 export function Top({ page = "home" }: { page?: "home" | "room" }) {
   const { t, lang, setLang } = useLanguage();
