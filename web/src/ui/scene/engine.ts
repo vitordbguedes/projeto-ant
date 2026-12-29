@@ -123,10 +123,12 @@ export function createEngine(canvas: HTMLCanvasElement, anchors: Partial<Record<
   room.add(sun, fill);
 
   const bricks: Record<Floor, Bricks> = {
-    align: new Bricks(120),
+    align: new Bricks(120, { segments: 2 }),
     nest: new Bricks(620, { radius: 0.03 }),
-    trust: new Bricks(7000, { radius: 0.08, roughness: 0.5 }),
+    trust: new Bricks(220, { radius: 0.08, roughness: 0.5, segments: 2 }),
   };
+  /** Os bits dos hashes: centenas de peças pequenas, sem sombra própria. */
+  const engraving = new Bricks(6000, { radius: 0.02, shadow: false });
   const flow = new Bricks(PARTICLES, { radius: 0.25, shadow: false });
   const slabs = {} as Record<Floor, { group: Group; face: MeshStandardMaterial; body: MeshStandardMaterial }>;
   for (const floor of FLOORS) {
@@ -136,6 +138,7 @@ export function createEngine(canvas: HTMLCanvasElement, anchors: Partial<Record<
     const block = new Mesh(new BoxGeometry(1, 1, 1), [body, body, face, body, body, body]);
     block.receiveShadow = true;
     group.add(block, bricks[floor].mesh);
+    if (floor === "trust") group.add(engraving.mesh);
     slabs[floor] = { group, face, body };
     room.add(group);
   }
@@ -334,8 +337,9 @@ export function createEngine(canvas: HTMLCanvasElement, anchors: Partial<Record<
     return items;
   }
 
-  function buildTrust(scene: Scene): Map<string, Brick> {
+  function buildTrust(scene: Scene): { items: Map<string, Brick>; bits: Map<string, Brick> } {
     const items = new Map<string, Brick>();
+    const bits = new Map<string, Brick>();
     const z = size.depth * 0.5;
     const drawer = Math.min(scene.archived, 90);
     const left = size.compact ? 0.35 : 0.5;
@@ -370,7 +374,7 @@ export function createEngine(canvas: HTMLCanvasElement, anchors: Partial<Record<
       const cell = (plate * 0.82) / 16;
       bitsOf(record.hash).forEach((bit, i) => {
         if (!bit) return;
-        items.set(`bit${record.seq}:${i}`, {
+        bits.set(`${record.seq}:${i}`, {
           x: at + ((i % 16) - 7.5) * cell,
           y: tall - 0.02,
           z: spot + (Math.floor(i / 16) - 7.5) * cell,
@@ -408,7 +412,7 @@ export function createEngine(canvas: HTMLCanvasElement, anchors: Partial<Record<
       }
       before = end;
     });
-    return items;
+    return { items, bits };
   }
 
   const at3 = (day: number, y: number, z: number, floor: Floor) => new Vector3(x(day), level(floor) + y, z);
@@ -603,6 +607,8 @@ export function createEngine(canvas: HTMLCanvasElement, anchors: Partial<Record<
       slabs[floor].face.color.setScalar(0.35 + 0.65 * dim.value);
       if (Math.abs(goal - dim.value) > 0.005) moving = true;
     }
+    moving = engraving.step(playing ? seconds : 10) || moving;
+    engraving.dim.value = bricks.trust.dim.value;
     const goalX = shown ? x(shown.scene.today + 0.5) : 0;
     todayX = playing ? todayX + (goalX - todayX) * Math.min(1, seconds * 7) : goalX;
     if (Math.abs(goalX - todayX) > 0.005) moving = true;
@@ -644,7 +650,9 @@ export function createEngine(canvas: HTMLCanvasElement, anchors: Partial<Record<
     place(scene);
     bricks.align.set(buildAlign(scene), !playing);
     bricks.nest.set(buildNest(scene), !playing);
-    bricks.trust.set(buildTrust(scene), !playing);
+    const { items, bits } = buildTrust(scene);
+    bricks.trust.set(items, !playing);
+    engraving.set(bits, !playing);
     renderer.shadowMap.needsUpdate = true;
     wake();
   }
@@ -692,6 +700,7 @@ export function createEngine(canvas: HTMLCanvasElement, anchors: Partial<Record<
         slabs[floor].face.map?.dispose();
       }
       flow.dispose();
+      engraving.dispose();
       renderer.dispose();
     },
   };

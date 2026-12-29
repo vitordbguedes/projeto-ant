@@ -69,8 +69,8 @@ export class Bricks {
   private readonly free: number[];
   private readonly matrix = new Matrix4();
 
-  constructor(capacity: number, { radius = 0.05, roughness = 0.62, shadow = true } = {}) {
-    const geometry: BufferGeometry = new RoundedBoxGeometry(1, 1, 1, 2, radius);
+  constructor(capacity: number, { radius = 0.05, roughness = 0.62, shadow = true, segments = 1 } = {}) {
+    const geometry: BufferGeometry = new RoundedBoxGeometry(1, 1, 1, segments, radius);
     this.capacity = capacity;
     this.now = new Float32Array(capacity * FIELDS);
     this.goal = new Float32Array(capacity * FIELDS);
@@ -192,7 +192,9 @@ export class Bricks {
   }
 
   private write(): void {
-    for (let slot = 0; slot < this.capacity; slot++) {
+    // Só vai para a placa de vídeo o que está em uso.
+    this.mesh.count = Math.max(-1, ...this.index.values()) + 1;
+    for (let slot = 0; slot < this.mesh.count; slot++) {
       const at = slot * FIELDS;
       const [x = 0, y = 0, z = 0, width = 0, height = 0, depth = 0, r = 0, g = 0, b = 0, glow = 0] = this.now.subarray(
         at,

@@ -7,7 +7,7 @@ const WIDTHS = [1440, 768, 390, 320];
 
 for (const lang of LANGS) {
   test(`${lang}: nenhuma tela dá erro, passa da largura ou falha em acessibilidade`, async ({ page }) => {
-    test.setTimeout(120_000);
+    test.setTimeout(240_000);
     const problems: string[] = [];
     page.on("console", (message) => message.type() === "error" && problems.push(message.text()));
     page.on("pageerror", (error) => problems.push(String(error)));
@@ -24,6 +24,8 @@ for (const lang of LANGS) {
         await expect
           .poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth), {
             message: `${hash || "inicio"} em ${width}px`,
+            // Sem placa de vídeo, a cena 3D segura o redesenho por alguns segundos.
+            timeout: 20_000,
           })
           .toBeLessThanOrEqual(0);
         if (width === 1440 || width === 390) {
