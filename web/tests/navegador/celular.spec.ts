@@ -71,7 +71,8 @@ test("virar o aparelho no meio da operação não perde a decisão nem o que foi
   await page.getByLabel("Nome da campanha").fill("Dia das Mães");
   await page.setViewportSize(size);
   await expect(page.getByLabel("Nome da campanha")).toHaveValue("Dia das Mães");
-  expect(await problems(page)).toEqual([]);
+  // O gráfico é redesenhado no quadro seguinte à rotação.
+  await expect.poll(() => problems(page)).toEqual([]);
 });
 
 test("tocar no quadro mostra o dia, e ele continua aberto depois que o dedo sai", async ({ page, hasTouch }) => {
@@ -92,4 +93,18 @@ test("deitado, a cena e a decisão ficam lado a lado", async ({ page }) => {
   const scene = await page.locator(".stage").boundingBox();
   const side = await page.locator(".hero .side").boundingBox();
   expect(side?.x).toBeGreaterThanOrEqual((scene?.x ?? 0) + (scene?.width ?? 0));
+});
+
+test("nenhuma largura entre o celular pequeno e o tablet deixa algo de fora, nas línguas mais longas", async ({ page }) => {
+  for (const lang of ["pt", "fr", "es"]) {
+    for (const hash of ["", "#operacao/sala", "#minha"]) {
+      await page.goto("about:blank");
+      await page.goto(`?lang=${lang}${hash}`);
+      await expect(page.locator("h1").first()).toBeAttached();
+      for (let width = 320; width <= 1000; width += 40) {
+        await page.setViewportSize({ width, height: 700 });
+        await expect.poll(() => problems(page), { message: `${lang} ${hash} em ${width}` }).toEqual([]);
+      }
+    }
+  }
 });

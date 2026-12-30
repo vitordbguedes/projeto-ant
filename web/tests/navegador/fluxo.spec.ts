@@ -54,6 +54,12 @@ test("mudar um registro do livro quebra a sequência de hashes", async ({ page }
 test("a cena 3D aparece e pode ser pausada", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("?lang=pt");
+  // Máquina sem placa de vídeo pode não dar WebGL ao Firefox. A página tem de seguir inteira sem a cena.
+  if (!(await page.evaluate(() => !!document.createElement("canvas").getContext("webgl2")))) {
+    await expect(page.locator(".stage")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /Revisar com urgência/ })).toBeVisible();
+    test.skip(true, "este navegador não tem WebGL");
+  }
   await expect(page.locator('.stage[data-ready="true"]')).toBeVisible({ timeout: 20_000 });
   await page.getByRole("button", { name: "Pausar" }).click();
   await expect(page.getByRole("button", { name: "Animar" })).toBeVisible();

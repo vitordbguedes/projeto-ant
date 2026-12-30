@@ -31,7 +31,12 @@ export default defineConfig({
     {
       name: "firefox",
       testMatch: phone,
-      use: { browserName: "firefox", viewport: { width: 412, height: 780 }, hasTouch: true },
+      use: {
+        browserName: "firefox",
+        viewport: { width: 412, height: 780 },
+        hasTouch: true,
+        launchOptions: { firefoxUserPrefs: { "webgl.force-enabled": true } },
+      },
     },
   ],
   webServer: {

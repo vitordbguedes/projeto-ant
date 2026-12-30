@@ -968,11 +968,8 @@ tbody th {
   }
 }
 
-@media (max-width: 560px) {
-  body {
-    font-size: 1rem;
-  }
-
+/* Com menos que isso o nome, os links e as línguas não cabem numa linha só. */
+@media (max-width: 767px) {
   .top {
     flex-wrap: wrap;
     justify-content: flex-start;
@@ -995,6 +992,12 @@ tbody th {
 
   .top {
     column-gap: 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  body {
+    font-size: 1rem;
   }
 
   .say {
@@ -2445,7 +2448,8 @@ p.own-intro {
     padding: 6px 0;
   }
 
-  .more a {
+  .more a,
+  footer dd a {
     display: inline-block;
     padding: 10px 0;
   }
