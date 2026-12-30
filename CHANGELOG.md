@@ -7,7 +7,7 @@
 - Decisão com saída, ganho e custo escritos por quem decide, registrada no livro e conferida com o que aconteceu.
 - Tudo fica salvo só no navegador, com arquivo para levar a outro computador.
 - Tarefa que não começou aceita duração revista, nos dois motores.
-- Símbolo novo do autor. O nome completo fica só no rodapé.
+- Símbolo novo do autor, "Duas peças". O nome completo fica só no rodapé.
 
 ## 1.2.0, 29 de dezembro de 2026
 
