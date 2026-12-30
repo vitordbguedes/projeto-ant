@@ -96,6 +96,8 @@ test("deitado, a cena e a decisão ficam lado a lado", async ({ page }) => {
 });
 
 test("nenhuma largura entre o celular pequeno e o tablet deixa algo de fora, nas línguas mais longas", async ({ page }) => {
+  // Cada largura redesenha a cena 3D, e a máquina dos testes não tem placa de vídeo.
+  test.setTimeout(150_000);
   for (const lang of ["pt", "fr", "es"]) {
     for (const hash of ["", "#operacao/sala", "#minha"]) {
       await page.goto("about:blank");
