@@ -1000,6 +1000,11 @@ tbody th {
     font-size: 1rem;
   }
 
+  /* Na abertura sobraria sozinho numa terceira linha. O mesmo link está no fim da página. */
+  .top.night .code {
+    display: none;
+  }
+
   .say {
     padding-top: 14px;
   }

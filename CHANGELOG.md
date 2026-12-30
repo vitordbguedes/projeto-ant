@@ -6,7 +6,7 @@
 - Campo com letra de 16px, para o iPhone não dar zoom sozinho, e alvos maiores para o dedo.
 - Tocar no quadro mostra o dia, e ele continua aberto depois que o dedo sai.
 - Copiar e baixar arquivo têm um segundo caminho para navegador aberto dentro de outro aplicativo.
-- O link do código aparece também no celular.
+- O link do código aparece no topo das páginas internas também no celular.
 - Testes nos motores do Chrome, do Safari e do Firefox, em tamanhos de iPhone e Android, com rotação no meio da operação.
 
 ## 1.3.0, 29 de dezembro de 2026
