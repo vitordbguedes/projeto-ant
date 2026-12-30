@@ -19,6 +19,11 @@ export function App() {
     return () => removeEventListener("hashchange", read);
   }, []);
 
+  // A barra do navegador no celular acompanha a cor do topo de cada página.
+  useEffect(() => {
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", page === "home" ? "#0c1512" : "#e6eee8");
+  }, [page]);
+
   useEffect(() => {
     const target = page !== "home" ? null : document.getElementById(location.hash.slice(1));
     if (target) target.scrollIntoView();

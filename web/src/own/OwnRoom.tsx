@@ -33,7 +33,9 @@ import { type Store, useOwn } from "./useOwn.ts";
 const VIEWS = ["campanha", "queixas", "livro"] as const;
 type View = (typeof VIEWS)[number];
 const viewOf = (): View => VIEWS.find((view) => location.hash === `#minha/${view}`) ?? "campanha";
-const CSV = ".csv,text/csv,text/plain";
+/** No Android, o Drive e os gerenciadores de arquivo dão tipos diferentes ao mesmo CSV. */
+const CSV = ".csv,text/csv,text/plain,text/comma-separated-values,application/csv,application/vnd.ms-excel";
+const JSON_FILE = ".json,application/json,text/plain,application/octet-stream";
 
 /** A sala de operação com os dados de quem usa: campanha, reclamação, decisão e livro, guardados só no navegador. */
 export function OwnRoom() {
@@ -162,7 +164,7 @@ function Page({ own, today, empty, kept, set, clear }: Store) {
                 <p>{text.start.exampleText}</p>
               </li>
             </ul>
-            <FileButton accept=".json,application/json" className="text-button" onText={openFile}>
+            <FileButton accept={JSON_FILE} className="text-button" onText={openFile}>
               {text.open}
             </FileButton>
             <NoticeText notice={notice} />
@@ -224,7 +226,7 @@ function Page({ own, today, empty, kept, set, clear }: Store) {
                 >
                   {text.save}
                 </button>
-                <FileButton accept=".json,application/json" className="" onText={openFile}>
+                <FileButton accept={JSON_FILE} className="" onText={openFile}>
                   {text.open}
                 </FileButton>
                 <SureButton

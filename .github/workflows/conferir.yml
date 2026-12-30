@@ -30,8 +30,8 @@ jobs:
       - name: Os casos de conferência com a API são os que o código produz
         run: node ../spec/vetores/gerar.ts --conferir
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
-      - name: Fluxo, línguas, larguras e acessibilidade no navegador
+      - run: npx playwright install --with-deps chromium webkit firefox
+      - name: Fluxo, línguas, larguras, celular e acessibilidade nos três motores
         run: npm run test:navegador
 
   api:

@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## 1.3.1, 30 de dezembro de 2026
+
+- Celular em pé e deitado: deitado, a cena 3D e a decisão ficam lado a lado, e a margem respeita a câmera do aparelho.
+- Campo com letra de 16px, para o iPhone não dar zoom sozinho, e alvos maiores para o dedo.
+- Tocar no quadro mostra o dia, e ele continua aberto depois que o dedo sai.
+- Copiar e baixar arquivo têm um segundo caminho para navegador aberto dentro de outro aplicativo.
+- O link do código aparece também no celular.
+- Testes nos motores do Chrome, do Safari e do Firefox, em tamanhos de iPhone e Android, com rotação no meio da operação.
+
 ## 1.3.0, 29 de dezembro de 2026
 
 - Minha operação: quem visita monta a própria campanha, com tarefas, times, prazos, dependências, datas e verba, e vê atraso, risco e mídia exposta na hora.

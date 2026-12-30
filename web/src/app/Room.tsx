@@ -9,6 +9,7 @@ import { useLanguage } from "../i18n/index.tsx";
 import { PRESETS, type PresetId, preset, TODAY } from "../sim/presets.ts";
 import { Board, campaignName, useWidth } from "../ui/Board.tsx";
 import { CasePanel, titleOf } from "../ui/CasePanel.tsx";
+import { copy } from "../ui/copy.ts";
 import { DayTable } from "../ui/DayTable.tsx";
 import { LedgerList } from "../ui/Ledger.tsx";
 import { CopyrightBand } from "../ui/Signature.tsx";
@@ -74,10 +75,7 @@ export function Room() {
     setPicked(undefined);
     action();
   };
-  const copy = async () => {
-    await navigator.clipboard?.writeText(location.href);
-    setCopied(true);
-  };
+  const share = async () => setCopied(await copy(location.href));
 
   return (
     <>
@@ -137,7 +135,7 @@ export function Room() {
             <button type="button" onClick={() => reopen(room.company)}>
               {t.room.restart}
             </button>
-            <button type="button" onClick={copy}>
+            <button type="button" onClick={share}>
               {copied ? t.room.copied : t.room.share}
             </button>
           </span>

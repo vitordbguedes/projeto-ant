@@ -5,6 +5,7 @@ import type { Snapshot } from "../core/snapshot.ts";
 import { narrate, weekOf } from "../core/week.ts";
 import { lower, useLanguage } from "../i18n/index.tsx";
 import { campaignName } from "../ui/Board.tsx";
+import { copy } from "../ui/copy.ts";
 import { WideTable } from "../ui/WideTable.tsx";
 import { type Score, scoreOf } from "./useOperation.ts";
 
@@ -231,8 +232,7 @@ export function WeekText({ snapshot }: { snapshot: Snapshot }) {
           type="button"
           className="line-button"
           onClick={async () => {
-            await navigator.clipboard?.writeText(text);
-            setCopied(text);
+            if (await copy(text)) setCopied(text);
           }}
         >
           {copied === text ? t.room.week.copied : t.room.week.copy}

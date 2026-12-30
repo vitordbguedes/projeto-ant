@@ -170,8 +170,10 @@ export function Board({ snapshot, campaign: campaignId, line, from, to, twin }: 
           fmt.percent(rate(points[today] ?? points[0] ?? emptyPoint) ?? 0),
           fmt.percent(last?.upper ?? 0),
         )}
+        // O dedo toca sem mover e some ao sair: o dia tocado fica aberto até outro toque.
+        onPointerDown={pick}
         onPointerMove={pick}
-        onPointerLeave={() => setHover(undefined)}
+        onPointerLeave={(event) => event.pointerType === "mouse" && setHover(undefined)}
         onKeyDown={walk}
         onBlur={() => setHover(undefined)}
       >

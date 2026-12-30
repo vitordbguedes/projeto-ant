@@ -13,7 +13,8 @@
   --ink-2: #46534b;
   --ink-3: #56645b;
   --accent: #c4321a;
-  --edge: clamp(16px, 3.4vw, 48px);
+  /* Com o celular deitado, a câmera ocupa uma das pontas: a margem nunca é menor que ela. */
+  --edge: max(clamp(16px, 3.4vw, 48px), env(safe-area-inset-left), env(safe-area-inset-right));
   --narrow: 78%;
   color-scheme: light;
 }
@@ -92,8 +93,10 @@ a {
   text-decoration-thickness: 1px;
 }
 
-a:hover {
-  text-decoration-thickness: 2px;
+@media (hover: hover) {
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
 }
 
 :focus-visible {
@@ -110,7 +113,20 @@ textarea {
 }
 
 button {
+  border-radius: 0;
   cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* A data do iPhone vem centralizada. */
+
+input[type="date"] {
+  appearance: none;
+}
+
+input::-webkit-date-and-time-value {
+  margin: 0;
+  text-align: left;
 }
 
 .hidden {
@@ -167,8 +183,10 @@ button {
   text-decoration: none;
 }
 
-.top a:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .top a:hover {
+    text-decoration: underline;
+  }
 }
 
 .top .identity {
@@ -194,8 +212,10 @@ button {
   flex: none;
 }
 
-.top .byline:hover {
-  color: var(--ink);
+@media (hover: hover) {
+  .top .byline:hover {
+    color: var(--ink);
+  }
 }
 
 .top .langs {
@@ -215,12 +235,20 @@ button {
   margin-right: -7px;
 }
 
-.langs button:hover,
 .langs button[aria-current] {
   color: var(--ink);
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.4em;
+}
+
+@media (hover: hover) {
+  .langs button:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.4em;
+  }
 }
 
 /* primeira tela: a sala de operação à noite, com a cena ao lado da decisão */
@@ -400,9 +428,11 @@ button {
   background: transparent;
 }
 
-.stage figcaption button:hover {
-  background: var(--ink);
-  color: var(--paper);
+@media (hover: hover) {
+  .stage figcaption button:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
 }
 
 .hero .side {
@@ -750,17 +780,28 @@ button {
   color: var(--accent);
 }
 
-.options button:hover,
 .options button:focus-visible {
   background: var(--ink);
   color: var(--paper);
 }
 
-.options button:hover span,
-.options button:hover em,
+@media (hover: hover) {
+  .options button:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+
 .options button:focus-visible span,
 .options button:focus-visible em {
   color: inherit;
+}
+
+@media (hover: hover) {
+  .options button:hover span,
+  .options button:hover em {
+    color: inherit;
+  }
 }
 
 .actions {
@@ -779,8 +820,10 @@ button {
   font-weight: 600;
 }
 
-.solid:hover {
-  background: var(--ink-2);
+@media (hover: hover) {
+  .solid:hover {
+    background: var(--ink-2);
+  }
 }
 
 .ledger {
@@ -950,8 +993,8 @@ tbody th {
     margin-top: -6px;
   }
 
-  .top .code {
-    display: none;
+  .top {
+    column-gap: 18px;
   }
 
   .say {
@@ -995,7 +1038,7 @@ tbody th {
   }
 
   .board .tick {
-    font-size: 11px;
+    font-size: 11.5px;
   }
 
   .board .lane {
@@ -1296,9 +1339,11 @@ figcaption {
   font-size: 0.95rem;
 }
 
-.tricks button:hover {
-  background: var(--ink);
-  color: var(--paper);
+@media (hover: hover) {
+  .tricks button:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
 }
 
 .formulas {
@@ -1479,9 +1524,11 @@ figcaption {
   background: transparent;
 }
 
-.line-button:hover {
-  background: var(--ink);
-  color: var(--paper);
+@media (hover: hover) {
+  .line-button:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
 }
 
 button:disabled {
@@ -1560,8 +1607,10 @@ input[type="checkbox"] {
   background: transparent;
 }
 
-.views button:hover {
-  border-color: var(--week);
+@media (hover: hover) {
+  .views button:hover {
+    border-color: var(--week);
+  }
 }
 
 .views button[aria-current] {
@@ -1602,8 +1651,10 @@ input[type="checkbox"] {
   font-weight: 600;
 }
 
-.waiting button:hover {
-  background: var(--board);
+@media (hover: hover) {
+  .waiting button:hover {
+    background: var(--board);
+  }
 }
 
 .waiting small {
@@ -1651,8 +1702,10 @@ input[type="checkbox"] {
   text-underline-offset: 0.18em;
 }
 
-.queue tbody button:hover {
-  text-decoration-thickness: 2px;
+@media (hover: hover) {
+  .queue tbody button:hover {
+    text-decoration-thickness: 2px;
+  }
 }
 
 .queue .chosen > * {
@@ -1825,8 +1878,10 @@ footer.slim .copyright {
   text-decoration: none;
 }
 
-.copyright a:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .copyright a:hover {
+    text-decoration: underline;
+  }
 }
 
 .copyright .signature {
@@ -1919,9 +1974,9 @@ footer.slim .copyright {
 
 /*
  * Texto corrido alinhado dos dois lados. A hifenização segue o lang da página, que muda com o idioma.
- * Abaixo de 360px a linha fica curta demais e os buracos entre as palavras aparecem.
+ * No celular e no tablet a linha é curta e os buracos entre as palavras aparecem.
  */
-@media (min-width: 360px) {
+@media (min-width: 981px) {
   :where(.say, .intro, .split, .finding, .case, .desk section, .company, footer) :where(p:not(.actions)) {
     text-align: justify;
     -webkit-hyphens: auto;
@@ -1966,7 +2021,7 @@ footer.slim .copyright {
 }
 
 .own {
-  min-height: calc(100vh - 160px);
+  min-height: calc(100svh - 160px);
   padding-bottom: 48px;
 }
 
@@ -2019,8 +2074,10 @@ p.own-intro {
   text-underline-offset: 0.18em;
 }
 
-.text-button:hover {
-  text-decoration-thickness: 2px;
+@media (hover: hover) {
+  .text-button:hover {
+    text-decoration-thickness: 2px;
+  }
 }
 
 .sure,
@@ -2067,8 +2124,10 @@ p.own-intro {
   text-decoration: none;
 }
 
-.own .views a:hover {
-  border-color: var(--week);
+@media (hover: hover) {
+  .own .views a:hover {
+    border-color: var(--week);
+  }
 }
 
 .own .views a[aria-current] {
@@ -2086,10 +2145,12 @@ p.own-intro {
   border-color: transparent;
 }
 
-.own .views .line-button:hover {
-  background: transparent;
-  color: inherit;
-  border-color: var(--week);
+@media (hover: hover) {
+  .own .views .line-button:hover {
+    background: transparent;
+    color: inherit;
+    border-color: var(--week);
+  }
 }
 
 .notice:not(:empty) {
@@ -2219,9 +2280,11 @@ p.own-intro {
   line-height: 1;
 }
 
-.tasks .remove:hover {
-  background: var(--ink);
-  color: var(--paper);
+@media (hover: hover) {
+  .tasks .remove:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
 }
 
 .plan-form .actions {
@@ -2324,5 +2387,151 @@ p.own-intro {
 
   .result dd {
     font-size: 1.35rem;
+  }
+}
+
+/* O Safari do iPhone arredonda a lista. Aqui ela fica igual em todo navegador. */
+:root select {
+  appearance: none;
+  padding-right: 34px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%);
+  background-position:
+    right 17px top 52%,
+    right 12px top 52%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  text-overflow: ellipsis;
+}
+
+/* celular e tablet: o dedo precisa de alvo maior, e campo com letra menor que 16px dá zoom no iPhone */
+
+@media (pointer: coarse) {
+  select,
+  input,
+  textarea,
+  .controls label {
+    font-size: 1rem;
+  }
+
+  .controls select,
+  .field input,
+  .field select,
+  .company select,
+  .company input[type="text"],
+  .bar-top select,
+  textarea {
+    font-size: max(16px, 1rem);
+  }
+
+  .copyright a,
+  .numbers summary,
+  .tasks summary,
+  .text-button,
+  .queue tbody button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .tasks summary,
+  .numbers summary {
+    display: list-item;
+    align-content: center;
+  }
+
+  .queue tbody button {
+    min-height: 32px;
+    padding: 6px 0;
+  }
+
+  .more a {
+    display: inline-block;
+    padding: 10px 0;
+  }
+
+  .langs button {
+    min-height: 44px;
+  }
+
+  .controls input[type="range"] {
+    height: 44px;
+  }
+
+  .stage figcaption button {
+    min-height: 44px;
+  }
+}
+
+/* Entre o celular em pé e o computador, o quadro ganha a mesma margem do texto. */
+@media (min-width: 561px) and (max-width: 980px) {
+  .story > .board {
+    margin-left: var(--edge);
+  }
+
+  .room > :first-child {
+    padding-left: var(--edge);
+  }
+}
+
+/* celular deitado: pouca altura, então a cena fica parada ao lado da decisão, como no computador */
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 561px) and (max-width: 980px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 42%);
+    column-gap: 14px;
+    align-items: start;
+    overflow: clip;
+    padding-right: var(--edge);
+  }
+
+  .say {
+    grid-column: 1 / -1;
+    padding-top: 12px;
+  }
+
+  .stage {
+    position: sticky;
+    top: 0;
+    height: min(calc(100svh - 12px), 380px);
+  }
+
+  .scene {
+    flex: 1;
+    height: auto;
+  }
+
+  .hero .side {
+    grid-column: 2;
+    grid-row: auto;
+    margin: 10px 0 0;
+  }
+
+  .floor span,
+  .stage figcaption span {
+    display: none;
+  }
+
+  .scene .floor {
+    width: auto;
+  }
+
+  .stage figcaption {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+  }
+
+  .result {
+    padding: 5px 0;
+  }
+
+  .result dd {
+    font-size: 1.15rem;
+  }
+
+  .result small {
+    display: inline;
+    margin-left: 6px;
+    font-size: 0.85rem;
   }
 }
